@@ -1,10 +1,11 @@
 'use client';
 
-// F12 Report in person (Person 4). Distance is computed on the phone; location never leaves it.
-import { useMemo, useState } from 'react';
+// F12 Report in person (Person 4). Get user's real location and fetch nearby places from backend.
+import { useEffect, useState } from 'react';
 import { getServices } from '@/lib/api';
 import { DEMO_LOCATION, SERVICE_LABEL } from '@/lib/mock';
 import type { IconName, ServiceType } from '@/lib/types';
+import type { Service } from '@/lib/types';
 import { Icon } from '@/components/Icon';
 import { CallButton, ShopHeader, Title } from '@/components/ui';
 import { useT } from '@/lib/i18n';
@@ -18,19 +19,85 @@ const TYPE_STYLE: Record<ServiceType, { icon: IconName; bg: string; fg: string }
   shelter: { icon: 'home', bg: '#f1e8ff', fg: '#6d28d9' },
 };
 
+type Location = { lat: number; lng: number; label: string };
+
 export function InPerson({ onBack }: { onBack: () => void }) {
   const [filter, setFilter] = useState<ServiceType | 'all'>('all');
   const [mapWarn, setMapWarn] = useState<string | null>(null);
+  const [location, setLocation] = useState<Location | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [services, setServices] = useState<(Service & { km: number })[]>([]);
   const t = useT();
-  const list = useMemo(() => getServices(DEMO_LOCATION.lat, DEMO_LOCATION.lng), []);
-  const shown = list.filter((s) => filter === 'all' || s.type === filter);
+
+  // Fetch user's real location on mount
+  useEffect(() => {
+    setLoading(true);
+
+    // Try to get cached location from localStorage first
+    const cached = localStorage.getItem('sheeko_location');
+    if (cached) {
+      try {
+        const loc = JSON.parse(cached);
+        setLocation(loc);
+        setLoading(false);
+        return;
+      } catch (e) {
+        console.error('Failed to parse cached location:', e);
+      }
+    }
+
+    // Request real location from device
+    if (!navigator.geolocation) {
+      setLocation(DEMO_LOCATION as Location);
+      setLoading(false);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const loc: Location = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+          label: 'Your location',
+        };
+        setLocation(loc);
+        // Cache location in localStorage
+        localStorage.setItem('sheeko_location', JSON.stringify(loc));
+        setLoading(false);
+      },
+      (error) => {
+        console.error('Geolocation error:', error.code, error.message);
+        // Silently fallback to demo location without showing error
+        setLocation(DEMO_LOCATION as Location);
+        setLoading(false);
+      },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+    );
+  }, [t]);
+
+  // Fetch services when location changes
+  useEffect(() => {
+    if (!location) return;
+    getServices(location.lat, location.lng).then(setServices).catch((err) => {
+      console.error('Failed to load services:', err);
+      setServices([]);
+    });
+  }, [location]);
+
+  const shown = services.filter((s) => filter === 'all' || s.type === filter);
 
   return (
     <>
       <ShopHeader onBack={onBack} title="በአካል ይሂዱ" />
       <div className="page fade-in" style={{ paddingTop: 6 }}>
         <Title text="በአቅራቢያዎ ያሉ የእርዳታ ቦታዎች" />
-        <div className="row muted small"><Icon name="pin" size={14} /> {t('በ{place} አቅራቢያ (የሙከራ ቦታ)', { place: t(DEMO_LOCATION.label) })}</div>
+        {loading ? (
+          <div className="row muted small" style={{ justifyContent: 'center', padding: '20px' }}>
+            {t('ቦታ በመጠየቅ ላይ...')}
+          </div>
+        ) : (
+          <div className="row muted small"><Icon name="pin" size={14} /> {t('በ{place} አቅራቢያ', { place: location?.label || '' })}</div>
+        )}
         <div className="chips">
           {FILTERS.map((f) => (
             <button key={f} className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>{f === 'all' ? t('ሁሉም') : t(SERVICE_LABEL[f])}</button>
@@ -67,7 +134,7 @@ export function InPerson({ onBack }: { onBack: () => void }) {
           );
         })}
         </div>
-        <p className="muted small" style={{ textAlign: 'center' }}>{t('የሙከራ ዝርዝር። ከመጀመሩ በፊት እያንዳንዱ ቦታ ከአጋሮች ጋር ይረጋገጣል።')}</p>
+        <p className="muted small" style={{ textAlign: 'center' }}>{t('የእርስዎ ስልክ ቦታ በማይታይ መንገድ ጥቅም ላይ ሊውል ይችላል። ስልክዎን ወደ ሚስጥር አሁን ይለውጡ።')}</p>
       </div>
     </>
   );

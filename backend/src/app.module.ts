@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { AlertsModule } from './alerts/alerts.module.js';
 import { AiModule } from './ai/ai.module.js';
+import { ServicesModule } from './services/services.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     DashboardModule, // Person 4
     AlertsModule, // Person 4
     AiModule,
+    ServicesModule, // Person 1: GET /api/services
   ],
   controllers: [AppController],
   providers: [AppService],

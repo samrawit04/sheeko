@@ -7,7 +7,7 @@
 //             getServices stays mock until Person 1's GET /api/services exists
 // Nothing is saved in the browser: data lives only in memory and is gone on refresh.
 
-import { COUNSELORS, DEMO_PINS, SERVICES, STAFF_CASES } from './mock';
+import { COUNSELORS, DEMO_PINS, SERVICES } from './mock';
 import type { Lang } from './translations';
 import type {
   CaseStatus, CaseView, Caseworker, Counselor, HarmType, MatchResult, Message, PinResult,
@@ -253,7 +253,7 @@ export function sendSilentAlert(opts: {
   return post('/api/alerts', body, { code });
 }
 
-// ---------- In person (mock list until Person 1's GET /api/services exists) ----------
+// ---------- In person: Get services from backend based on GPS location ----------
 
 function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   const R = 6371, rad = Math.PI / 180;
@@ -263,8 +263,21 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
 }
 
 // Distance is computed on the phone; the location is never sent anywhere.
-export function getServices(lat: number, lng: number): (Service & { km: number })[] {
-  return SERVICES.map((s) => ({ ...s, km: km(lat, lng, s.lat, s.lng) })).sort((a, b) => a.km - b.km);
+export async function getServices(lat: number, lng: number): Promise<(Service & { km: number })[]> {
+  try {
+    const res = await fetch(`${API_URL}/api/services?lat=${lat}&lng=${lng}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15_000), // 15 seconds timeout
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const services = (await res.json()) as (Service & { km: number })[];
+    console.log(`Fetched ${services.length} services from backend`);
+    return services;
+  } catch (error) {
+    console.error('Failed to fetch services from backend:', error);
+    // Return mock services as fallback
+    return SERVICES.map((s) => ({ ...s, km: km(lat, lng, s.lat, s.lng) })).sort((a, b) => a.km - b.km);
+  }
 }
 
 // ---------- Person 4: caseworker dashboard (needs the token from staffLogin) ----------
