@@ -30,7 +30,7 @@ const STEPS = 7;
 
 const empty: ReportInput = { reporter: null, harms: [], when: null, region: null, setting: null, story: '', evidenceCount: 0, wish: null };
 
-export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () => void }) {
+export function ReportFlow({ onHome, onTalk, onSubmitted }: { onHome: () => void; onTalk: () => void; onSubmitted?: (code: string) => void }) {
   const [step, setStep] = useState(0);
   const [r, setR] = useState<ReportInput>(empty);
   const [busy, setBusy] = useState(false);
@@ -42,7 +42,9 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
 
   async function submit() {
     setBusy(true);
-    setResult(await submitReport(r));
+    const res = await submitReport(r);
+    onSubmitted?.(res.code); // saved under her safety PIN: nothing to write down
+    setResult(res);
     setBusy(false);
     scrollTop();
   }
@@ -175,7 +177,6 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
 }
 
 function ReportDone({ result, onHome, onTalk }: { result: ReportResult; onHome: () => void; onTalk: () => void }) {
-  const [copied, setCopied] = useState(false);
   const t = useT();
   return (
     <>
@@ -191,13 +192,12 @@ function ReportDone({ result, onHome, onTalk }: { result: ReportResult; onHome: 
             </div>
           </div>
         )}
-        <div className="card" style={{ textAlign: 'center', border: '2px dashed var(--ink)', padding: 20 }}>
-          <div className="muted small" style={{ fontWeight: 700 }}>{t('የጉዳይ ኮድዎ')}</div>
-          <div className="code" style={{ margin: '6px 0' }}>{result.code}</div>
-          <button className="btn btn-soft" style={{ minHeight: 40 }} onClick={() => { void navigator.clipboard?.writeText(result.code); setCopied(true); }}>
-            {copied ? `✓ ${t('ተቀድቷል')}` : t('ኮዱን ቅዳ')}
-          </button>
-          <p className="muted small" style={{ marginBottom: 0 }}>{t('ይህን ኮድ ያስታውሱ። ስልክዎን የሚፈትሽ ሰው ካለ ስክሪንሾት አያንሱ።')}</p>
+        <div className="note ok" style={{ alignItems: 'flex-start' }}>
+          <Icon name="lock" size={18} />
+          <span>
+            <b>{t('ሪፖርትዎ ደርሷል።')}</b>{' '}
+            {t('ምንም ኮድ ማስታወስ አያስፈልግዎትም፤ በደህንነት ቁጥርዎ ሲገቡ በ«የእኔ ውይይቶች» ውስጥ ያገኙታል።')}
+          </span>
         </div>
         <b style={{ fontSize: 17 }}>{t('ሊረዱዎት የሚችሉ')}</b>
         {result.referrals.map((ref) => (

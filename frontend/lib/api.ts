@@ -1,8 +1,9 @@
 // MOCK API. Every function here matches the contract in lib/types.ts.
 // Each owner replaces their functions with real fetch() calls to the backend:
 //   Person 1: PINs -> DONE, checked on the phone by lib/pinStore.ts (Option A)
-//   Person 2: submitReport, getCase, sendMessage, startChat
+//   Person 2: submitReport (still mock)
 //   Person 3: aiMatch, aiAssistant (risk check + name removal live on the backend)
+//             counsellor chat: getCounselors, startChat, getCase, sendMessage -> DONE, real backend (/api/chat)
 //   Person 4: sendSilentAlert, staff* functions  -> DONE, real backend (see "Person 4" below)
 //             getServices stays mock until Person 1's GET /api/services exists
 // Nothing is saved in the browser: data lives only in memory and is gone on refresh.
@@ -17,18 +18,9 @@ import type {
 const wait = (ms = 600) => new Promise((r) => setTimeout(r, ms));
 const now = () => new Date().toTimeString().slice(0, 5);
 
-// In-memory "database" for the demo.
+// In-memory store for reports made with the mock submitReport() (until Person 1's POST /api/reports exists).
+// Chats are real: they live on the server, see "Counsellor chat" below.
 const cases = new Map<string, CaseView>();
-cases.set('ROSE-47-SUN', {
-  code: 'ROSE-47-SUN',
-  status: 'reviewed',
-  counselor: COUNSELORS[0],
-  messages: [
-    { from: 'counselor', text: 'ሰላም። ሪፖርትዎን አግኝተናል። አሁን ደህና ነዎት?', time: '09:12' },
-    { from: 'me', text: 'አዎ፣ እህቴ ቤት ነኝ።', time: '09:20' },
-    { from: 'counselor', text: 'እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?', time: '09:24' },
-  ],
-});
 
 // ---------- Person 3: AI helpers (mock logic) ----------
 // Danger words in all four app languages (Amharic, English, Afaan Oromoo, Tigrinya). Any match = high risk.
@@ -170,41 +162,6 @@ export async function submitReport(input: ReportInput): Promise<ReportResult> {
   return { code, risk, referrals: referralsFor(input.harms) };
 }
 
-export async function startChat(counselorId: string, shareSummary: boolean, summary: string): Promise<CaseView> {
-  await wait(700);
-  const counselor = COUNSELORS.find((c) => c.id === counselorId)!;
-  const code = newCode();
-  const view: CaseView = {
-    code,
-    status: 'received',
-    counselor,
-    messages: [
-      { from: 'system', text: shareSummary ? `አጭር ማጠቃለያ ለ${counselor.name} ተጋርቷል።` : 'ምንም አልተጋራም። ሲዘጋጁ ይጀምሩ።', time: now() },
-      { from: 'counselor', text: `ሰላም፣ ${counselor.name} እባላለሁ። ${shareSummary ? 'ማጠቃለያዎን አንብቤዋለሁ። ' : ''}ለማዳመጥ እዚህ ነኝ። አሁን እንዴት ነዎት?`, time: now() },
-    ],
-  };
-  void summary;
-  cases.set(code, view);
-  return view;
-}
-
-export async function getCase(code: string): Promise<CaseView | null> {
-  await wait(700);
-  return cases.get(code.trim().toUpperCase()) ?? null;
-}
-
-export async function sendMessage(code: string, text: string, voice = false): Promise<Message[]> {
-  await wait(300);
-  const c = cases.get(code);
-  if (!c) return [];
-  c.messages.push({ from: 'me', text, time: now(), voice });
-  // Mock counselor reply
-  setTimeout(() => {
-    c.messages.push({ from: 'counselor', text: 'ስለነገሩኝ አመሰግናለሁ። ብቻዎን አይደሉም። ያሉዎትን አማራጮች ላስረዳዎት?', time: now() });
-  }, 2500);
-  return [...c.messages];
-}
-
 // ---------- Person 4: real backend (NestJS, /api/auth, /api/dashboard, /api/alerts) ----------
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
@@ -231,6 +188,45 @@ async function call<T>(path: string, init: RequestInit & { code?: string; token?
 }
 const post = <T>(path: string, body: unknown, extra: { code?: string; token?: string } = {}) =>
   call<T>(path, { method: 'POST', body: JSON.stringify(body), ...extra });
+
+// ---------- Person 3: counsellor chat (real backend, /api/counsellors and /api/chat) ----------
+// Her case code is the only key to her chat: sent in the X-Case-Code header, never in the URL, never saved on the phone.
+// Errors are thrown (ApiError) so screens can tell her when something did not go through; no silent mock fallback.
+
+export function getCounselors(): Promise<Counselor[]> {
+  return call('/api/counsellors');
+}
+
+/** Starts an anonymous chat with the counsellor she chose. The summary is sent only if she agreed to share it. */
+export function startChat(counselorId: string, shareSummary: boolean, summary: string): Promise<CaseView> {
+  return post('/api/chat', { counsellorId: counselorId, shareSummary, ...(shareSummary && summary.trim() ? { summary: summary.trim() } : {}) });
+}
+
+/** Her chat by code, or null if the code is unknown. Network/server problems throw. */
+export async function getCase(code: string): Promise<CaseView | null> {
+  const local = cases.get(code.trim().toUpperCase()); // a report made with the mock submitReport()
+  if (local) return { ...local, messages: [...local.messages] };
+  try {
+    return await call<CaseView>('/api/chat', { code });
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 404) return null;
+    throw e;
+  }
+}
+
+export async function sendMessage(code: string, text: string, voice = false): Promise<Message[]> {
+  const local = cases.get(code);
+  if (local) {
+    local.messages.push({ from: 'me', text, time: now(), voice });
+    return [...local.messages];
+  }
+  return post('/api/chat/messages', { text }, { code });
+}
+
+/** She can withdraw (or give) consent to share her summary at any time. */
+export function setSummaryConsent(code: string, consent: boolean): Promise<{ consent: boolean }> {
+  return call('/api/chat/consent', { method: 'PATCH', body: JSON.stringify({ consent }), code });
+}
 
 /** F6 silent alert / F16 emergency PIN. The server sends the SMS (mock) and alerts the dashboard.
  *  Trusted contacts' numbers are never stored; location is sent only because she triggered the alert. */

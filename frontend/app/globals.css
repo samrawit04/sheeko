@@ -26,7 +26,9 @@
 html, body { margin: 0; padding: 0; height: 100%; }
 
 body {
-  font-family: 'Noto Sans Ethiopic', 'Nyala', 'Ebrima', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Latin letters and digits in Inter, Ge'ez script in Noto Sans Ethiopic (both bundled, see layout.tsx). */
+  font-family: 'Inter Variable', 'Noto Sans Ethiopic Variable', 'Noto Sans Ethiopic', 'Nyala', 'Ebrima', system-ui, sans-serif;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -59,7 +61,7 @@ a { color: inherit; }
 .announce { display: none; }
 .subnav { display: none; }
 .logo-lockup { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.wordmark { font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--ink); }
+.wordmark { font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-family: 'Inter Variable', 'Segoe UI', system-ui, sans-serif; color: var(--ink); }
 .wordmark b { color: var(--green); }
 .nav-icons { display: none; }
 @media (min-width: 900px) {
@@ -92,7 +94,15 @@ a { color: inherit; }
 .icon-btn { position: relative; width: 42px; height: 42px; border-radius: 12px; border: none; background: transparent; display: grid; place-items: center; }
 .icon-btn:active { background: var(--surface); }
 .count { position: absolute; top: 5px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--rose); color: #fff; font-size: 10px; font-weight: 700; display: grid; place-items: center; }
-.exit-pill { display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; }
+.exit-pill { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #dc2626; color: #fff; font-weight: 700; font-size: 13px; white-space: nowrap; box-shadow: 0 6px 16px -8px rgba(220, 38, 38, 0.8); }
+.exit-pill:hover { background: #b91c1c; }
+/* Small phones: keep logo, language and quick exit on one row. */
+@media (max-width: 480px) {
+  .header .head-row { flex-wrap: nowrap; gap: 6px; }
+  .header .language-select.compact { max-width: 92px; padding: 0 22px 0 10px; background-position: right 7px center; }
+  .exit-pill { padding: 0 11px; gap: 4px; font-size: 12.5px; }
+  .header .crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
 
 .search { order: 10; width: 100%; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px 0 14px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); color: var(--muted); font-size: 14px; transition: border-color 0.15s, box-shadow 0.15s; }
 .search:focus-within { border-color: var(--green); box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15); }
@@ -116,7 +126,9 @@ a { color: inherit; }
 .h1 { margin: 4px 0 0; font-size: 24px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; }
 .h2 { margin: 0; font-size: 18px; font-weight: 800; }
 .muted { color: var(--muted); font-size: 14px; line-height: 1.55; }
-.small { font-size: 12px; }
+.small { font-size: 12.5px; }
+/* Ge'ez letters touch when squeezed: no negative letter-spacing for Amharic/Tigrinya text. */
+html:lang(am) :where(h1, h2, h3, .h1, .auth-title, .auth-welcome h2, b, strong), html:lang(ti) :where(h1, h2, h3, .h1, .auth-title, .auth-welcome h2, b, strong) { letter-spacing: 0; }
 .row { display: flex; align-items: center; gap: 10px; }
 .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
@@ -463,3 +475,33 @@ tr.trow:hover, tr.trow.on { background: #fbf7f2; }
 .pin-dots i { flex-shrink: 0; }
 
 .auth-step { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; opacity: 0.75; text-transform: uppercase; }
+
+/* ---------- counsellor chat: clean messenger layout ---------- */
+.chatpage { max-width: 760px; margin: 0 auto; padding: 12px 16px 104px; display: flex; flex-direction: column; gap: 10px; }
+.chat-top { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.chat-avatar { position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #4ade80, #15803d); color: #fff; font-weight: 700; font-size: 18px; }
+.chat-avatar.big { width: 64px; height: 64px; font-size: 26px; }
+.chat-avatar i { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: #c9cfcb; border: 2px solid #fff; }
+.chat-avatar i.on { background: #22c55e; }
+.chat-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.chat-who b { font-size: 16px; }
+.chat-who span { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-status { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f2; color: var(--muted); }
+.chat-status.s-reviewed, .chat-status.s-referred { background: #dcfce7; color: #15803d; }
+.chat-stream { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px 0; }
+.chat-secure { align-self: center; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); padding: 4px 10px; margin: 4px 0 6px; border-radius: 999px; background: #f3f6f4; }
+.chat-sys { align-self: center; max-width: 85%; text-align: center; font-size: 12.5px; color: var(--muted); padding: 2px 8px; }
+.chat-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 36px 16px; }
+.chat-empty b { font-size: 18px; margin-top: 4px; }
+.chat-empty span:last-child { font-size: 14px; color: var(--muted); max-width: 300px; }
+.msg { max-width: 78%; padding: 9px 14px 7px; border-radius: 20px; font-size: 15px; line-height: 1.6; }
+.msg p { margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+.msg time { display: block; text-align: right; font-size: 11px; margin-top: 2px; opacity: 0.65; }
+.msg.me { align-self: flex-end; background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; border-bottom-right-radius: 6px; }
+.msg.them { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.chat-alert { align-self: flex-end; font-size: 12.5px; font-weight: 600; color: var(--danger); padding: 0 6px; }
+.chat-composer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; align-items: center; padding: 10px max(16px, calc(50% - 364px)) calc(12px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+.chat-composer input { flex: 1; min-width: 0; height: 48px; border: 1.5px solid var(--line); border-radius: 999px; padding: 0 18px; font-size: 15px; background: #fff; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.chat-composer input:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15); }
+.chat-composer button { flex-shrink: 0; width: 48px; height: 48px; border: none; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #22c55e, #15803d); transition: opacity 0.15s; }
+.chat-composer button:disabled { opacity: 0.45; cursor: default; }

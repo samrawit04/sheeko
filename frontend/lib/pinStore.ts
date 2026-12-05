@@ -6,7 +6,9 @@
 //   - pin:   the SHOPPING PIN as a slow one-way hash (PBKDF2-SHA256)
 //   - cards: two encrypted "saved cards" records
 // The SAFETY (and optional emergency) PIN is never stored: it is the key that opens one "cards"
-// record. The second record is random filler of the same size. Every unlock does the same amount
+// record. The second record is random filler of the same size.
+// Her chats: the safety-PIN record also holds the codes of her chats with counsellors, so her safety
+// PIN is the only code she needs (see openVault). They stay inside the same fixed-size encrypted record. Every unlock does the same amount
 // of work, so the time it takes reveals nothing.
 //
 // Limit (accepted: the team chose simple 4-digit PINs): someone with the phone and skills could try
@@ -65,28 +67,40 @@ async function aesKey(pin: string, salt: Uint8Array) {
 }
 
 /** A "cards" record that only `pin` opens. Padded so every record has the same size. */
+interface RoleRecord { role: Exclude<PinRole, 'shop'>; cards: { brand: string; last4: string }[]; chats?: string[] }
+
 async function sealRole(pin: string, role: Exclude<PinRole, 'shop'>): Promise<Sealed> {
   const salt = random(16);
+  return sealWith(await aesKey(pin, salt), salt, { role, cards: [{ brand: 'telebirr', last4: '4821' }] });
+}
+
+/** Encrypts a record with an already-derived key, padded to the fixed size. */
+async function sealWith(key: CryptoKey, salt: Uint8Array, record: RoleRecord): Promise<Sealed> {
   const iv = random(12);
-  const body = JSON.stringify({ role, cards: [{ brand: 'telebirr', last4: '4821' }] });
+  const body = enc.encode(JSON.stringify(record));
   const padded = new Uint8Array(BLOB_BYTES - 16); // AES-GCM adds a 16-byte tag
-  padded.set(enc.encode(body));
-  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv as BufferSource }, await aesKey(pin, salt), padded);
+  if (body.length > padded.length) throw new Error('record too large');
+  padded.set(body);
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, padded);
   return { salt: b64(salt), iv: b64(iv), data: b64(data) };
 }
 
 /** Random filler that no PIN opens, same shape and size as a real record. */
 const filler = (): Sealed => ({ salt: b64(random(16)), iv: b64(random(12)), data: b64(random(BLOB_BYTES)) });
 
-async function openRole(pin: string, s: Sealed): Promise<Exclude<PinRole, 'shop'> | null> {
+async function openRecord(pin: string, s: Sealed): Promise<{ record: RoleRecord; key: CryptoKey } | null> {
   try {
-    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(s.iv) as BufferSource }, await aesKey(pin, unb64(s.salt)), unb64(s.data) as BufferSource);
-    const text = dec.decode(plain).replace(/\0+$/, '');
-    const role = (JSON.parse(text) as { role?: string }).role;
-    return role === 'safe' || role === 'emergency' ? role : null;
+    const key = await aesKey(pin, unb64(s.salt));
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(s.iv) as BufferSource }, key, unb64(s.data) as BufferSource);
+    const record = JSON.parse(dec.decode(plain).replace(/\0+$/, '')) as RoleRecord;
+    return record.role === 'safe' || record.role === 'emergency' ? { record, key } : null;
   } catch {
     return null; // wrong PIN (or filler): AES-GCM refuses to open it
   }
+}
+
+async function openRole(pin: string, s: Sealed): Promise<Exclude<PinRole, 'shop'> | null> {
+  return (await openRecord(pin, s))?.record.role ?? null;
 }
 
 // ---------- public API ----------
@@ -133,7 +147,46 @@ export async function checkPin(pin: string): Promise<PinCheck> {
   return result;
 }
 
-/** "Forgot passcode?": back to the first-visit setup. Her case data lives on the server (case code). */
+// ---------- her chats, unlocked by the safety PIN ----------
+
+/** Codes of her chats, newest first. Held in memory only while the safety side is open. */
+export interface Vault {
+  chats: string[];
+  /** Remembers a new chat under her safety PIN (re-encrypts the same fixed-size record). */
+  addChat: (code: string) => Promise<void>;
+}
+
+const MAX_CHATS = 5; // keeps the record within its fixed size
+
+/** Opens her safety-PIN record. Returns null for any other PIN. The derived key stays in memory, never stored. */
+export async function openVault(pin: string): Promise<Vault | null> {
+  const a = read();
+  if (!a) return null;
+  for (const index of [0, 1] as const) {
+    const opened = await openRecord(pin, a.cards[index]);
+    if (!opened || opened.record.role !== 'safe') continue;
+    const { key } = opened;
+    const salt = unb64(a.cards[index].salt);
+    let record = opened.record;
+    const vault: Vault = {
+      chats: [...(record.chats ?? [])],
+      async addChat(code: string) {
+        const chats = [code, ...(record.chats ?? []).filter((c) => c !== code)].slice(0, MAX_CHATS);
+        record = { ...record, chats };
+        const fresh = read();
+        if (!fresh) return;
+        const cards = [...fresh.cards] as [Sealed, Sealed];
+        cards[index] = await sealWith(key, salt, record);
+        write({ ...fresh, cards });
+        vault.chats = [...chats];
+      },
+    };
+    return vault;
+  }
+  return null;
+}
+
+/** "Forgot passcode?": back to the first-visit setup. This also forgets which chats were hers on this phone. */
 export function resetAccount(): void {
   localStorage.removeItem(STORAGE_KEY);
 }
@@ -149,4 +202,6 @@ export const DEMO_PINS = { shop: '1111', safe: '2580', emergency: '9999' };
 
 export async function createDemoAccount(): Promise<void> {
   await createAccount(DEMO_PINS.shop, DEMO_PINS.safe, DEMO_PINS.emergency);
+  // The seeded demo chat (backend `npm run db:seed`) opens with the safety PIN like a real one.
+  await (await openVault(DEMO_PINS.safe))?.addChat('ROSE-47-SUN');
 }

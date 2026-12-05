@@ -3,6 +3,7 @@ import { DataSource } from 'typeorm';
 import { entities } from './entities.js';
 import { InitialSchema1764890000000 } from './migrations/1764890000000-InitialSchema.js';
 import { AlertDetails1764950000000 } from './migrations/1764950000000-AlertDetails.js';
+import { ChatCounsellors1765000000000 } from './migrations/1765000000000-ChatCounsellors.js';
 
 if (existsSync('.env')) {
   process.loadEnvFile('.env');
@@ -20,7 +21,7 @@ export default new DataSource({
   entities,
   installExtensions: false,
   uuidExtension: 'pgcrypto',
-  migrations: [InitialSchema1764890000000, AlertDetails1764950000000],
+  migrations: [InitialSchema1764890000000, AlertDetails1764950000000, ChatCounsellors1765000000000],
   migrationsTransactionMode: 'all',
   synchronize: false,
   logging: false,

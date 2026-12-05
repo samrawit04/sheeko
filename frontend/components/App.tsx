@@ -10,11 +10,11 @@ import { DEMO_LOCATION, DEMO_TRUSTED_CONTACTS } from '@/lib/mock';
 import type { CaseView } from '@/lib/types';
 import { PinScreen } from '@/features/disguise/PinScreen';
 import { SetupScreen } from '@/features/disguise/SetupScreen';
-import { hasAccount } from '@/lib/pinStore';
+import { hasAccount, type Vault } from '@/lib/pinStore';
 import { Shop } from '@/features/disguise/Shop';
 import { SupportHome } from '@/features/disguise/SupportHome';
 import { ReportFlow } from '@/features/report/ReportFlow';
-import { CaseChat, CodeEntry } from '@/features/report/CaseChat';
+import { CaseChat, MyChats } from '@/features/report/CaseChat';
 import { TalkMatch } from '@/features/ai/TalkMatch';
 import { Assistant } from '@/features/ai/Assistant';
 import { Urgent } from '@/features/help/Urgent';
@@ -40,11 +40,16 @@ export function App() {
   const [mode, setMode] = useState<Mode>('starting');
   const [screen, setScreen] = useState<Screen>('home');
   const [chat, setChat] = useState<CaseView | null>(null);
+  // Her chat list, unlocked by the safety PIN. Memory only: wiped on exit, lock and timeout.
+  const [vault, setVault] = useState<Vault | null>(null);
+  const [chatCodes, setChatCodes] = useState<string[]>([]);
   const [session, setSession] = useState(0); // bump to wipe all screen state
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const wipe = useCallback(() => {
     setChat(null);
+    setVault(null);
+    setChatCodes([]);
     setScreen('home');
     setSession((s) => s + 1);
     window.history.replaceState(null, '', '/');
@@ -95,7 +100,7 @@ export function App() {
     content = (
       <PinScreen
         onReset={() => setMode('setup')}
-        onUnlock={(r) => {
+        onUnlock={(r, v) => {
           if (r === 'emergency') {
             // F16 Emergency PIN: looks like the shop, alert goes out silently.
             // A failure must never show: the screen has to look like a normal shop.
@@ -105,7 +110,11 @@ export function App() {
               location: { lat: DEMO_LOCATION.lat, lng: DEMO_LOCATION.lng },
             }).catch(() => {});
             setMode('shop');
-          } else setMode(r);
+          } else {
+            setVault(v);
+            setChatCodes(v?.chats ?? []);
+            setMode(r);
+          }
         }}
       />
     );
@@ -117,7 +126,13 @@ export function App() {
     );
   } else {
     const home = () => go('home');
-    const openChat = (c: CaseView) => { setChat(c); go('chat'); };
+    const openChat = (c: CaseView) => { setChat(c); go('chat'); remember(c.code); };
+    // New chats (and reports) are saved under her safety PIN, so she never has to note a code.
+    const remember = (code: string) => {
+      if (!vault || chatCodes[0] === code) return;
+      setChatCodes((codes) => [code, ...codes.filter((x) => x !== code)]);
+      vault.addChat(code).catch(() => {});
+    };
     const activeTab = screen === 'chat' ? 'case' : ['home', 'urgent', 'case', 'inperson'].includes(screen) ? screen : 'home';
     const nav = { tabs: SAFE_TABS, active: activeTab, onChange: (id: string) => (id === 'exit' ? exit() : go(id as Screen)) };
     content = (
@@ -125,11 +140,11 @@ export function App() {
       <NavContext.Provider value={nav}>
         <div key={session}>
           {screen === 'home' && <SupportHome go={go} />}
-          {screen === 'urgent' && <Urgent onBack={home} code={chat?.code} />}
-          {screen === 'report' && <ReportFlow onHome={home} onTalk={() => go('talk')} />}
-          {screen === 'talk' && <TalkMatch onBack={home} onChat={openChat} onUrgent={() => go('urgent')} onHaveCode={() => go('case')} />}
+          {screen === 'urgent' && <Urgent onBack={home} code={chat?.code ?? chatCodes[0]} />}
+          {screen === 'report' && <ReportFlow onHome={home} onTalk={() => go('talk')} onSubmitted={remember} />}
+          {screen === 'talk' && <TalkMatch onBack={home} onChat={openChat} onUrgent={() => go('urgent')} onMyChats={chatCodes.length ? () => go('case') : undefined} />}
           {screen === 'inperson' && <InPerson onBack={home} />}
-          {screen === 'case' && <CodeEntry onHome={home} onOpen={openChat} />}
+          {screen === 'case' && <MyChats codes={chatCodes} onHome={home} onOpen={openChat} onTalk={() => go('talk')} />}
           {screen === 'chat' && chat && <CaseChat initial={chat} onBack={home} />}
           {screen !== 'chat' && (
             <>

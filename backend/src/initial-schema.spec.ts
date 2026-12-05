@@ -9,6 +9,8 @@ import { entities } from './entities.js';
 import { Evidence } from './evidence/evidence.entity.js';
 import { Message } from './messages/message.entity.js';
 import { InitialSchema1764890000000 } from './migrations/1764890000000-InitialSchema.js';
+import { AlertDetails1764950000000 } from './migrations/1764950000000-AlertDetails.js';
+import { ChatCounsellors1765000000000 } from './migrations/1765000000000-ChatCounsellors.js';
 import { Organization } from './organizations/organization.entity.js';
 import { Report } from './reports/report.entity.js';
 import { Service } from './services/service.entity.js';
@@ -18,6 +20,8 @@ const databaseUrl = process.env.DATABASE_TEST_URL;
 describe.skipIf(!databaseUrl)('initial PostgreSQL schema', () => {
   const schema = `test_${randomUUID().replaceAll('-', '')}`;
   const migration = new InitialSchema1764890000000();
+  // Later migrations add columns the entities map, so apply them too.
+  const later = [new AlertDetails1764950000000(), new ChatCounsellors1765000000000()];
   let dataSource: DataSource;
   let runner: QueryRunner;
 
@@ -35,6 +39,7 @@ describe.skipIf(!databaseUrl)('initial PostgreSQL schema', () => {
     await runner.query(`CREATE SCHEMA "${schema}"`);
     await runner.query(`SET search_path TO "${schema}", pg_catalog`);
     await migration.up(runner);
+    for (const m of later) await m.up(runner);
   });
 
   afterAll(async () => {

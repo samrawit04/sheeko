@@ -13,14 +13,23 @@ const CASEWORKERS = [
   { username: 'hotline', org: '7711 Hotline (demo)' },
 ];
 
+// Same fictional people as the frontend's COUNSELORS (lib/mock.ts), so the AI match finds them by name.
+const COUNSELLORS = [
+  { name: 'ሐና ተስፋዬ', type: 'lawyer', specialty: 'የቤተሰብ ሕግ፣ የጥበቃ ትዕዛዝ', org: 'የሴቶች የሕግ ድጋፍ ማኅበር (ሙከራ)', languages: ['አማርኛ', 'አፋን ኦሮሞ'], online: true },
+  { name: 'ሜሮን አለሙ', type: 'lawyer', specialty: 'የኦንላይን ጥቃት፣ የፎቶ ማስፈራሪያ', org: 'የሴቶች የሕግ ድጋፍ ማኅበር (ሙከራ)', languages: ['አማርኛ', 'እንግሊዝኛ'], online: true },
+  { name: 'ሰላማዊት በቀለ', type: 'psychologist', specialty: 'የስሜት ቁስልና የሥነ-ልቦና ድጋፍ', org: 'የአንድ ማዕከል አገልግሎት (ሙከራ)', languages: ['አማርኛ', 'ትግርኛ'], online: true },
+  { name: 'ትዕግስት ኃይሌ', type: 'social_worker', specialty: 'መጠለያ፣ ገንዘብ፣ ቀጣይ እርምጃዎች', org: 'የሴቶች መጠለያ (ሙከራ)', languages: ['አማርኛ'], online: false },
+  { name: 'ዶ/ር ሊዲያ መኮንን', type: 'health_worker', specialty: 'የጾታዊ ጥቃት ሕክምና፣ ጉዳት፣ እርግዝና', org: 'የአንድ ማዕከል አገልግሎት (ሙከራ)', languages: ['አማርኛ', 'አፋን ኦሮሞ'], online: true },
+] as const;
+
 type SeedCase = {
   code: string; org: string | null; risk: 'high' | 'medium' | 'low'; status: 'open' | 'in_progress' | 'referred' | 'closed';
-  daysAgo: number; consent: boolean; summary?: string; report: ReportContent; urgent?: boolean;
+  daysAgo: number; consent: boolean; summary?: string; report: ReportContent; urgent?: boolean; counsellor?: string;
   messages?: { from: 'her' | 'counsellor'; text: string }[];
 };
 
 const CASES: SeedCase[] = [
-  { code: 'ROSE-47-SUN', org: 'EWLA (demo)', risk: 'high', status: 'in_progress', daysAgo: 0, consent: true,
+  { code: 'ROSE-47-SUN', org: 'EWLA (demo)', risk: 'high', status: 'in_progress', daysAgo: 0, consent: true, counsellor: 'ሐና ተስፋዬ',
     summary: 'በባለቤቷ ተደጋጋሚ አካላዊ ጥቃት፤ ትናንት ማታ ዛቻ ደርሶባታል። አሁን በዘመድ ቤት ናት።',
     report: { reporter: 'self', harms: ['physical', 'emotional'], when: 'week', region: 'አዲስ አበባ', setting: 'ቤት', wish: 'talk',
       story: 'ባለቤቴ █████ ዳግመኛ መታኝ፣ ለማንም ብናገር እንደሚጎዳኝ ተናገረ። ስልኬ █████ ነው…' },
@@ -53,7 +62,7 @@ await dataSource.initialize();
 try {
   const hasher = new PasswordHasher();
   const hash = await hasher.hash(DEMO_PASSWORD);
-  let made = { orgs: 0, caseworkers: 0, cases: 0 };
+  let made = { orgs: 0, caseworkers: 0, cases: 0, counsellors: 0 };
 
   await dataSource.transaction(async (tx) => {
     const orgId: Record<string, string> = {};
@@ -68,13 +77,30 @@ try {
         [orgId[w.org], w.username, hash]);
       if (ins[0]) made.caseworkers++;
     }
+    // Counsellors: added if missing, details refreshed if they already exist.
+    const counsellorId: Record<string, string> = {};
+    for (const [i, c] of COUNSELLORS.entries()) {
+      const rows: { id: string; inserted: boolean }[] = await tx.query(
+        `INSERT INTO counsellors (name, type, specialty, org, languages, online, sort) VALUES ($1, $2, $3, $4, $5, $6, $7)
+         ON CONFLICT (name) DO UPDATE SET type = EXCLUDED.type, specialty = EXCLUDED.specialty, org = EXCLUDED.org,
+           languages = EXCLUDED.languages, online = EXCLUDED.online, sort = EXCLUDED.sort
+         RETURNING id, (xmax = 0) AS inserted`,
+        [c.name, c.type, c.specialty, c.org, [...c.languages], c.online, i]);
+      if (rows[0].inserted) made.counsellors++;
+      counsellorId[c.name] = rows[0].id;
+    }
     for (const c of CASES) {
       const ins: { id: string }[] = await tx.query(
-        `INSERT INTO cases (code_hmac, organization_id, status, risk, summary_consent, summary_ciphertext, created_at, updated_at, last_activity_at)
-         VALUES ($1, $2, $3, $4, $5, $6, now() - make_interval(days => $7), now() - make_interval(days => $7), now() - make_interval(days => $7))
+        `INSERT INTO cases (code_hmac, organization_id, status, risk, summary_consent, summary_ciphertext, counsellor_id, created_at, updated_at, last_activity_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $8, now() - make_interval(days => $7), now() - make_interval(days => $7), now() - make_interval(days => $7))
          ON CONFLICT (code_hmac) DO NOTHING RETURNING id`,
-        [hashCaseCode(c.code), c.org ? orgId[c.org] : null, c.status, c.risk, c.consent, c.consent && c.summary ? encrypt(c.summary) : null, c.daysAgo]);
-      if (!ins[0]) continue;
+        [hashCaseCode(c.code), c.org ? orgId[c.org] : null, c.status, c.risk, c.consent, c.consent && c.summary ? encrypt(c.summary) : null, c.daysAgo,
+         c.counsellor ? counsellorId[c.counsellor] : null]);
+      if (!ins[0]) {
+        // Seeded before the chat existed: link the demo counsellor so the chat shows who she's talking to.
+        if (c.counsellor) await tx.query('UPDATE cases SET counsellor_id = $2 WHERE code_hmac = $1 AND counsellor_id IS NULL', [hashCaseCode(c.code), counsellorId[c.counsellor]]);
+        continue;
+      }
       made.cases++;
       const id = ins[0].id;
       await tx.query('INSERT INTO reports (case_id, content_ciphertext) VALUES ($1, $2)', [id, encryptJson(c.report)]);
@@ -90,7 +116,7 @@ try {
       }
     }
   });
-  console.log(`Demo data: +${made.orgs} organisations, +${made.caseworkers} caseworkers, +${made.cases} cases (existing ones skipped).`);
+  console.log(`Demo data: +${made.orgs} organisations, +${made.caseworkers} caseworkers, +${made.counsellors} counsellors, +${made.cases} cases (existing ones skipped).`);
   console.log(`Logins: ${CASEWORKERS.map((w) => w.username).join(' / ')} · password ${DEMO_PASSWORD}`);
 } finally {
   await dataSource.destroy();

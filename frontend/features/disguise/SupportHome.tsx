@@ -39,16 +39,16 @@ export function SupportHome({ go }: { go: (s: Screen) => void }) {
           ))}
         </div>
         <button className="card row" style={{ textAlign: 'left', maxWidth: 760 }} onClick={() => go('case')}>
-          <span className="avatar" style={{ background: 'var(--surface)' }}><Icon name="lock" /></span>
+          <span className="avatar" style={{ background: 'var(--surface)' }}><Icon name="chat" /></span>
           <span style={{ flex: 1 }}>
-            <b>{t('ኮድ አለኝ')}</b>
-            <span className="muted small" style={{ display: 'block' }}>{t('ሪፖርትዎን ይመልከቱ ወይም ውይይት ይቀጥሉ')}</span>
+            <b>{t('የእኔ ውይይቶች')}</b>
+            <span className="muted small" style={{ display: 'block' }}>{t('ውይይትዎን ይቀጥሉ ወይም ሪፖርትዎን ይመልከቱ')}</span>
           </span>
           <Icon name="chevron" size={18} />
         </button>
         <div className="note rose" style={{ maxWidth: 760 }}>
           <Icon name="shield" size={18} />
-          <span>{t('ስም የለም። መለያ የለም። በዚህ ስልክ ላይ ምንም አይቀመጥም። «ውጣ»ን ወይም Esc ቁልፍን ሲጫኑ ወዲያው ወደ ሱቁ ይመለሳል።')}</span>
+          <span>{t('ስም የለም። መለያ የለም። ውይይቶችዎ በደህንነት ቁጥርዎ ብቻ ይከፈታሉ። «ውጣ»ን ወይም Esc ቁልፍን ሲጫኑ ወዲያው ወደ ሱቁ ይመለሳል።')}</span>
         </div>
       </div>
     </>

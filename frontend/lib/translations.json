@@ -114,6 +114,11 @@
     "om": "Hospitaala",
     "ti": "ሆስፒታል"
   },
+  "ለ{name} ሰላም ይበሉ": {
+    "en": "Say hello to {name}",
+    "om": "{name} nagaa gaafadhu",
+    "ti": "ን{name} ሰላም በሊ"
+  },
   "ለሌላ ሰው ነው ሪፖርት የማደርገው": {
     "en": "I am reporting for someone else",
     "om": "Nama biraaf gabaasaan jira",
@@ -329,6 +334,11 @@
     "om": "Ergaa barreessi…",
     "ti": "መልእኽቲ ጽሓፉ…"
   },
+  "መልእክትዎ አልተላከም። ኢንተርኔትዎን ይፈትሹና እንደገና ይላኩ።": {
+    "en": "Your message wasn't sent. Check your internet and send it again.",
+    "om": "Ergaan kee hin ergamne. Interneetii kee ilaalii irra deebi'ii ergi.",
+    "ti": "መልእኽትኺ ኣይተለኣኸን። ኢንተርነትኪ ፈትሽኪ ደጊምኪ ስደዲ።"
+  },
   "መልእክቶች": {
     "en": "Messages",
     "om": "Ergaawwan",
@@ -534,6 +544,11 @@
     "om": "Homtuu hin qoodamne. Yeroo qophoofte jalqabi.",
     "ti": "ዋላ ሓንቲ ኣይተኻፈለን። ምስ ተዳለኹም ጀምሩ።"
   },
+  "ምንም ኮድ ማስታወስ አያስፈልግዎትም፤ በደህንነት ቁጥርዎ ሲገቡ በ«የእኔ ውይይቶች» ውስጥ ያገኙታል።": {
+    "en": "No code to remember: when you sign in with your safety PIN, you will find it in \"My chats\".",
+    "om": "Koodii yaadachuun si hin barbaachisu: yeroo lakkoofsa nageenya keetiin seentu, \"Haasawa koo\" keessatti argatta.",
+    "ti": "ዝኾነ ኮድ ምዝካር ኣየድልየክን፤ ብቑጽሪ ድሕንነትኪ ምስ ኣተኺ ኣብ «ዕላላተይ» ክትረኽብዮ ኢኺ።"
+  },
   "ምድቦች": {
     "en": "Categories",
     "om": "Gosoota",
@@ -583,6 +598,11 @@
     "en": "Report received",
     "om": "Gabaasni gaheera",
     "ti": "ሪፖርት በጺሑ"
+  },
+  "ሪፖርትዎ ደርሷል።": {
+    "en": "Your report was received.",
+    "om": "Gabaasni kee ga'eera.",
+    "ti": "ጸብጻብኪ በጺሑ ኣሎ።"
   },
   "ሪፖርትዎ ደርሷል። ባለሙያ እዚህ ይመልስልዎታል።": {
     "en": "Your report has arrived. A professional will reply here.",
@@ -739,6 +759,11 @@
     "om": "Maqaan hin jiru. Herregni hin jiru. Bilbila kana irratti homtuu hin olkaa'amu. “Ba'i” ykn furtuu Esc yoo tuqxe, battaluma gara suuqiitti deebita.",
     "ti": "ስም የለን። ሕሳብ የለን። ኣብዚ ስልኪ ዋላ ሓንቲ ኣይዕቀብን። “ውጻእ” ወይ Esc ምስ ጠወቕኩም ብቕጽበት ናብ ድኳን ትምለሱ።"
   },
+  "ስም የለም። መለያ የለም። ውይይቶችዎ በደህንነት ቁጥርዎ ብቻ ይከፈታሉ። «ውጣ»ን ወይም Esc ቁልፍን ሲጫኑ ወዲያው ወደ ሱቁ ይመለሳል።": {
+    "en": "No name. No account. Your chats open only with your safety PIN. Press \"Exit\" or Esc to go straight back to the shop.",
+    "om": "Maqaan hin jiru. Herregni hin jiru. Haasawni kee lakkoofsa nageenya keetiin qofa banama. \"Ba'i\" ykn Esc tuqi, battalumatti gara suuqiitti deebita.",
+    "ti": "ስም የለን። ኣካውንት የለን። ዕላላትኪ ብቑጽሪ ድሕንነትኪ ጥራይ ይኽፈቱ። «ውጻእ» ወይ Esc ምስ ጠወቕኪ ብቕጽበት ናብ ድኳን ትምለሲ።"
+  },
   "ስም-አልባ ድምሮች ብቻ። ምንም የግል መረጃ የለም።": {
     "en": "Anonymous totals only. No personal data.",
     "om": "Ida'ama maqaa malee qofa. Odeeffannoon dhuunfaa hin jiru.",
@@ -793,6 +818,11 @@
     "en": "Decrease",
     "om": "Hir'isi",
     "ti": "ኣጉድል"
+  },
+  "ቀደም ብለው የጀመሯቸውን ውይይቶች ይመልከቱ": {
+    "en": "See the chats you started before",
+    "om": "Haasawa duraan jalqabde ilaali",
+    "ti": "ቅድሚ ሕጂ ዝጀመርክዮም ዕላላት ርኣዪ"
   },
   "ቀጣዩ ጊዜ መተግበሪያውን ሲከፍቱ፣ የድጋፍ ቁጥርዎን ያስገቡ።": {
     "en": "Next time you open the app, enter your support number.",
@@ -989,6 +1019,11 @@
     "om": "Ji'a kana",
     "ti": "ኣብዚ ወርሒ"
   },
+  "በደህንነት ቁጥርዎ የተጠበቁ። ሌላ ኮድ ማስታወስ አያስፈልግዎትም።": {
+    "en": "Protected by your safety PIN. No other code to remember.",
+    "om": "Lakkoofsa nageenya keetiin eegaman. Koodii biraa yaadachuun si hin barbaachisu.",
+    "ti": "ብቑጽሪ ድሕንነትኪ ዝተሓለዉ። ካልእ ኮድ ምዝካር ኣየድልየክን።"
+  },
   "በደህንነት በመላክ ላይ…": {
     "en": "Sending securely…",
     "om": "Nageenyaan ergaa jira…",
@@ -1023,6 +1058,11 @@
     "en": "Very beautiful! Exactly like the photo. Arrived fast.",
     "om": "Baay'ee bareedaa! Akkuma suuraa irratti mul'atu. Dafee gahe.",
     "ti": "ኣዝዩ ጽቡቕ! ልክዕ ከም ኣብ ስእሊ። ቀልጢፉ በጺሑ።"
+  },
+  "በፍጥነት ውጣ": {
+    "en": "Quick exit",
+    "om": "Saffisaan ba'i",
+    "ti": "ቀልጢፍኪ ውጺ"
   },
   "ባለ 6 አሃዝ የይለፍ ቁጥር ይፍጠሩ": {
     "en": "Create a 6-digit passcode",
@@ -1299,6 +1339,11 @@
     "om": "Waan amma siif nagaa ta'e filadhu",
     "ti": "ሕጂ ንዓኹም ውሑስ ዝኾነ ምረጹ"
   },
+  "አሁን መገናኘት አልተቻለም። ኢንተርኔትዎን ይፈትሹና እንደገና ይሞክሩ።": {
+    "en": "Couldn't connect right now. Check your internet and try again.",
+    "om": "Amma walqunnamuu hin dandeenye. Interneetii kee ilaalii irra deebi'ii yaali.",
+    "ti": "ሕጂ ምርኻብ ኣይተኻእለን። ኢንተርነትኪ ፈትሽኪ ደጊምኪ ፈትኒ።"
+  },
   "አሁን አይደለም": {
     "en": "Not now",
     "om": "Amma miti",
@@ -1329,6 +1374,11 @@
     "om": "Ammallee itti fufaa jira",
     "ti": "ሕጂ'ውን ይቕጽል ኣሎ"
   },
+  "አልተላከም። እንደገና ይሞክሩ።": {
+    "en": "Not sent. Try again.",
+    "om": "Hin ergamne. Irra deebi'ii yaali.",
+    "ti": "ኣይተለኣኸን። ደጊምኪ ፈትኒ።"
+  },
   "አማራ": {
     "en": "Amhara",
     "om": "Amaaraa",
@@ -1343,6 +1393,21 @@
     "en": "A counsellor or lawyer replies in this app",
     "om": "Gorsaan ykn abukaatoon appii kana keessatti deebisa",
     "ti": "ኣማኻሪ ወይ ጠበቓ ኣብዚ ኣፕ ይምልስ"
+  },
+  "አማካሪዎ በቅርቡ እዚህ ይመልስልዎታል።": {
+    "en": "Your counsellor will reply here soon.",
+    "om": "Gorsaan kee dhiheenyatti asitti siif deebisa.",
+    "ti": "ኣማኻሪኺ ብቕልጡፍ ኣብዚ ክምልሰልኪ እዩ።"
+  },
+  "አማካሪዎ እዚህ ይመልስልዎታል። ኮድዎን ይያዙ፤ በኋላ ተመልሰው መልሱን ማየት ይችላሉ።": {
+    "en": "Your counsellor will reply here. Keep your code: you can come back later to see the reply.",
+    "om": "Gorsaan kee as deebisa. Koodii kee qabadhu; booda deebitee deebii ilaaluu dandeessa.",
+    "ti": "ኣማኻሪኺ ኣብዚ ክምልሰልኪ እዩ። ኮድኺ ሓዝዮ፤ ደሓር ተመሊስኪ መልሲ ክትርእዪ ትኽእሊ ኢኺ።"
+  },
+  "አማካሪዎችን መጫን አልተቻለም። ኢንተርኔትዎን ይፈትሹና እንደገና ይሞክሩ፣ ወይም 7711 ይደውሉ።": {
+    "en": "Couldn't load counsellors. Check your internet and try again, or call 7711.",
+    "om": "Gorsitoota fe'uu hin dandeenye. Interneetii kee ilaalii irra deebi'ii yaali, ykn 7711 bilbili.",
+    "ti": "ኣማኸርቲ ምጽዓን ኣይተኻእለን። ኢንተርነትኪ ፈትሽኪ ደጊምኪ ፈትኒ፡ ወይ 7711 ደውሊ።"
   },
   "አማካይ የመጀመሪያ ምላሽ": {
     "en": "Average first reply",
@@ -1489,6 +1554,11 @@
     "om": "Cuunfaa gabaabaa {name} waliin qooduu?",
     "ti": "ሓጺር ጽማቝ ምስ {name} ይኽፈል?"
   },
+  "አጭር ማጠቃለያዎ ለአማካሪው ተጋርቷል።": {
+    "en": "Your short summary was shared with the counsellor.",
+    "om": "Cuunfaan kee gabaabaan gorsaaf qoodameera.",
+    "ti": "ሓጺር ጽማቝኺ ምስ ኣማኻሪ ተኻፊሉ ኣሎ።"
+  },
   "አፋር": {
     "en": "Afar",
     "om": "Affaar",
@@ -1543,6 +1613,11 @@
     "en": "Up to 50% off\nHabesha wear",
     "om": "Hanga 50% hir'ina\nuffata aadaa irratti",
     "ti": "ክሳብ 50% ቅናሽ\nኣብ ሓበሻ ክዳውንቲ"
+  },
+  "እስካሁን ውይይት የለዎትም": {
+    "en": "You don't have any chats yet",
+    "om": "Ammaaf haasawa hin qabdu",
+    "ti": "ክሳብ ሕጂ ዕላል የብልክን"
   },
   "እባክዎ ባለ 4 አሃዝ ፒንዎን ያስገቡ።": {
     "en": "Please enter your 4-digit PIN.",
@@ -1648,6 +1723,11 @@
     "en": "With a counsellor or lawyer",
     "om": "Gorsaa ykn abukaatoo wajjin",
     "ti": "ምስ ኣማኻሪ ወይ ጠበቓ"
+  },
+  "ከአማካሪ ወይም ከጠበቃ ጋር ውይይት ሲጀምሩ እዚህ ይታያል።": {
+    "en": "When you start a chat with a counsellor or lawyer, it will appear here.",
+    "om": "Yeroo gorsaa ykn abukaatoo waliin haasawa jalqabdu, asitti mul'ata.",
+    "ti": "ምስ ኣማኻሪ ወይ ጠበቓ ዕላል ምስ ጀመርኪ ኣብዚ ክርአ እዩ።"
   },
   "ከአንድ ሰው ጋር መነጋገር እፈልጋለሁ": {
     "en": "I want to talk to someone",
@@ -1779,6 +1859,11 @@
     "om": "Bareedina",
     "ti": "ጽባቐ"
   },
+  "ውይይቱን መጀመር አልተቻለም። ኢንተርኔትዎን ይፈትሹና እንደገና ይሞክሩ።": {
+    "en": "Couldn't start the chat. Check your internet and try again.",
+    "om": "Haasawa jalqabuu hin dandeenye. Interneetii kee ilaalii irra deebi'ii yaali.",
+    "ti": "ዕላል ምጅማር ኣይተኻእለን። ኢንተርነትኪ ፈትሽኪ ደጊምኪ ፈትኒ።"
+  },
   "ውይይቴን ቀጥል": {
     "en": "Continue my chat",
     "om": "Haasaa koo itti fufi",
@@ -1788,6 +1873,11 @@
     "en": "Start chat",
     "om": "Haasaa jalqabi",
     "ti": "ዕላል ጀምር"
+  },
+  "ውይይትዎን ይቀጥሉ ወይም ሪፖርትዎን ይመልከቱ": {
+    "en": "Continue your chat or see your report",
+    "om": "Haasawa kee itti fufi ykn gabaasa kee ilaali",
+    "ti": "ዕላልኪ ቀጽሊ ወይ ጸብጻብኪ ርኣዪ"
   },
   "ውጣ": {
     "en": "Exit",
@@ -1848,6 +1938,11 @@
     "en": "Choose all that apply.",
     "om": "Kan ilaallatu hunda filadhu.",
     "ti": "ዝምልከቶ ኩሉ ምረጹ።"
+  },
+  "የሚሰማዎትን በራስዎ ቃላት ይጻፉ። እዚህ ይመልስልዎታል።": {
+    "en": "Write how you feel, in your own words. She will reply here.",
+    "om": "Waan sitti dhaga'amu jecha keetiin barreessi. Asitti siif deebisti.",
+    "ti": "ዝስምዓኪ ብናይ ባዕልኺ ቃላት ጽሓፊ። ኣብዚ ክትምልሰልኪ እያ።"
   },
   "የምሽት ሳቲን ቀሚስ — ለሠርግና ለግብዣ": {
     "en": "Satin evening dress — for weddings and parties",
@@ -1944,6 +2039,11 @@
     "om": "Kan dabarfaman",
     "ti": "ዝተሰጋገሩ"
   },
+  "የተመሰጠረ ውይይት": {
+    "en": "Encrypted chat",
+    "om": "Haasawa icciitiin eegame",
+    "ti": "ዝተመስጠረ ዕላል"
+  },
   "የተሰማው ጽሑፍ": {
     "en": "Heard text",
     "om": "Barreeffama dhaga'ame",
@@ -2038,6 +2138,16 @@
     "en": "My account",
     "om": "Herrega koo",
     "ti": "ሕሳበይ"
+  },
+  "የእኔ ሪፖርት": {
+    "en": "My report",
+    "om": "Gabaasa koo",
+    "ti": "ጸብጻበይ"
+  },
+  "የእኔ ውይይቶች": {
+    "en": "My chats",
+    "om": "Haasawa koo",
+    "ti": "ዕላላተይ"
   },
   "የእኔ ጉዳይ": {
     "en": "My case",
@@ -2428,6 +2538,11 @@
     "en": "Sign in",
     "om": "Seeni",
     "ti": "እቶ"
+  },
+  "ግንኙነት ተቋርጧል፤ እንደገና በመሞከር ላይ…": {
+    "en": "Connection lost; trying again…",
+    "om": "Walqunnamtiin addaan citeera; irra deebi'amaa jira…",
+    "ti": "ርክብ ተቛሪጹ፤ ደጊምና ንፍትን ኣለና…"
   },
   "ግዢ ይቀጥሉ": {
     "en": "Continue shopping",

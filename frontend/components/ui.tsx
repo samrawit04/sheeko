@@ -12,7 +12,8 @@ export const ExitContext = createContext<null | (() => void)>(null);
 // Tabs for the current side (shop or support). Shown as a top nav on desktop
 // and as the bottom tab bar on phones.
 // desk: 'icon' → on desktop shown as a labelled icon on the right (cart, account) instead of a menu link.
-export interface Tab { id: string; label: string; icon: IconName; badge?: number; desk?: 'icon' }
+// iconOnly: show just the icon (label kept for screen readers).
+export interface Tab { id: string; label: string; icon: IconName; badge?: number; desk?: 'icon'; iconOnly?: boolean }
 export interface Nav { tabs: Tab[]; active: string; onChange: (id: string) => void }
 export const NavContext = createContext<Nav | null>(null);
 
@@ -45,12 +46,13 @@ export function NavIcons() {
   return (
     <div className="nav-icons">
       {items.map((tab) => (
-        <button key={tab.id} className={`nav-icon ${nav.active === tab.id ? 'on' : ''}`} onClick={() => nav.onChange(tab.id)} aria-current={nav.active === tab.id}>
+        <button key={tab.id} className={`nav-icon ${nav.active === tab.id ? 'on' : ''}`} onClick={() => nav.onChange(tab.id)} aria-current={nav.active === tab.id}
+          aria-label={tab.iconOnly ? t(tab.label) : undefined} title={tab.iconOnly ? t(tab.label) : undefined}>
           <span className="nav-icon-ico">
             <Icon name={tab.icon} size={21} />
             {!!tab.badge && <span className="count">{tab.badge}</span>}
           </span>
-          <span className="nav-icon-label">{t(tab.label)}</span>
+          {!tab.iconOnly && <span className="nav-icon-label">{t(tab.label)}</span>}
         </button>
       ))}
     </div>
@@ -95,8 +97,8 @@ export function ShopHeader({ onBack, title, right }: { onBack?: () => void; titl
         <NavIcons />
         <LanguageSwitch compact />
         {exit && (
-          <button className="exit-pill" onClick={exit} aria-label={t('ፈጣን መውጫ')}>
-            <Icon name="x" size={14} color="#fff" width={2.6} /> {t('ውጣ')}
+          <button className="exit-pill" onClick={exit} aria-label={t('በፍጥነት ውጣ')}>
+            <Icon name="x" size={14} color="#fff" width={2.6} /> {t('በፍጥነት ውጣ')}
           </button>
         )}
       </div>
@@ -116,9 +118,10 @@ export function TabBar({ tabs, active, onChange }: { tabs: Tab[]; active: string
   return (
     <nav className="tabbar">
       {tabs.map((t) => (
-        <button key={t.id} className={active === t.id ? 'on' : ''} onClick={() => onChange(t.id)} aria-current={active === t.id}>
-          <Icon name={t.icon} size={22} />
-          {tr(t.label)}
+        <button key={t.id} className={active === t.id ? 'on' : ''} onClick={() => onChange(t.id)} aria-current={active === t.id}
+          aria-label={t.iconOnly ? tr(t.label) : undefined}>
+          <Icon name={t.icon} size={t.iconOnly ? 24 : 22} />
+          {!t.iconOnly && tr(t.label)}
           {!!t.badge && <span className="count" style={{ top: 6, right: 'calc(50% - 20px)' }}>{t.badge}</span>}
         </button>
       ))}

@@ -37,6 +37,10 @@ export class Case {
   @Column({ type: 'text', default: 'unknown' })
   risk!: 'unknown' | 'low' | 'medium' | 'high';
 
+  /** The counsellor she chose when starting a chat (migration ChatCounsellors1765000000000). */
+  @Column({ name: 'counsellor_id', type: 'uuid', nullable: true })
+  counsellorId!: string | null;
+
   @Column({ name: 'summary_consent', type: 'boolean', default: false })
   summaryConsent!: boolean;
 

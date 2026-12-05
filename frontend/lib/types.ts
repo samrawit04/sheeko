@@ -159,6 +159,6 @@ export interface Caseworker { id: string; username: string; role: 'caseworker' |
 
 export type IconName =
   | 'bag' | 'dress' | 'ring' | 'lipstick' | 'scarf' | 'shoe' | 'perfume' | 'necklace'
-  | 'store' | 'bolt' | 'chat' | 'search' | 'x' | 'phone' | 'pin' | 'lock' | 'send'
+  | 'store' | 'bolt' | 'chat' | 'search' | 'x' | 'phone' | 'pin' | 'lock' | 'key' | 'send'
   | 'mic' | 'sparkle' | 'back' | 'cart' | 'check' | 'alert' | 'shield' | 'gift'
   | 'heart' | 'home' | 'grid' | 'user' | 'tag' | 'chevron' | 'star';

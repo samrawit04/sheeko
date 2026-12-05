@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from 'next';
+// Fonts are bundled with the app (no Google Fonts request): Amharic/Tigrinya always render properly,
+// even offline or on slow networks, and no third party sees who opens the site.
+import '@fontsource-variable/noto-sans-ethiopic';
+import '@fontsource-variable/inter';
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n';
 
@@ -24,10 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="am" translate="no" className="notranslate">
       <head>
         <meta name="google" content="notranslate" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
         <LanguageProvider>{children}</LanguageProvider>

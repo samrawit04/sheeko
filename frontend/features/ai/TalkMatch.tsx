@@ -1,9 +1,9 @@
 'use client';
 
 // F9 AI counselor match (Person 3). AI suggests, she decides.
-import { useState } from 'react';
-import { aiMatch, startChat } from '@/lib/api';
-import { COUNSELORS, ROLE_LABEL } from '@/lib/mock';
+import { useCallback, useEffect, useState } from 'react';
+import { aiMatch, getCounselors, startChat } from '@/lib/api';
+import { ROLE_LABEL } from '@/lib/mock';
 import type { CaseView, Counselor, MatchResult } from '@/lib/types';
 import { Icon } from '@/components/Icon';
 import { CallButton, ShopHeader, Spinner, Title, scrollTop } from '@/components/ui';
@@ -17,8 +17,8 @@ const NEEDS = [
   { id: 'shelter', label: 'መጠለያ / ገንዘብ' },
 ];
 
-export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
-  onBack: () => void; onChat: (c: CaseView) => void; onUrgent: () => void; onHaveCode: () => void;
+export function TalkMatch({ onBack, onChat, onUrgent, onMyChats }: {
+  onBack: () => void; onChat: (c: CaseView) => void; onUrgent: () => void; onMyChats?: () => void;
 }) {
   const [story, setStory] = useState('');
   const [needs, setNeeds] = useState<string[]>([]);
@@ -26,7 +26,20 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
   const [match, setMatch] = useState<MatchResult | null>(null);
   const [share, setShare] = useState(true);
   const [showAll, setShowAll] = useState(false);
+  // Counsellors come from the server, so starting a chat uses real ids.
+  const [people, setPeople] = useState<Counselor[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [startError, setStartError] = useState(false);
   const t = useT();
+
+  const loadPeople = useCallback(async () => {
+    setLoadError(false);
+    try { setPeople(await getCounselors()); } catch { setLoadError(true); }
+  }, []);
+  useEffect(() => { void loadPeople(); }, [loadPeople]);
+
+  /** The AI picks from the demo list; use the server's counsellor with the same name (or the same role). */
+  const resolve = (c: Counselor) => people?.find((p) => p.name === c.name) ?? people?.find((p) => p.role === c.role) ?? null;
 
   async function find() {
     setBusy(true);
@@ -37,15 +50,29 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
 
   async function start(c: Counselor) {
     setBusy(true);
-    const view = await startChat(c.id, share, match?.summaryForCounselor ?? '');
-    setBusy(false);
-    onChat(view);
+    setStartError(false);
+    try {
+      const view = await startChat(c.id, share, match?.summaryForCounselor ?? '');
+      onChat(view);
+    } catch {
+      setStartError(true);
+    } finally {
+      setBusy(false);
+    }
   }
+
+  const unavailable = loadError && (
+    <div className="note warn" role="alert" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 8 }}>
+      <span>{t('አማካሪዎችን መጫን አልተቻለም። ኢንተርኔትዎን ይፈትሹና እንደገና ይሞክሩ፣ ወይም 7711 ይደውሉ።')}</span>
+      <button className="btn btn-soft" style={{ minHeight: 38 }} onClick={() => void loadPeople()}>{t('እንደገና ሞክር')}</button>
+    </div>
+  );
 
   if (busy) return (<><ShopHeader /><Spinner label="ትክክለኛውን ሰው በመፈለግ ላይ…" /></>);
 
   if (match) {
-    const c = match.counselor;
+    const c = resolve(match.counselor) ?? match.counselor;
+    const ready = !!people && !!resolve(match.counselor);
     return (
       <>
         <ShopHeader onBack={() => setMatch(null)} title="ለእርስዎ የሚመከር" />
@@ -75,9 +102,13 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
               <span className="small" style={{ display: 'block', marginTop: 6, fontStyle: 'italic' }}>«{match.summaryForCounselor}»</span>
             </span>
           </label>
-          <button className="btn btn-dark btn-block" onClick={() => start(c)}><Icon name="chat" size={18} /> {t('ውይይት ጀምር')}</button>
-          <button className="btn btn-ghost" onClick={() => setShowAll(!showAll)}>{t('ሌሎች አማካሪዎችን ይመልከቱ')}</button>
-          {showAll && COUNSELORS.filter((x) => x.id !== c.id).map((x) => (
+          {unavailable}
+          {startError && (
+            <div className="note warn" role="alert">{t('ውይይቱን መጀመር አልተቻለም። ኢንተርኔትዎን ይፈትሹና እንደገና ይሞክሩ።')}</div>
+          )}
+          <button className="btn btn-dark btn-block" disabled={!ready} onClick={() => start(c)}><Icon name="chat" size={18} /> {t('ውይይት ጀምር')}</button>
+          <button className="btn btn-ghost" disabled={!people} onClick={() => setShowAll(!showAll)}>{t('ሌሎች አማካሪዎችን ይመልከቱ')}</button>
+          {showAll && (people ?? []).filter((x) => x.id !== c.id).map((x) => (
             <button key={x.id} className="card" style={{ textAlign: 'left' }} onClick={() => start(x)}><CounselorInline c={x} /></button>
           ))}
           <p className="muted small" style={{ textAlign: 'center' }}>{t('ሰው ሰራሽ አስተውሎት ይጠቁማል፤ እርስዎ ይመርጣሉ። መልስ የሚሰጠው ሁልጊዜ የሰለጠነ ሰው ነው።')}</p>
@@ -102,11 +133,13 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
           placeholder={t('ከፈለጉ ይጻፉ… ለምሳሌ፦ «ባለቤቴ ያስፈራራኛል፣ መብቴን ማወቅ እፈልጋለሁ»')} />
         <button className="btn btn-dark btn-block" onClick={find}><Icon name="sparkle" size={18} /> {t('ትክክለኛውን ሰው ፈልግ')}</button>
         <button className="btn btn-ghost" onClick={() => { setStory(''); setNeeds([]); find(); }}>{t('ዝለል — ማንኛውንም አማካሪ አሳየኝ')}</button>
-        <button className="card row" style={{ textAlign: 'left' }} onClick={onHaveCode}>
-          <span className="avatar" style={{ background: 'var(--surface)' }}><Icon name="chat" /></span>
-          <span style={{ flex: 1 }}><b>{t('ውይይቴን ቀጥል')}</b><span className="muted small" style={{ display: 'block' }}>{t('አዲስ መልሶችን በኮድዎ ይመልከቱ')}</span></span>
-          <Icon name="chevron" size={18} />
-        </button>
+        {onMyChats && (
+          <button className="card row" style={{ textAlign: 'left' }} onClick={onMyChats}>
+            <span className="avatar" style={{ background: 'var(--surface)' }}><Icon name="chat" /></span>
+            <span style={{ flex: 1 }}><b>{t('ውይይቴን ቀጥል')}</b><span className="muted small" style={{ display: 'block' }}>{t('ቀደም ብለው የጀመሯቸውን ውይይቶች ይመልከቱ')}</span></span>
+            <Icon name="chevron" size={18} />
+          </button>
+        )}
         <div className="card-soft row">
           <span style={{ flex: 1 }} className="muted small">{t('መደወል ይመርጣሉ? የጾታዊ ጥቃት መስመሩ ነፃ ነው።')}</span>
           <CallButton phone="7711" label="7711" variant="dark" />

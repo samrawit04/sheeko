@@ -33,10 +33,11 @@ export function Shop({ onLock }: { onLock: () => void }) {
     { id: 'home', label: 'መነሻ', icon: 'home' as const },
     { id: 'cats', label: 'ምድቦች', icon: 'grid' as const },
     { id: 'deals', label: 'ቅናሽ', icon: 'tag' as const },
-    { id: 'me', label: 'እኔ', icon: 'user' as const, desk: 'icon' as const },
+    // The key looks like "sign in": it locks the shop and goes back to the PIN screen (where the safety PIN works).
+    { id: 'key', label: 'ግባ', icon: 'key' as const, desk: 'icon' as const, iconOnly: true },
     { id: 'cart', label: 'ቅርጫት', icon: 'cart' as const, badge: cartCount, desk: 'icon' as const },
   ];
-  const nav = { tabs, active: open ? '' : tab, onChange: (id: string) => go(id as ShopTab) };
+  const nav = { tabs, active: open ? '' : tab, onChange: (id: string) => (id === 'key' ? onLock() : go(id as ShopTab)) };
 
   return <NavContext.Provider value={nav}>{open ? (
       <ProductPage
