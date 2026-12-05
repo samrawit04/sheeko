@@ -90,7 +90,8 @@ export function App() {
   if (mode === 'starting') {
     content = null;
   } else if (mode === 'setup') {
-    content = <SetupScreen onDone={() => setMode('shop')} />;
+    // After creating both PINs she goes to the PIN screen: her code decides (shopping PIN → shop, secret PIN → help).
+    content = <SetupScreen onDone={() => setMode('locked')} />;
   } else if (mode === 'locked') {
     content = (
       <PinScreen
