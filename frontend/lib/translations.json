@@ -449,6 +449,11 @@
     "om": "Hamma",
     "ti": "መጠን"
   },
+  "ሚስጥራዊ የይለፍ ቃል አስገቢ": {
+    "en": "Enter your secret passcode",
+    "om": "Lakkoofsa icciitii kee galchi",
+    "ti": "ምስጢራዊ ቃል ምሕላፍ ኣእትዊ"
+  },
   "ማሳወቂያ": {
     "en": "Notifications",
     "om": "Beeksisa",
@@ -2268,6 +2273,11 @@
     "en": "Create a shopping PIN (4 digits)",
     "om": "Lakkoofsa bittaa uumi (dijiitii 4)",
     "ti": "ቁጽሪ ዕድጊት ፍጠሩ (4 ኣሃዝ)"
+  },
+  "የግዢ ቁጥር፦ {pin}": {
+    "en": "Shopping PIN: {pin}",
+    "om": "Lakkoofsa bittaa: {pin}",
+    "ti": "ቁጽሪ ዕድጊት፦ {pin}"
   },
   "የግዳጅ ሥራ": {
     "en": "Forced labour",

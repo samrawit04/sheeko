@@ -9,14 +9,12 @@ import { DashboardModule } from './dashboard/dashboard.module.js';
 import { AlertsModule } from './alerts/alerts.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { ChatModule } from './chat/chat.module.js';
+import { CasesModule } from './cases/cases.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    // Distributed tracing, auto-correlated logs, request/job metrics, error
-    // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com,
-    // then run `npx @nestjs/observe link` to write your key pair into .env.
     ObserveModule.forRoot({
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
@@ -29,6 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AlertsModule, // Person 4
     AiModule,
     ChatModule, // Person 3: survivor side of the counsellor chat
+    CasesModule, // reports, case status, delete, services
   ],
   controllers: [AppController],
   providers: [AppService],

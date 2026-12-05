@@ -26,4 +26,4 @@ async function bootstrap() {
   app.useGlobalPipes(new StandardSchemaValidationPipe());
   await app.listen(process.env.PORT ?? 4000);
 }
-await bootstrap();
+bootstrap();

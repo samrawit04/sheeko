@@ -19,6 +19,8 @@ export type PinCheck = PinRole | 'wrong' | 'locked';
 
 const STORAGE_KEY = 'konjo.account';
 export const PIN_LENGTH = 4;
+/** The shopping PIN is the same for everyone and shown on screen: it is the PIN she can give to anyone. */
+export const SHOP_PIN = '1111';
 const ITERATIONS = 300_000;
 const BLOB_BYTES = 256; // every "cards" record has the same size, real or filler
 const MAX_TRIES = 5;
@@ -109,8 +111,8 @@ export function hasAccount(): boolean {
   return read() !== null;
 }
 
-/** First visit, once: the shopping PIN and the safety PIN (emergency PIN optional, used by demo mode). */
-export async function createAccount(shopPin: string, safePin: string, emergencyPin?: string): Promise<void> {
+/** First visit, once: her secret (safety) PIN. The shopping PIN is always SHOP_PIN. Emergency PIN is optional (demo mode). */
+export async function createAccount(safePin: string, emergencyPin?: string, shopPin: string = SHOP_PIN): Promise<void> {
   const salt = random(16);
   const cards: [Sealed, Sealed] = [await sealRole(safePin, 'safe'), emergencyPin ? await sealRole(emergencyPin, 'emergency') : filler()];
   if (random(1)[0] & 1) cards.reverse(); // position doesn't tell which record is which
@@ -198,10 +200,10 @@ export function pinProblem(pin: string, mustDifferFrom: string[] = []): string |
 
 // ---------- demo mode (NEXT_PUBLIC_DEMO_MODE=true) ----------
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
-export const DEMO_PINS = { shop: '1111', safe: '2580', emergency: '9999' };
+export const DEMO_PINS = { shop: SHOP_PIN, safe: '2580', emergency: '9999' };
 
 export async function createDemoAccount(): Promise<void> {
-  await createAccount(DEMO_PINS.shop, DEMO_PINS.safe, DEMO_PINS.emergency);
+  await createAccount(DEMO_PINS.safe, DEMO_PINS.emergency);
   // The seeded demo chat (backend `npm run db:seed`) opens with the safety PIN like a real one.
   await (await openVault(DEMO_PINS.safe))?.addChat('ROSE-47-SUN');
 }

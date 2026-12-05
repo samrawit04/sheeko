@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
+import { Public } from '@nestjs/authentication';
 import { AiService, type AssistantReply, type VoiceResult } from './ai.service.js';
 import { callLlm, llmConfig, voiceConfig, type Provider } from './llm.js';
 
@@ -7,6 +8,7 @@ export class AiController {
   constructor(private readonly ai: AiService) {}
 
   /** POST /ai/assistant  { mode: 'shop' | 'safe', lang?: 'am' | 'en' | 'om' | 'ti', messages: [{ role: 'user' | 'assistant', text }] } */
+  @Public() // survivors and shoppers have no account
   @Post('assistant')
   @HttpCode(200)
   async assistant(@Body() body: unknown): Promise<AssistantReply> {
@@ -15,6 +17,7 @@ export class AiController {
 
   /** POST /ai/voice  { audio: <base64 WAV>, mimeType: 'audio/wav', lang?: 'am' | 'en' | 'om' | 'ti' } → { transcript, ok }
    *  Only transcribes. The frontend shows the text for her to confirm, then sends it to /ai/assistant. */
+  @Public()
   @Post('voice')
   @HttpCode(200)
   async voice(@Body() body: unknown): Promise<VoiceResult> {
@@ -47,6 +50,7 @@ export class AiController {
   }
 
   /** GET /ai/status — quick check that a key is configured (never returns the key). */
+  @Public() // only says whether a key is set, never the key
   @Get('status')
   status() {
     const { provider, model, key } = llmConfig();
