@@ -1,6 +1,6 @@
 // ALL DATA HERE IS FICTIONAL — for the hackathon demo only.
 // Person 4: replace SERVICES with the verified list (names, addresses, phone numbers).
-import type { Counselor, Product, Service, ShopCategory, StaffCase } from './types';
+import type { Counselor, Product, Service, ShopCategory } from './types';
 
 export const DEMO_PINS = { shop: '1111', safe: '2580', emergency: '9999' };
 
@@ -17,7 +17,7 @@ export const HOTLINES = [
 
 // ---------- Shop ----------
 export const CATEGORIES: { id: ShopCategory; name: string; art: Product['art']; color: string; bg: [string, string] }[] = [
-  { id: 'all', name: 'ሁሉም', art: 'dress', color: '#e11d48', bg: ['#ffe4ea', '#ffd0dc'] },
+  { id: 'all', name: 'ሁሉም', art: 'dress', color: '#16a34a', bg: ['#dcfce7', '#bbf7d0'] },
   { id: 'dresses', name: 'ቀሚሶች', art: 'dress', color: '#7c3aed', bg: ['#efe6ff', '#e0d1ff'] },
   { id: 'habesha', name: 'ሀበሻ ልብስ', art: 'kemis', color: '#15803d', bg: ['#f3f9ef', '#e3f1db'] },
   { id: 'jewellery', name: 'ጌጣጌጥ', art: 'earrings', color: '#c8963e', bg: ['#fff6e0', '#fbe8bf'] },
@@ -46,9 +46,9 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const HERO_SLIDES = [
-  { kicker: 'የበዓል ቅናሽ', title: 'እስከ 50% ቅናሽ\nበሀበሻ ልብሶች', cta: 'አሁን ይግዙ', bg: 'linear-gradient(135deg, #e11d48 0%, #6b2d5c 100%)', art: 'kemis' as const, color: '#fdfbf6', accent: '#facc15' },
-  { kicker: 'አዲስ ስብስብ', title: 'የምሽት ቀሚሶች\nለሠርግ ወቅት', cta: 'ይመልከቱ', bg: 'linear-gradient(135deg, #111827 0%, #6d28d9 100%)', art: 'dress' as const, color: '#f472b6', accent: '#d4a340' },
-  { kicker: 'ነፃ ማድረሻ', title: 'ከ2,000 ብር በላይ\nበአዲስ አበባ', cta: 'ጌጣጌጥ ይግዙ', bg: 'linear-gradient(135deg, #b45309 0%, #c8963e 100%)', art: 'earrings' as const, color: '#e11d48', accent: '#fde68a' },
+  { kicker: 'የበዓል ቅናሽ', title: 'እስከ 50% ቅናሽ\nበሀበሻ ልብሶች', cta: 'አሁን ይግዙ', bg: 'linear-gradient(135deg, #22c55e 0%, #15803d 100%)', art: 'kemis' as const, color: '#fdfbf6', accent: '#facc15' },
+  { kicker: 'አዲስ ስብስብ', title: 'የምሽት ቀሚሶች\nለሠርግ ወቅት', cta: 'ይመልከቱ', bg: 'linear-gradient(135deg, #14532d 0%, #0f766e 100%)', art: 'dress' as const, color: '#fef3c7', accent: '#d4a340' },
+  { kicker: 'ነፃ ማድረሻ', title: 'ከ2,000 ብር በላይ\nበአዲስ አበባ', cta: 'ጌጣጌጥ ይግዙ', bg: 'linear-gradient(135deg, #65a30d 0%, #15803d 100%)', art: 'earrings' as const, color: '#fef08a', accent: '#fde68a' },
 ];
 
 // ---------- Support ----------
@@ -90,32 +90,9 @@ export const REGIONS = [
   'ደቡብ ምዕራብ ኢትዮጵያ', 'ሶማሌ', 'አፋር', 'ቤኒሻንጉል ጉሙዝ', 'ጋምቤላ', 'ሐረሪ', 'ድሬዳዋ',
 ];
 
-export const STAFF_CASES: StaffCase[] = [
-  { code: 'ROSE-47-SUN', risk: 'high', harm: 'አካላዊ፣ ዛቻ', region: 'አዲስ አበባ', wants: 'talk', status: 'reviewed', received: '2026-12-04',
-    summary: 'በባለቤቷ ተደጋጋሚ አካላዊ ጥቃት፤ ትናንት ማታ ዛቻ ደርሶባታል። አሁን በዘመድ ቤት ናት።',
-    redacted: 'ባለቤቴ █████ ዳግመኛ መታኝ፣ ለማንም ብናገር እንደሚጎዳኝ ተናገረ። ስልኬ █████ ነው…',
-    messages: [
-      { from: 'counselor', text: 'ሰላም። ሪፖርትዎን አግኝተናል። አሁን ደህና ነዎት?', time: '09:12' },
-      { from: 'me', text: 'አዎ፣ እህቴ ቤት ነኝ።', time: '09:20' },
-    ] },
-  { code: 'RIVER-12-STAR', risk: 'high', harm: 'የኦንላይን ማስፈራሪያ', region: 'ኦሮሚያ', wants: 'formal', status: 'referred', received: '2026-12-03', urgentAlert: true,
-    summary: 'ገንዘብ ካልከፈለች የግል ፎቶዎቿን እንደሚያሰራጭ እየዛተባት ነው። ስክሪንሾቶች ተያይዘዋል።',
-    redacted: '█████ የተባለ ሰው በቴሌግራም ፎቶዎቼን እንደሚለጥፍ ይዝታል…', messages: [] },
-  { code: 'MOON-64-ROSE', risk: 'high', harm: 'ሕገወጥ ዝውውር', region: 'ድሬዳዋ', wants: 'talk', status: 'referred', received: '2026-12-02',
-    summary: 'በውጭ ሀገር ሥራ ተስፋ ተሰጥቷት ሰነዶቿ በአሠሪው ተወስደዋል።', redacted: 'ደላላው █████ ፓስፖርቴን ወሰደ…', messages: [] },
-  { code: 'COFFEE-88-MOON', risk: 'medium', harm: 'ጾታዊ', region: 'አማራ', wants: 'talk', status: 'received', received: '2026-12-04',
-    summary: 'በትምህርት ቤት በመምህር የሚደርስ ጾታዊ ትንኮሳ።', redacted: 'መምህሬ █████ በ█████ ትምህርት ቤት…', messages: [] },
-  { code: 'SUN-19-COFFEE', risk: 'medium', harm: 'ያለዕድሜ ጋብቻ', region: 'ደቡብ ኢትዮጵያ', wants: 'formal', status: 'reviewed', received: '2026-12-01',
-    summary: 'መምህርት የ14 ዓመት ተማሪ ለጋብቻ እየተዘጋጀች እንደሆነ ሪፖርት አድርጋለች።', redacted: 'ተማሪዬ █████ (14) ነገረችኝ…', messages: [] },
-  { code: 'LION-05-TREE', risk: 'medium', harm: 'ኢኮኖሚያዊ', region: 'ሲዳማ', wants: 'record', status: 'received', received: '2026-11-30',
-    summary: 'ባለቤቷ ደሞዟን በሙሉ ይወስዳል፣ ገንዘቧን ይቆጣጠራል።', redacted: 'ደሞዜን ከ█████ ይወስዳል…', messages: [] },
-  { code: 'STAR-31-RIVER', risk: 'low', harm: 'የኦንላይን ትንኮሳ', region: 'አዲስ አበባ', wants: 'record', status: 'closed', received: '2026-11-28',
-    summary: 'የቀድሞ የክፍል ጓደኛ በማኅበራዊ ሚዲያ የሚሰድብ አስተያየት።', redacted: '█████ በፖስቶቼ ላይ ይሰድባል…', messages: [] },
-  { code: 'TREE-73-LION', risk: 'low', harm: 'ስሜታዊ', region: 'ትግራይ', wants: 'record', status: 'received', received: '2026-11-27',
-    summary: 'ከቤተሰብ አባል የሚደርስ ተደጋጋሚ ስድብና ውርደት።', redacted: 'አማቴ █████…', messages: [] },
-];
-
-export const STATS_BY_HARM = [
-  { label: 'አካላዊ', n: 38 }, { label: 'ስሜታዊ / ዛቻ', n: 27 }, { label: 'ኦንላይን', n: 21 },
-  { label: 'ጾታዊ', n: 16 }, { label: 'ኢኮኖሚያዊ', n: 11 }, { label: 'ጎጂ ልማዶች', n: 7 },
+// Fictional trusted contacts for the silent-alert demo (numbers are not real).
+// Where real trusted contacts live is still an open team decision.
+export const DEMO_TRUSTED_CONTACTS = [
+  { label: 'እህቴ', phone: '0900000001' },
+  { label: 'ጓደኛዬ ቤተልሔም', phone: '0900000002' },
 ];

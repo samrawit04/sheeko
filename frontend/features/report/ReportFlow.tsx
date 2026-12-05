@@ -56,9 +56,16 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
   return (
     <>
       <ShopHeader onBack={back} title="ሪፖርት" />
-      <div className="page narrow fade-in" key={step} style={{ paddingTop: 4 }}>
-        <div className="between small muted"><span>{t('ደረጃ {n} ከ{total}', { n: step + 1, total: STEPS })}</span><span>{t('ሁሉም ጥያቄዎች በፍላጎት ናቸው')}</span></div>
-        <div className="progress">{Array.from({ length: STEPS }, (_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
+      <div className="report-wrap">
+      <section className="report-card fade-in" key={step}>
+        <div className="report-top">
+          <button className="report-back" onClick={onHome}>
+            <Icon name="x" size={16} width={2.4} /> {t('ሰርዝ')}
+          </button>
+          <span className="report-step">{t('ደረጃ {n} ከ{total}', { n: step + 1, total: STEPS })}</span>
+        </div>
+        <div className="report-progress" aria-hidden><i style={{ width: `${((step + 1) / STEPS) * 100}%` }} /></div>
+        <div className="report-body">
 
         {step === 0 && (
           <>
@@ -142,16 +149,26 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
               <Row k="ቀጣይ" v={t(WISHES.find((w) => w.id === r.wish)?.label ?? '—')} onEdit={() => goStep(5)} />
             </div>
             <div className="note"><Icon name="lock" size={18} /> {t('ከመላኩ በፊት በስልክዎ ላይ ይመሰጠራል። ስምዎ በፍጹም አይጠየቅም።')}</div>
-            <button className="btn btn-dark btn-block" onClick={submit}>{t('በደህንነት ይላኩ')}</button>
+            <button className="btn report-btn-next btn-block" onClick={submit}><Icon name="send" size={16} color="#fff" /> {t('በደህንነት ይላኩ')}</button>
           </>
         )}
 
+        </div>
+
         {step < 6 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6 }}>
-            <button className="btn btn-dark btn-block" onClick={next}>{t('ቀጥል')}</button>
-            <button className="btn btn-ghost" onClick={next}>{t('ይህን ጥያቄ ዝለል')}</button>
+          <div className="report-foot">
+            {step > 0 && <button className="btn report-btn-back" onClick={back}><Icon name="back" size={16} /> {t('ተመለስ')}</button>}
+            <button className="link report-skip" onClick={next}>{t('ይህን ጥያቄ ዝለል')}</button>
+            <button className="btn report-btn-next" onClick={next}>{t('ቀጥል')}</button>
           </div>
         )}
+        {step === 6 && (
+          <div className="report-foot">
+            <button className="btn report-btn-back" onClick={back}><Icon name="back" size={16} /> {t('ተመለስ')}</button>
+          </div>
+        )}
+      </section>
+      <p className="report-hint"><Icon name="lock" size={14} /> {t('ሁሉም ጥያቄዎች በፍላጎት ናቸው')}</p>
       </div>
     </>
   );
@@ -201,8 +218,11 @@ function Choice({ on, label, sub, onClick }: { on: boolean; label: string; sub?:
   const t = useT();
   return (
     <button className={`choice ${on ? 'on' : ''}`} onClick={onClick} aria-pressed={on}>
-      <span className="row" style={{ gap: 8 }}>{on && <Icon name="check" size={16} width={3} />}{t(label)}</span>
-      {sub && <small className="muted small" style={{ fontWeight: 500 }}>{t(sub)}</small>}
+      <span className="choice-text">
+        <span>{t(label)}</span>
+        {sub && <small>{t(sub)}</small>}
+      </span>
+      <span className="choice-mark" aria-hidden>{on && <Icon name="check" size={14} color="#fff" width={3} />}</span>
     </button>
   );
 }

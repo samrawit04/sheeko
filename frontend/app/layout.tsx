@@ -4,9 +4,9 @@ import { LanguageProvider } from '@/lib/i18n';
 
 // The tab title and icon are the shop's — never the support side's.
 export const metadata: Metadata = {
-  title: 'ቆንጆ — ፋሽን፣ ጌጣጌጥ፣ ውበት',
+  title: 'sheeko — ፋሽን፣ ጌጣጌጥ፣ ውበት',
   description: 'ልብስ፣ ጌጣጌጥና የውበት ምርቶች በአዲስ አበባ።',
-  appleWebApp: { capable: true, title: 'ቆንጆ', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'sheeko', statusBarStyle: 'default' },
 };
 
 export const viewport: Viewport = {
