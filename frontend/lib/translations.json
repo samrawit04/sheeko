@@ -2573,5 +2573,100 @@
     "en": "Police 991",
     "om": "Poolisii 991",
     "ti": "ፖሊስ 991"
+  },
+  "ተመጣጥን ጨምር": {
+    "en": "Add contact",
+    "om": "Qabxii dabaluu",
+    "ti": "ርክብ ሓስብ"
+  },
+  "ከስልክ ምረጫ": {
+    "en": "Pick from phone",
+    "om": "Bilbilaa keessaa filadhu",
+    "ti": "ካብ ስልኪ ምረጫ"
+  },
+  "ስም (አማራጅ)": {
+    "en": "Name (optional)",
+    "om": "Maqaa (optional)",
+    "ti": "ስም (ተመያይት)"
+  },
+  "ስልክ ቁጥር": {
+    "en": "Phone number",
+    "om": "Namtaa bilbilaa",
+    "ti": "ቁጽሪ ስልኪ"
+  },
+  "ያስቀምጡ": {
+    "en": "Save",
+    "om": "Kuusaa",
+    "ti": "ሕጂ ታቅምዋ"
+  },
+  "ሰርዝ": {
+    "en": "Delete",
+    "om": "Haquuu",
+    "ti": "ምስጢ"
+  },
+  "ስም የለም": {
+    "en": "No name",
+    "om": "Maqaa hin jiru",
+    "ti": "ስም የለም"
+  },
+  "ልክ ያለ ስልክ ቁጥር ያስገቡ": {
+    "en": "Enter a valid phone number",
+    "om": "Namtaa bilbilaa sirrii saagi",
+    "ti": "ሞላ ቁጽሪ ስልኪ ሓት"
+  },
+  "ተመጣጥንአልተገናኘም": {
+    "en": "No contacts selected",
+    "om": "Qabxiin filatamee hin jiru",
+    "ti": "ርክብ ምረጫ ተሪፈ"
+  },
+  "የመረጃ መቅረጫ ፈተና አልተገናኘም": {
+    "en": "Contact picker error",
+    "om": "Dhalata filadha qabxii",
+    "ti": "ርክብ ምረጫ ስህተት"
+  },
+  "ሞላ የመረጃ ተስተካክ ይህ አሳሪ ላይ ተደግ አይ": {
+    "en": "Contacts not supported by this browser",
+    "om": "Qabxii faajjii kana hin deggamate",
+    "ti": "ርክብ ብዙህ ወህንጪ ዝተደገሞም"
+  },
+  "የታመኑ ሰዎች": {
+    "en": "Trusted contacts",
+    "om": "Qabxii amantoo",
+    "ti": "ሰዎች ምኩራት"
+  },
+  "የታመኑ ሰዎች የተቀመጡ ናቸው": {
+    "en": "Trusted contacts saved",
+    "om": "Qabxii amantoo kuusamaa",
+    "ti": "ሰዎች ምኩራት ንጽሐፋ"
+  },
+  "በመጫን ላይ...": {
+    "en": "Loading...",
+    "om": "Kamaan...",
+    "ti": "ጫኖ ከሳብ..."
+  },
+  "ቦታ በመጠየቅ ላይ...": {
+    "en": "Getting location...",
+    "om": "Bakka barbaadan...",
+    "ti": "ቦታ ጥርጣሬ..."
+  },
+  "በ{place} አቅራቢያ": {
+    "en": "Near {place}",
+    "om": "Karaa {place}",
+    "ti": "ሐውልት {place}"
+  },
+  "ቦታ ሊገኝ አልቻለም. የሙከራ ቦታ ጥቅም ላይ ውሏል።": {
+    "en": "Location unavailable. Using demo location.",
+    "om": "Bakka hin jiru. Bakka yaadii fayyadamnee jira.",
+    "ti": "ቦታ ይክፍ ትሪክ። ምሳሌ ቦታ ተጠቃም።"
+  },
+  "ሞላ ወደ ስልክ ቦታ መጠየቂያ ይህ ብሪወሪ ላይ ተደግ አይ": {
+    "en": "Geolocation not supported by this browser",
+    "om": "Bakka feessuu faajjiin kana hin deggamate",
+    "ti": "ቦታ ፌርሚ ዚ ወህንጪ ዝተደገሞም"
+  },
+  "የእርስዎ ስልክ ቦታ በማይታይ መንገድ ጥቅም ላይ ሊውል ይችላል። ስልክዎን ወደ ሚስጥር አሁን ይለውጡ።": {
+    "en": "Your phone location is used privately. Change your PIN to something only you know.",
+    "om": "Bakka bilbilaa keessani itti fayyadamaa akka hin dubbifne fayyadamnee jira.",
+    "ti": "ቦታ ስልክኻ ብስሪ ትጥቀመሉ። ሚስጥር ብወህንጪ ምሒር ታስስስ።"
   }
 }
