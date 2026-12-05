@@ -134,6 +134,26 @@
     "om": "Yaalii: suuqii {shop} · deeggarsa {safe} · ariifachiisaa {emergency}",
     "ti": "ንፈተነ፦ ድኳን {shop} · ደገፍ {safe} · ህጹጽ {emergency}"
   },
+  "ለሙከራ፦ የሙከራ ቁጥሮችን ተጠቀም": {
+    "en": "Demo: use the demo numbers",
+    "om": "Yaalii: lakkoofsota yaalii fayyadami",
+    "ti": "ንፈተነ፦ ናይ ፈተነ ቁጽርታት ተጠቐም"
+  },
+  "ለማረጋገጥ ቁጥሩን እንደገና ያስገቡ": {
+    "en": "Enter the number again to confirm",
+    "om": "Mirkaneessuuf lakkoofsa irra deebi'ii galchi",
+    "ti": "ንምርግጋጽ ቁጽሪ እንደገና ኣእትዉ"
+  },
+  "ለማረጋገጥ የአደጋ ቁጥሩን እንደገና ያስገቡ": {
+    "en": "Enter the emergency number again to confirm",
+    "om": "Mirkaneessuuf lakkoofsa balaa irra deebi'ii galchi",
+    "ti": "ንምርግጋጽ ቁጽሪ ሓደጋ እንደገና ኣእትዉ"
+  },
+  "ለማረጋገጥ የድጋፍ ቁጥሩን እንደገና ያስገቡ": {
+    "en": "Enter the support number again to confirm",
+    "om": "Mirkaneessuuf lakkoofsa deeggarsaa irra deebi'ii galchi",
+    "ti": "ንምርግጋጽ ቁጽሪ ደገፍ እንደገና ኣእትዉ"
+  },
   "ለማጋራት ደህንነት የሚሰማዎትን ብቻ ይጻፉ።": {
     "en": "Write only what you feel safe to share.",
     "om": "Waan qooduuf nageenya sitti dhaga'amu qofa barreessi.",
@@ -283,6 +303,11 @@
     "en": "Trafficking 8797",
     "om": "Daldala namaa 8797",
     "ti": "ዘይሕጋዊ ዝውውር 8797"
+  },
+  "መለያ": {
+    "en": "Ref",
+    "om": "Eenyummeessa",
+    "ti": "መለለዪ"
   },
   "መለያ ይክፈቱ": {
     "en": "Create an account",
@@ -734,6 +759,11 @@
     "om": "Somaalee",
     "ti": "ሶማሊ"
   },
+  "ሶስተኛ ቁጥር፦ ሱቁን ይከፍታል፣ ነገር ግን በጸጥታ ለባለሙያ ማንቂያ ይልካል። ሰው ስልክዎን እንዲከፍቱ ሲያስገድድዎ ይጠቅማል።": {
+    "en": "A third number: it opens the shop, but quietly sends an alert to a professional. Useful if someone forces you to unlock your phone.",
+    "om": "Lakkoofsa sadaffaa: suuqii bana, garuu callisee ogeessaaf akeekkachiisa erga. Namni bilbila kee akka bantu yoo si dirqisiise ni fayyada.",
+    "ti": "ሳልሳይ ቁጽሪ፦ ድኳን ይኸፍት፡ ግን ብስቕታ ንክኢላ መጠንቀቕታ ይሰድድ። ሰብ ስልክኹም ክትከፍቱ እንተ ኣገደደኩም ይጠቅም።"
+  },
   "ቀለም": {
     "en": "Colour",
     "om": "Halluu",
@@ -759,6 +789,11 @@
     "om": "Hir'isi",
     "ti": "ኣጉድል"
   },
+  "ቀጣዩ ጊዜ መተግበሪያውን ሲከፍቱ፣ የድጋፍ ቁጥርዎን ያስገቡ።": {
+    "en": "Next time you open the app, enter your support number.",
+    "om": "Yeroo itti aanu appii yoo bante, lakkoofsa deeggarsaa kee galchi.",
+    "ti": "ዝቕጽል ግዜ ኣፕ ክትከፍቱ ከለኹም፡ ቁጽሪ ደገፍኩም ኣእትዉ።"
+  },
   "ቀጣይ": {
     "en": "Next step",
     "om": "Itti aansee",
@@ -774,10 +809,20 @@
     "om": "Itti aansee maal akka ta'u barbaadda?",
     "ti": "ቀጺሉ እንታይ ክኸውን ትደልዩ?"
   },
+  "ቁጥሩ 6 አሃዝ መሆን አለበት።": {
+    "en": "The number must be 6 digits.",
+    "om": "Lakkoofsi dijiitii 6 ta'uu qaba.",
+    "ti": "እቲ ቁጽሪ 6 ኣሃዝ ክኸውን ኣለዎ።"
+  },
   "ቁጥሩን ረሱት?": {
     "en": "Forgot your number?",
     "om": "Lakkoofsa irraanfattee?",
     "ti": "ቁጽሪ ረሲዕኩም?"
+  },
+  "ቁጥሮቹ አይመሳሰሉም። እንደገና ይጀምሩ።": {
+    "en": "The numbers don't match. Start again.",
+    "om": "Lakkoofsonni wal hin fakkaatan. Irra deebi'ii jalqabi.",
+    "ti": "እቶም ቁጽርታት ኣይመሳሰሉን። እንደገና ጀምሩ።"
   },
   "ቂርቆስ ክፍለ ከተማ": {
     "en": "Kirkos sub-city",
@@ -974,6 +1019,11 @@
     "om": "Baay'ee bareedaa! Akkuma suuraa irratti mul'atu. Dafee gahe.",
     "ti": "ኣዝዩ ጽቡቕ! ልክዕ ከም ኣብ ስእሊ። ቀልጢፉ በጺሑ።"
   },
+  "ባለ 6 አሃዝ የይለፍ ቁጥር ይፍጠሩ": {
+    "en": "Create a 6-digit passcode",
+    "om": "Lakkoofsa icciitii dijiitii 6 uumi",
+    "ti": "ናይ 6 ኣሃዝ ምስጢራዊ ቁጽሪ ፍጠሩ"
+  },
   "ባለቤቴ ትናንት ማታ ዳግመኛ ዛተብኝ።": {
     "en": "My husband threatened me again last night.",
     "om": "Abbaan manaa koo edda halkan irra deebi'ee na sodaachise.",
@@ -998,6 +1048,11 @@
     "en": "Benishangul-Gumuz",
     "om": "Beenishaangul Gumuz",
     "ti": "ቤኒሻንጉል ጉሙዝ"
+  },
+  "ብዙ ሙከራዎች። ከ{n} ሰከንድ በኋላ እንደገና ይሞክሩ።": {
+    "en": "Too many attempts. Try again in {n} seconds.",
+    "om": "Yaaliin baay'ateera. Sekondii {n} booda irra deebi'ii yaali.",
+    "ti": "ብዙሕ ፈተነታት። ድሕሪ {n} ካልኢት እንደገና ፈትኑ።"
   },
   "ብዙ ሙከራዎች። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።": {
     "en": "Too many attempts. Try again in a minute.",
@@ -1073,6 +1128,11 @@
     "en": "Closed",
     "om": "Cufameera",
     "ti": "ተዓጽዩ"
+  },
+  "ተግብር": {
+    "en": "Apply",
+    "om": "Hojiirra oolchi",
+    "ti": "ተግብር"
   },
   "ተጎጂዋ ማጠቃለያውን ለማጋራት አልፈቀደችም።": {
     "en": "She did not agree to share the summary.",
@@ -1159,6 +1219,11 @@
     "om": "Ajajawwan",
     "ti": "ትእዛዛት"
   },
+  "ትዕዛዞችዎንና የተቀመጡ ካርዶችዎን ለመጠበቅ የይለፍ ቁጥር ይፍጠሩ።": {
+    "en": "Create a passcode to protect your orders and saved cards.",
+    "om": "Ajajawwan kee fi kaardii olkaa'amte eeguuf lakkoofsa icciitii uumi.",
+    "ti": "ትእዛዛትኩምን ዝተዓቀቡ ካርድታትኩምን ንምሕላው ምስጢራዊ ቁጽሪ ፍጠሩ።"
+  },
   "ትዕዛዞችዎንና የተቀመጡ ካርዶችዎን ለማየት የይለፍ ቁጥርዎን ያስገቡ": {
     "en": "Enter your passcode to see your orders and saved cards",
     "om": "Ajajawwan kee fi kaardii olkaa'amte ilaaluuf lakkoofsa icciitii galchi",
@@ -1229,6 +1294,11 @@
     "om": "Waan amma siif nagaa ta'e filadhu",
     "ti": "ሕጂ ንዓኹም ውሑስ ዝኾነ ምረጹ"
   },
+  "አሁን አይደለም": {
+    "en": "Not now",
+    "om": "Amma miti",
+    "ti": "ሕጂ ኣይኮነን"
+  },
   "አሁን አደጋ ላይ ሊሆኑ ይችላሉ።": {
     "en": "You may be in danger right now.",
     "om": "Amma balaa keessa jiraachuu dandeessa.",
@@ -1284,6 +1354,11 @@
     "om": "Agarsiisi",
     "ti": "ኣርኢ"
   },
+  "አስተላልፍ": {
+    "en": "Refer",
+    "om": "Dabarsi",
+    "ti": "ኣሰጋግር"
+  },
   "አስተላልፍ ለ": {
     "en": "Refer to",
     "om": "Dabarsi gara",
@@ -1334,6 +1409,11 @@
     "om": "Qaama, sodaachisuu",
     "ti": "ኣካላዊ፡ ፈኸራ"
   },
+  "አዎ፣ አዘጋጅ": {
+    "en": "Yes, set it",
+    "om": "Eeyyee, qopheessi",
+    "ti": "እወ፡ ኣዳሉ"
+  },
   "አዎ፣ እህቴ ቤት ነኝ።": {
     "en": "Yes, I'm at my sister's house.",
     "om": "Eeyyee, mana obboleettii kootii jira.",
@@ -1369,10 +1449,20 @@
     "om": "Finfinnee",
     "ti": "ኣዲስ ኣበባ"
   },
+  "አዲስ የይለፍ ቁጥር ለማዘጋጀት በዚህ ስልክ ላይ ያለው የሱቅ መረጃ ይጠፋል።": {
+    "en": "To set a new passcode, the shop data on this phone will be deleted.",
+    "om": "Lakkoofsa icciitii haaraa qopheessuuf, odeeffannoon suuqii bilbila kana irra jiru ni haqama.",
+    "ti": "ሓድሽ ምስጢራዊ ቁጽሪ ንምድላው፡ ኣብዚ ስልኪ ዘሎ ሓበሬታ ድኳን ክድምሰስ እዩ።"
+  },
   "አዲስ ደንበኛ ነዎት?": {
     "en": "New customer?",
     "om": "Maamila haaraa dha?",
     "ti": "ሓድሽ ዓሚል ዲኹም?"
+  },
+  "አዲስ ጀምር": {
+    "en": "Start fresh",
+    "om": "Haaraa jalqabi",
+    "ti": "ብሓድሽ ጀምር"
   },
   "አድራሻው በስልክ ይነገራል": {
     "en": "Address given by phone",
@@ -1464,6 +1554,11 @@
     "om": "Ana",
     "ti": "ኣነ"
   },
+  "እንኳን ወደ ቆንጆ በደህና መጡ": {
+    "en": "Welcome to Konjo",
+    "om": "Baga gara Konjootti dhuftan",
+    "ti": "እንቋዕ ናብ ቆንጆ ብደሓን መጻእኩም"
+  },
   "እንኳን ደህና መጡ": {
     "en": "Welcome",
     "om": "Baga nagaan dhuftan",
@@ -1483,6 +1578,11 @@
     "en": "Try again",
     "om": "Irra deebi'ii yaali",
     "ti": "እንደገና ፈትን"
+  },
+  "እንዳይረሱት አንድ ጊዜ ይሞክሩት።": {
+    "en": "Try it once so you don't forget it.",
+    "om": "Akka hin irraanfanneef al tokko yaali.",
+    "ti": "ከይትርስዕዎ ሓንሳእ ፈትንዎ።"
   },
   "እንግሊዝኛ": {
     "en": "English",
@@ -1563,6 +1663,11 @@
     "en": "Before that",
     "om": "Sana dura",
     "ti": "ቅድሚኡ"
+  },
+  "ከጓደኛ ወይም ከማስታወቂያ የተቀበሉትን ኮድ ያስገቡ።": {
+    "en": "Enter a code you got from a friend or an ad.",
+    "om": "Koodii michuu ykn beeksisa irraa argatte galchi.",
+    "ti": "ካብ ዓርኪ ወይ ካብ መወዓውዒ ዝተቐበልኩምዎ ኮድ ኣእትዉ።"
   },
   "ከፈለጉ ይጻፉ… ለምሳሌ፦ «ባለቤቴ ያስፈራራኛል፣ መብቴን ማወቅ እፈልጋለሁ»": {
     "en": "Write if you want… e.g. “My husband threatens me; I want to know my rights”",
@@ -1794,6 +1899,21 @@
     "om": "Madaa miiraa fi deeggarsa xiinsammuu",
     "ti": "ስምዒታዊ ቁስልን ስነ-ኣእምሮኣዊ ደገፍን"
   },
+  "የስጦታ ኮዱ ተግባራዊ ሆኗል!": {
+    "en": "Gift code applied!",
+    "om": "Koodiin kennaa hojiirra ooleera!",
+    "ti": "ኮድ ህያብ ተግባራዊ ኮይኑ!"
+  },
+  "የስጦታ ኮድ": {
+    "en": "Gift code",
+    "om": "Koodii kennaa",
+    "ti": "ኮድ ህያብ"
+  },
+  "የስጦታ ኮድ ያስገቡ": {
+    "en": "Enter a gift code",
+    "om": "Koodii kennaa galchi",
+    "ti": "ኮድ ህያብ ኣእትዉ"
+  },
   "የቆዳ የእጅ ቦርሳ — ሚኒ": {
     "en": "Leather handbag — mini",
     "om": "Korojoo harkaa gogaa — xiqqaa",
@@ -1894,6 +2014,16 @@
     "om": "Callee morma dhagaa almaaza fakkaatu wajjin",
     "ti": "ናይ ክሳድ መቑጸርቲ ምስ ኣልማዝ ዝመስል እምኒ"
   },
+  "የአደጋ ቁጥር ማዘጋጀት ይፈልጋሉ?": {
+    "en": "Do you want to set an emergency number?",
+    "om": "Lakkoofsa balaa qopheessuu barbaaddaa?",
+    "ti": "ቁጽሪ ሓደጋ ከተዳልዉ ትደልዩ ዲኹም?"
+  },
+  "የአደጋ ቁጥር ይፍጠሩ": {
+    "en": "Create an emergency number",
+    "om": "Lakkoofsa balaa uumi",
+    "ti": "ቁጽሪ ሓደጋ ፍጠሩ"
+  },
   "የአደጋ ፒን": {
     "en": "Emergency PIN",
     "om": "PIN ariifachiisaa",
@@ -1979,6 +2109,11 @@
     "om": "Qajeelfama deeggarsaa · gorsaa miti",
     "ti": "መምርሒ ደገፍ · ኣማኻሪ ኣይኮነን"
   },
+  "የድጋፍ ቁጥር ይፍጠሩ": {
+    "en": "Create a support number",
+    "om": "Lakkoofsa deeggarsaa uumi",
+    "ti": "ቁጽሪ ደገፍ ፍጠሩ"
+  },
   "የገባው፦": {
     "en": "Signed in:",
     "om": "Kan seene:",
@@ -2044,6 +2179,11 @@
     "om": "Ija-qorraa aduu — ija adurree",
     "ti": "መነጽር ጸሓይ — ዓይኒ ድሙ"
   },
+  "ያ የድጋፍ ቁጥርዎ አይደለም። እንደገና ይሞክሩ።": {
+    "en": "That isn't your support number. Try again.",
+    "om": "Sun lakkoofsa deeggarsaa kee miti. Irra deebi'ii yaali.",
+    "ti": "እቲ ቁጽሪ ደገፍኩም ኣይኮነን። እንደገና ፈትኑ።"
+  },
   "ያለ ስም ሪፖርት ማድረግ ይችላሉ። ሁሉም ጥያቄዎች በፍላጎት ናቸው፤ ለመከታተል ሚስጥራዊ ኮድ ያገኛሉ።": {
     "en": "You can report without your name. Every question is optional; you get a secret code to follow up.",
     "om": "Maqaa malee gabaasuu dandeessa. Gaaffiin hundi fedhii irratti hundaa'a; hordofuuf koodii icciitii argatta.",
@@ -2074,6 +2214,26 @@
     "om": "Xumurama",
     "ti": "ይውዳእ"
   },
+  "ይህ ቁጥር ሱቁን ይከፍታል፣ በጸጥታም ማንቂያ ይልካል። ሲገደዱ ይጠቀሙበት።": {
+    "en": "This number opens the shop and quietly sends an alert. Use it when you are forced.",
+    "om": "Lakkoofsi kun suuqii bana, akeekkachiisas callisee erga. Yeroo dirqamte itti fayyadami.",
+    "ti": "እዚ ቁጽሪ ድኳን ይኸፍት፡ ብስቕታ ድማ መጠንቀቕታ ይሰድድ። ምስ ተገደድኩም ተጠቐሙሉ።"
+  },
+  "ይህ ቁጥር በቀላሉ ይገመታል። ሌላ ይምረጡ።": {
+    "en": "This number is easy to guess. Choose another.",
+    "om": "Lakkoofsi kun salphaatti tilmaamama. Kan biraa filadhu.",
+    "ti": "እዚ ቁጽሪ ብቐሊሉ ይግመት። ካልእ ምረጹ።"
+  },
+  "ይህ ቁጥር ከሌላው የይለፍ ቁጥርዎ የተለየ መሆን አለበት።": {
+    "en": "This number must be different from your other passcode.",
+    "om": "Lakkoofsi kun lakkoofsa icciitii kee isa biraa irraa adda ta'uu qaba.",
+    "ti": "እዚ ቁጽሪ ካብቲ ካልእ ምስጢራዊ ቁጽርኹም ዝተፈልየ ክኸውን ኣለዎ።"
+  },
+  "ይህ ቁጥር የድጋፍ ገጹን ይከፍታል። ከሱቅ ቁጥርዎ የተለየ ይሁን፤ ለማንም አይንገሩ።": {
+    "en": "This number opens the support page. Make it different from your shop number, and tell no one.",
+    "om": "Lakkoofsi kun fuula deeggarsaa bana. Lakkoofsa suuqii kee irraa adda haa ta'u; namaafuu hin himin.",
+    "ti": "እዚ ቁጽሪ ገጽ ደገፍ ይኸፍት። ካብ ቁጽሪ ድኳንኩም ዝተፈልየ ይኹን፤ ንማንም ኣይትንገሩ።"
+  },
   "ይህ በእኔ ላይ ደርሷል": {
     "en": "This happened to me",
     "om": "Kun narra gahe",
@@ -2083,6 +2243,11 @@
     "en": "This code was not found. Check the spelling, or start a new chat.",
     "om": "Koodiin kun hin argamne. Barreeffama isaa mirkaneessi, ykn haasaa haaraa jalqabi.",
     "ti": "እዚ ኮድ ኣይተረኽበን። ኣጻሕፍኡ ፈትሹ፡ ወይ ሓድሽ ዕላል ጀምሩ።"
+  },
+  "ይህ ኮድ ጊዜው አልፎበታል።": {
+    "en": "This code has expired.",
+    "om": "Koodiin kun yeroon isaa darbeera.",
+    "ti": "እዚ ኮድ ግዚኡ ሓሊፉ እዩ።"
   },
   "ይህን ማለትዎ ነው?": {
     "en": "Is this what you said?",
@@ -2098,6 +2263,11 @@
     "en": "Skip this question",
     "om": "Gaaffii kana darbi",
     "ti": "ነዚ ሕቶ ሕለፎ"
+  },
+  "ይለማመዱ፦ የድጋፍ ቁጥርዎን አሁን ያስገቡ": {
+    "en": "Practice: enter your support number now",
+    "om": "Shaakali: lakkoofsa deeggarsaa kee amma galchi",
+    "ti": "ተለማመዱ፦ ቁጽሪ ደገፍኩም ሕጂ ኣእትዉ"
   },
   "ይመልከቱ": {
     "en": "Take a look",

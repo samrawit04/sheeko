@@ -10,6 +10,7 @@ import { ProductArt } from '@/components/ProductArt';
 import { Announcement, NavContext, NavIcons, ShopHeader, TabBar, TopNav, birr, scrollTop } from '@/components/ui';
 import { Logo } from '@/components/Logo';
 import { Assistant } from '@/features/ai/Assistant';
+import { GiftCode } from '@/features/disguise/GiftCode';
 import { LanguageSwitch, useT } from '@/lib/i18n';
 
 type ShopTab = 'home' | 'cats' | 'deals' | 'cart' | 'me';
@@ -22,6 +23,7 @@ export function Shop({ onLock }: { onLock: () => void }) {
   const [cart, setCart] = useState<CartItem[]>([{ id: 'p2', color: '#e11d48', qty: 1 }]);
   const [liked, setLiked] = useState<Set<string>>(new Set(['p8']));
   const [query, setQuery] = useState('');
+  const [gift, setGift] = useState(false); // Me → Gift code (hidden safe-PIN setup)
   const t = useT();
 
   const toggleLike = (id: string) => setLiked((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -87,7 +89,9 @@ export function Shop({ onLock }: { onLock: () => void }) {
         </>
       )}
       {tab === 'cart' && <Cart cart={cart} setCart={setCart} onShop={() => go('home')} />}
-      {tab === 'me' && <Me onLock={onLock} liked={liked.size} />}
+      {tab === 'me' && (gift
+        ? <GiftCode onBack={() => { setGift(false); scrollTop(); }} />
+        : <Me onLock={onLock} liked={liked.size} onGift={() => { setGift(true); scrollTop(); }} />)}
       <Assistant mode="shop" />
       <TabBar {...nav} />
     </>
@@ -406,9 +410,9 @@ function Cart({ cart, setCart, onShop }: { cart: CartItem[]; setCart: (c: CartIt
 }
 
 // ---------- Me ----------
-function Me({ onLock, liked }: { onLock: () => void; liked: number }) {
+function Me({ onLock, liked, onGift }: { onLock: () => void; liked: number; onGift: () => void }) {
   const t = useT();
-  const rows: [string, string][] = [['ትዕዛዞቼ', t('2 በመንገድ ላይ')], ['ተወዳጆቼ', t('{n} ዕቃዎች', { n: liked })], ['አድራሻዎቼ', t('ቦሌ፣ አዲስ አበባ')], ['የክፍያ ዘዴዎች', t('ቴሌብር')], ['እገዛ', '']];
+  const rows: [string, string][] = [['ትዕዛዞቼ', t('2 በመንገድ ላይ')], ['ተወዳጆቼ', t('{n} ዕቃዎች', { n: liked })], ['አድራሻዎቼ', t('ቦሌ፣ አዲስ አበባ')], ['የክፍያ ዘዴዎች', t('ቴሌብር')], ['የስጦታ ኮድ', ''], ['እገዛ', '']];
   return (
     <>
       <ShopHeader title="የእኔ መለያ" />
@@ -424,10 +428,11 @@ function Me({ onLock, liked }: { onLock: () => void; liked: number }) {
         </div>
         <div className="card" style={{ padding: 0 }}>
           {rows.map(([a, b], i) => (
-            <div key={a} className="between" style={{ padding: '15px 16px', borderTop: i ? '1px solid var(--line)' : 'none' }}>
+            <button key={a} type="button" className="between" onClick={a === 'የስጦታ ኮድ' ? onGift : undefined}
+              style={{ width: '100%', padding: '15px 16px', border: 'none', borderTop: i ? '1px solid var(--line)' : 'none', background: 'none', textAlign: 'left', font: 'inherit', color: 'inherit', cursor: 'pointer' }}>
               <span>{t(a)}</span>
               <span className="row muted small">{b}<Icon name="chevron" size={16} /></span>
-            </div>
+            </button>
           ))}
         </div>
         <button className="btn btn-soft btn-block" onClick={onLock}><Icon name="lock" size={18} /> {t('መተግበሪያውን ቆልፍ')}</button>
