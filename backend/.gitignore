@@ -6,3 +6,9 @@
 !.env.example
 npm-debug.log*
 .DS_Store
+<<<<<<< HEAD
+tsconfig.build.tsbuildinfo
+=======
+node_modules/
+dist/
+>>>>>>> be1c8ef (Add cases endpoints: reports, status, delete, services)

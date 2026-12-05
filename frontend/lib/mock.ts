@@ -2,7 +2,7 @@
 // Person 4: replace SERVICES with the verified list (names, addresses, phone numbers).
 import type { Counselor, Product, Service, ShopCategory } from './types';
 
-export const DEMO_PINS = { shop: '1111', safe: '2580', emergency: '9999' };
+// Demo PINs now live in lib/pinStore.ts (DEMO_PINS, shown only when NEXT_PUBLIC_DEMO_MODE=true).
 
 // Fixed demo location so "in person" works on stage without GPS.
 export const DEMO_LOCATION = { lat: 9.0107, lng: 38.7343, label: 'ልደታ፣ አዲስ አበባ' };

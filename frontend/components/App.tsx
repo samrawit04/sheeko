@@ -9,6 +9,8 @@ import { sendSilentAlert } from '@/lib/api';
 import { DEMO_LOCATION, DEMO_TRUSTED_CONTACTS } from '@/lib/mock';
 import type { CaseView } from '@/lib/types';
 import { PinScreen } from '@/features/disguise/PinScreen';
+import { SetupScreen } from '@/features/disguise/SetupScreen';
+import { hasAccount } from '@/lib/pinStore';
 import { Shop } from '@/features/disguise/Shop';
 import { SupportHome } from '@/features/disguise/SupportHome';
 import { ReportFlow } from '@/features/report/ReportFlow';
@@ -20,7 +22,8 @@ import { InPerson } from '@/features/help/InPerson';
 import { ExitContext, NavContext, TabBar, scrollTop } from './ui';
 
 export type Screen = 'home' | 'urgent' | 'report' | 'talk' | 'inperson' | 'case' | 'chat';
-type Mode = 'locked' | 'shop' | 'safe';
+// 'starting' until we know whether this phone already has a passcode (avoids a flash of the wrong screen).
+type Mode = 'starting' | 'setup' | 'locked' | 'shop' | 'safe';
 
 const INACTIVITY_MS = 3 * 60 * 1000;
 
@@ -34,7 +37,7 @@ const SAFE_TABS = [
 ];
 
 export function App() {
-  const [mode, setMode] = useState<Mode>('locked');
+  const [mode, setMode] = useState<Mode>('starting');
   const [screen, setScreen] = useState<Screen>('home');
   const [chat, setChat] = useState<CaseView | null>(null);
   const [session, setSession] = useState(0); // bump to wipe all screen state
@@ -61,9 +64,14 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mode, exit]);
 
+  // First run on this phone → create the shop passcode; otherwise the normal PIN screen.
+  useEffect(() => {
+    setMode(hasAccount() ? 'locked' : 'setup');
+  }, []);
+
   // Lock after 3 minutes without interaction.
   useEffect(() => {
-    if (mode === 'locked') return;
+    if (mode === 'locked' || mode === 'setup' || mode === 'starting') return;
     const reset = () => {
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(lock, INACTIVITY_MS);
@@ -79,9 +87,14 @@ export function App() {
 
   let content: React.ReactNode;
 
-  if (mode === 'locked') {
+  if (mode === 'starting') {
+    content = null;
+  } else if (mode === 'setup') {
+    content = <SetupScreen onDone={() => setMode('shop')} />;
+  } else if (mode === 'locked') {
     content = (
       <PinScreen
+        onReset={() => setMode('setup')}
         onUnlock={(r) => {
           if (r === 'emergency') {
             // F16 Emergency PIN: looks like the shop, alert goes out silently.

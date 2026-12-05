@@ -23,6 +23,14 @@ Demo PINs: shop `1111` · safe `2580` · emergency `9999` · demo case code `ROS
 - `lib/api.ts` is the **mock API**. Replace your own functions with real `fetch()` calls to the backend; the screens don't need to change.
 - `lib/mock.ts` holds all fictional data. Person 4 replaces `SERVICES` with the verified list.
 
+## PINs
+
+- **Shopping PIN = `1111` for everyone**, shown at the bottom of the PIN screen. It opens the shop (the PIN she can give anyone).
+- **First visit, once:** "ሚስጥራዊ የይለፍ ቃል አስገቢ" — she enters her own 4-digit **secret PIN** (not 1111). It opens the help screens.
+- **After that:** only the PIN screen. `1111` → shop. Her secret PIN → help. Anything else → "Wrong number".
+- **Storage (`lib/pinStore.ts`, Option A):** the secret PIN is never stored (it is the key to an encrypted record). 5 wrong tries → 1 minute pause. **Forgot passcode?** → back to the first-visit screen.
+- **Demo mode** (`NEXT_PUBLIC_DEMO_MODE=true`): hint shows shop `1111` · safe `2580` · emergency `9999`.
+
 ## Languages
 
 Amharic (default) · English · Afaan Oromoo · Tigrinya, switched from the selector in the header, PIN screen and staff dashboard.

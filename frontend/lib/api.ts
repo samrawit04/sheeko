@@ -1,16 +1,16 @@
 // MOCK API. Every function here matches the contract in lib/types.ts.
 // Each owner replaces their functions with real fetch() calls to the backend:
-//   Person 1: checkPin
+//   Person 1: PINs -> DONE, checked on the phone by lib/pinStore.ts (Option A)
 //   Person 2: submitReport, getCase, sendMessage, startChat
 //   Person 3: aiMatch, aiAssistant (risk check + name removal live on the backend)
 //   Person 4: sendSilentAlert, staff* functions  -> DONE, real backend (see "Person 4" below)
 //             getServices stays mock until Person 1's GET /api/services exists
 // Nothing is saved in the browser: data lives only in memory and is gone on refresh.
 
-import { COUNSELORS, DEMO_PINS, SERVICES } from './mock';
+import { COUNSELORS, SERVICES } from './mock';
 import type { Lang } from './translations';
 import type {
-  CaseStatus, CaseView, Caseworker, Counselor, HarmType, MatchResult, Message, PinResult,
+  CaseStatus, CaseView, Caseworker, Counselor, HarmType, MatchResult, Message,
   Referral, ReportInput, ReportResult, Risk, Service, StaffAlert, StaffCase, StaffCaseDetail,
 } from './types';
 
@@ -29,15 +29,6 @@ cases.set('ROSE-47-SUN', {
     { from: 'counselor', text: 'እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?', time: '09:24' },
   ],
 });
-
-// ---------- Person 1: disguise ----------
-export async function checkPin(pin: string): Promise<PinResult> {
-  await wait(250);
-  if (pin === DEMO_PINS.shop) return 'shop';
-  if (pin === DEMO_PINS.safe) return 'safe';
-  if (pin === DEMO_PINS.emergency) return 'emergency';
-  return 'wrong';
-}
 
 // ---------- Person 3: AI helpers (mock logic) ----------
 // Danger words in all four app languages (Amharic, English, Afaan Oromoo, Tigrinya). Any match = high risk.
@@ -253,7 +244,7 @@ export function sendSilentAlert(opts: {
   return post('/api/alerts', body, { code });
 }
 
-// ---------- In person: Get services from backend based on GPS location ----------
+// ---------- In person (mock list until Person 1's GET /api/services exists) ----------
 
 function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   const R = 6371, rad = Math.PI / 180;
@@ -263,21 +254,8 @@ function km(aLat: number, aLng: number, bLat: number, bLng: number) {
 }
 
 // Distance is computed on the phone; the location is never sent anywhere.
-export async function getServices(lat: number, lng: number): Promise<(Service & { km: number })[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/services?lat=${lat}&lng=${lng}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(15_000), // 15 seconds timeout
-    });
-    if (!res.ok) throw new Error(String(res.status));
-    const services = (await res.json()) as (Service & { km: number })[];
-    console.log(`Fetched ${services.length} services from backend`);
-    return services;
-  } catch (error) {
-    console.error('Failed to fetch services from backend:', error);
-    // Return mock services as fallback
-    return SERVICES.map((s) => ({ ...s, km: km(lat, lng, s.lat, s.lng) })).sort((a, b) => a.km - b.km);
-  }
+export function getServices(lat: number, lng: number): (Service & { km: number })[] {
+  return SERVICES.map((s) => ({ ...s, km: km(lat, lng, s.lat, s.lng) })).sort((a, b) => a.km - b.km);
 }
 
 // ---------- Person 4: caseworker dashboard (needs the token from staffLogin) ----------
