@@ -39,7 +39,14 @@ export async function checkPin(pin: string): Promise<PinResult> {
 }
 
 // ---------- Person 3: AI helpers (mock logic) ----------
-const DANGER_WORDS = ['knife', 'kill', 'tonight', 'locked', 'gun', 'ይገድለኛል', 'ሊገድለኝ', 'ይገድላል', 'ቢላ', 'ዛሬ ማታ', 'ቆልፎ', 'ሽጉጥ', 'አደጋ ላይ'];
+// Danger words in all four app languages (Amharic, English, Afaan Oromoo, Tigrinya). Any match = high risk.
+// Oromo and Tigrinya words: have a native speaker check and extend this list.
+const DANGER_WORDS = [
+  'knife', 'kill', 'tonight', 'locked', 'gun',
+  'ይገድለኛል', 'ሊገድለኝ', 'ይገድላል', 'ቢላ', 'ዛሬ ማታ', 'ቆልፎ', 'ሽጉጥ', 'አደጋ ላይ',
+  'ajjeesa', 'na ajjeesa', 'billaa', 'qawwee', 'balaa irra', "halkan har'aa", 'cufee',
+  'ክቐትለኒ', 'ክቐትል', 'ቢለዋ', 'ብረት', 'ሓደጋ', 'ሎሚ ምሸት', 'ዓጽዩኒ',
+];
 
 export function mockRisk(text: string, harms: HarmType[] = []): Risk {
   const t = text.toLowerCase();
