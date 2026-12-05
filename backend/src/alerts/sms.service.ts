@@ -8,8 +8,9 @@ import { Injectable, Logger } from '@nestjs/common';
 export class SmsService {
   private readonly logger = new Logger(SmsService.name);
 
-  async send(contacts: string[], _text: string): Promise<'mock_sent'> {
-    this.logger.log(`Mock SMS: alert to ${contacts.length} trusted contact(s)`);
+  async send(contacts: string[], text: string): Promise<'mock_sent'> {
+    this.logger.log(`✓ Mock SMS alert: ${contacts.length} contact(s) would receive message`);
+    this.logger.debug(`Message preview: "${text}"`);
     return 'mock_sent';
   }
 }
