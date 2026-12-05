@@ -1,6 +1,6 @@
 'use client';
 
-// First visit, once: she enters her SECRET PIN (opens the help screens).
+// First visit, once: she enters her SECRET PIN and goes straight to the help screens.
 // The shopping PIN is 1111 for everyone and is shown at the bottom.
 // After this she only ever sees the normal PIN screen.
 import { useState } from 'react';
@@ -9,7 +9,8 @@ import { LogoMark, Wordmark } from '@/components/Logo';
 import { PinPad } from '@/components/PinPad';
 import { LanguageSwitch, useT } from '@/lib/i18n';
 
-export function SetupScreen({ onDone }: { onDone: () => void }) {
+// After her secret PIN she goes straight to the help screens; demo numbers go to the PIN screen.
+export function SetupScreen({ onDone }: { onDone: (next: 'safe' | 'locked') => void }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const t = useT();
@@ -20,13 +21,13 @@ export function SetupScreen({ onDone }: { onDone: () => void }) {
     if (problem) return setError(t(problem));
     setBusy(true);
     await createAccount(pin);
-    onDone();
+    onDone('safe'); // she just typed her secret PIN: open the help screens
   }
 
   async function useDemo() {
     setBusy(true);
     await createDemoAccount();
-    onDone();
+    onDone('locked'); // demo: type 1111 (shop) or 2580 (help) on the PIN screen
   }
 
   return (

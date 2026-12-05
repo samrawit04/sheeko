@@ -90,7 +90,7 @@ export function App() {
   if (mode === 'starting') {
     content = null;
   } else if (mode === 'setup') {
-    content = <SetupScreen onDone={() => setMode('shop')} />;
+    content = <SetupScreen onDone={(next) => setMode(next)} />;
   } else if (mode === 'locked') {
     content = (
       <PinScreen
