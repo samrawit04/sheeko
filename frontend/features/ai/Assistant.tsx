@@ -9,7 +9,7 @@ import { MAX_SECONDS, startRecording, toWavBase64, type Recording } from '@/lib/
 import { Icon } from '@/components/Icon';
 import { LogoMark } from '@/components/Logo';
 import type { Screen } from '@/components/App';
-import { useT } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n';
 
 interface Msg { from: 'me' | 'ai'; text: string; actions?: AssistantAction[]; voice?: boolean }
 type VoiceState =
@@ -43,7 +43,7 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
   const rec = useRef<Recording | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   const end = useRef<HTMLDivElement>(null);
-  const t = useT();
+  const { t, lang } = useLanguage();
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs.length, busy, voice.s]);
 
@@ -59,7 +59,7 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
     setBusy(true);
     // Conversation lives only in this component's memory; exit or lock wipes it.
     const history: ChatTurn[] = next.map((m) => ({ role: m.from === 'me' ? 'user' : 'assistant', text: m.text }));
-    const r = await aiAssistant(mode, history);
+    const r = await aiAssistant(mode, history, lang);
     setBusy(false);
     setMsgs((m) => [...m, { from: 'ai', text: r.text, actions: r.actions }]);
   }
@@ -98,7 +98,7 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
     setVoice({ s: 'transcribing' });
     try {
       const wav = await toWavBase64(await r.stop());
-      const { transcript, ok } = await transcribeVoice(wav);
+      const { transcript, ok } = await transcribeVoice(wav, lang);
       if (ok && transcript) setVoice({ s: 'confirm', text: transcript });
       else throw new Error('empty');
     } catch {

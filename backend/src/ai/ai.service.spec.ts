@@ -75,6 +75,37 @@ describe('AiService', () => {
     });
   });
 
+  describe('languages', () => {
+    it('reads the app language and defaults to Amharic', () => {
+      expect(ai.validate({ mode: 'safe', lang: 'om', messages: [user('hi')] }).lang).toBe('om');
+      expect(ai.validate({ mode: 'safe', lang: 'fr', messages: [user('hi')] }).lang).toBe('am');
+      expect(ai.validate({ mode: 'safe', messages: [user('hi')] }).lang).toBe('am');
+    });
+
+    it('tells the model which language to reply in', async () => {
+      const fn = vi.fn(async () => new Response(JSON.stringify({ content: [{ type: 'text', text: '{"reply":"I hear you.","actions":[],"risk":"low"}' }] })));
+      vi.stubGlobal('fetch', fn);
+      await ai.reply({ mode: 'safe', lang: 'en', messages: [user('I am scared')] });
+      const body = JSON.parse((fn.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+      expect(JSON.stringify(body)).toContain('The app is set to English');
+    });
+
+    it('adds the hotline line in her language on danger (Afaan Oromoo)', async () => {
+      mockProvider('{"reply":"Si dhaga\'eera.","actions":[],"risk":"low"}');
+      const r = await ai.reply({ mode: 'safe', lang: 'om', messages: [user('Har\'a halkan na ajjeesa jedhe')] });
+      expect(r.risk).toBe('high');
+      expect(r.reply).toContain('bilbili');
+    });
+
+    it('falls back in her language (Tigrinya) and still catches Tigrinya danger words', async () => {
+      mockProvider('error', 500);
+      const r = await ai.reply({ mode: 'safe', lang: 'ti', messages: [user('ክቐትለኒ እዩ ኢሉ')] });
+      expect(r.source).toBe('fallback');
+      expect(r.actions[0]).toBe('urgent');
+      expect(r.reply).toContain('ደውሊ');
+    });
+  });
+
   describe('reply (shop mode)', () => {
     it('never returns support actions', async () => {
       mockProvider('{"reply":"የጽጌረዳ ሽቶ ምርጥ ስጦታ ነው።","actions":["urgent"]}');
@@ -105,6 +136,13 @@ describe('AiService.transcribe', () => {
     expect(r).toEqual({ transcript: 'ባለቤቴ ዛሬ ማታ ይገድለኛል ብሏል', ok: true });
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body);
     expect(body.contents[0].parts[0].inlineData).toEqual({ mimeType: 'audio/wav', data: wav });
+  });
+
+  it('passes the app language to Gemini as a hint', async () => {
+    const fetchMock = mockGemini('{"transcript":"I need help"}');
+    await ai.transcribe({ audio: wav, mimeType: 'audio/wav', lang: 'ti' });
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, { body: string }])[1].body);
+    expect(body.contents[0].parts[1].text).toContain('Tigrinya');
   });
 
   it('returns ok:false when nothing was heard', async () => {

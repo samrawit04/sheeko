@@ -1,6 +1,8 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { callLlm, transcribeAudio, type ChatTurn } from './llm.js';
-import { SAFE_PROMPT, SHOP_PROMPT } from './prompts.js';
+import { FALLBACK, HOTLINE_LINE, LANGS, SAFE_PROMPT, SHOP_PROMPT, withLanguage, type Lang } from './prompts.js';
+
+export type { Lang } from './prompts.js';
 
 export type Mode = 'shop' | 'safe';
 export type Action = 'urgent' | 'report' | 'talk' | 'inperson';
@@ -9,6 +11,8 @@ export type Risk = 'high' | 'medium' | 'low';
 export interface AssistantRequest {
   mode: Mode;
   messages: ChatTurn[];
+  /** The app's selected language. Optional for older clients; defaults to Amharic. */
+  lang?: Lang;
 }
 
 export interface AssistantReply {
@@ -35,10 +39,17 @@ export interface VoiceResult {
 const DANGER = [
   'ይገድለኛል', 'ሊገድለኝ', 'ይገድላል', 'እገድልሻለሁ', 'ቢላ', 'ሽጉጥ', 'ዛሬ ማታ', 'ቆልፎ', 'ተቆልፌ',
   'ራሴን ማጥፋት', 'ራሴን ልገድል', 'መሞት እፈልጋለሁ',
+  // English
   'kill', 'knife', 'gun', 'tonight', 'locked', 'suicide', 'end my life',
+  // Afaan Oromoo
+  'na ajjees', 'ajjeesuuf', 'si ajjeesa', 'billaa', 'qawwee', 'na cufe', 'of ajjeesuu', 'du\'uu barbaada',
+  // Tigrinya
+  'ክቐትለኒ', 'ክቐትለኪ', 'ቀቲሉኒ', 'ካራ', 'ዓጽዩኒ', 'ርእሰይ ክቐትል', 'ክሞት ደልየ', 'ሎሚ ምሸት',
 ];
 
-const HOTLINE_LINE = 'አሁን አደጋ ላይ ከሆኑ እባክዎ 991 (ፖሊስ) ወይም 7711 (ነፃ መስመር) ይደውሉ።';
+export function toLang(v: unknown): Lang {
+  return LANGS.includes(v as Lang) ? (v as Lang) : 'am';
+}
 
 @Injectable()
 export class AiService {
@@ -58,12 +69,12 @@ export class AiService {
     if (!messages.length || messages[messages.length - 1].role !== 'user') {
       throw new BadRequestException('The last message must be from the user');
     }
-    return { mode: b.mode, messages };
+    return { mode: b.mode, messages, lang: toLang((b as { lang?: unknown }).lang) };
   }
 
   /** Voice → text. The audio is only held in memory for this request and never stored or logged. */
   async transcribe(body: unknown): Promise<VoiceResult> {
-    const b = body as { audio?: unknown; mimeType?: unknown } | null;
+    const b = body as { audio?: unknown; mimeType?: unknown; lang?: unknown } | null;
     const audio = typeof b?.audio === 'string' ? b.audio : '';
     const mimeType = typeof b?.mimeType === 'string' ? b.mimeType.split(';')[0].trim().toLowerCase() : '';
     if (!audio || !AUDIO_TYPES.includes(mimeType)) {
@@ -73,7 +84,7 @@ export class AiService {
       throw new BadRequestException('Audio is too long (max 60 seconds) or not valid base64');
     }
     try {
-      const transcript = (await transcribeAudio(audio, mimeType, AbortSignal.timeout(TIMEOUT_MS))).slice(0, MAX_CHARS);
+      const transcript = (await transcribeAudio(audio, mimeType, AbortSignal.timeout(TIMEOUT_MS), toLang(b?.lang))).slice(0, MAX_CHARS);
       return { transcript, ok: transcript.length > 0 };
     } catch (e) {
       this.logger.warn(`Voice transcription failed: ${(e as Error).message}`);
@@ -92,20 +103,21 @@ export class AiService {
 
     let raw = '';
     try {
-      raw = await callLlm(req.mode === 'safe' ? SAFE_PROMPT : SHOP_PROMPT, req.messages, AbortSignal.timeout(TIMEOUT_MS));
+      const lang = req.lang ?? 'am';
+      raw = await callLlm(withLanguage(req.mode === 'safe' ? SAFE_PROMPT : SHOP_PROMPT, lang), req.messages, AbortSignal.timeout(TIMEOUT_MS));
     } catch (e) {
       // Log only the error type — never her message.
       this.logger.warn(`AI call failed: ${(e as Error).message}`);
-      return this.fallback(req.mode, danger);
+      return this.fallback(req.mode, danger, req.lang);
     }
 
     const parsed = this.parse(raw);
-    if (!parsed) return this.fallback(req.mode, danger);
+    if (!parsed) return this.fallback(req.mode, danger, req.lang);
 
     if (req.mode === 'shop') {
       return { reply: parsed.reply, actions: [], risk: 'low', source: 'ai' };
     }
-    return this.enforceSafety(parsed, danger);
+    return this.enforceSafety(parsed, danger, req.lang);
   }
 
   /** Accepts plain JSON, JSON in ```code fences```, or JSON with text around it. */
@@ -123,27 +135,21 @@ export class AiService {
     }
   }
 
-  enforceSafety(r: { reply: string; actions: Action[]; risk: Risk }, danger: boolean): AssistantReply {
+  enforceSafety(r: { reply: string; actions: Action[]; risk: Risk }, danger: boolean, lang: Lang = 'am'): AssistantReply {
     const high = danger || r.risk === 'high';
     let { reply, actions } = r;
     if (high) {
       actions = (['urgent', ...actions.filter((a) => a !== 'urgent')] as Action[]).slice(0, 3);
-      if (!reply.includes('991') && !reply.includes('7711')) reply = `${reply}\n\n${HOTLINE_LINE}`;
+      if (!reply.includes('991') && !reply.includes('7711')) reply = `${reply}\n\n${HOTLINE_LINE[lang]}`;
     }
     return { reply, actions, risk: high ? 'high' : r.risk, source: 'ai' };
   }
 
-  fallback(mode: Mode, danger: boolean): AssistantReply {
-    if (mode === 'shop') {
-      return { reply: 'ይቅርታ፣ አሁን መልስ መስጠት አልቻልኩም። እባክዎ ትንሽ ቆይተው ይሞክሩ።', actions: [], risk: 'low', source: 'fallback' };
-    }
+  fallback(mode: Mode, danger: boolean, lang: Lang = 'am'): AssistantReply {
+    const f = FALLBACK[lang];
+    if (mode === 'shop') return { reply: f.shop, actions: [], risk: 'low', source: 'fallback' };
     return danger
-      ? { reply: `ከእርስዎ ጋር ነኝ። ${HOTLINE_LINE}`, actions: ['urgent', 'talk'], risk: 'high', source: 'fallback' }
-      : {
-          reply: 'ይቅርታ፣ አሁን ሙሉ መልስ መስጠት አልቻልኩም። ከአማካሪ ጋር መነጋገር፣ ሪፖርት ማድረግ ወይም በአቅራቢያዎ እርዳታ ማግኘት ይችላሉ።',
-          actions: ['talk', 'report', 'inperson'],
-          risk: 'low',
-          source: 'fallback',
-        };
+      ? { reply: `${f.withYou} ${HOTLINE_LINE[lang]}`, actions: ['urgent', 'talk'], risk: 'high', source: 'fallback' }
+      : { reply: f.safe, actions: ['talk', 'report', 'inperson'], risk: 'low', source: 'fallback' };
   }
 }

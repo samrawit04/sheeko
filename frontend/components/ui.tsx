@@ -81,7 +81,8 @@ export function ShopHeader({ onBack, title, right }: { onBack?: () => void; titl
   const t = useT();
   return (
     <header className="header">
-      <Announcement />
+      {/* Promo strip only on the shop side; the support side (where Exit exists) stays calm and clean. */}
+      {!exit && <Announcement />}
       <div className="head-row">
       {onBack && (
         <button className="icon-btn" onClick={onBack} aria-label={t('ተመለስ')}>

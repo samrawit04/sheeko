@@ -7,6 +7,7 @@
 // Nothing is saved in the browser: data lives only in memory and is gone on refresh.
 
 import { COUNSELORS, DEMO_PINS, SERVICES, STAFF_CASES } from './mock';
+import type { Lang } from './translations';
 import type {
   CaseStatus, CaseView, Counselor, HarmType, MatchResult, Message, PinResult,
   Referral, ReportInput, ReportResult, Risk, Service, StaffCase,
@@ -92,13 +93,14 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
 export interface ChatTurn { role: 'user' | 'assistant'; text: string }
 
-export async function aiAssistant(mode: 'shop' | 'safe', history: ChatTurn[]): Promise<AssistantReply> {
+// `lang` is the language picked in the app; the AI replies in it (or in the language she writes in).
+export async function aiAssistant(mode: 'shop' | 'safe', history: ChatTurn[], lang: Lang = 'am'): Promise<AssistantReply> {
   try {
     const res = await fetch(`${API_URL}/ai/assistant`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       cache: 'no-store',
-      body: JSON.stringify({ mode, messages: history.slice(-12) }),
+      body: JSON.stringify({ mode, lang, messages: history.slice(-12) }),
       signal: AbortSignal.timeout(25_000),
     });
     if (!res.ok) throw new Error(String(res.status));
@@ -111,13 +113,13 @@ export async function aiAssistant(mode: 'shop' | 'safe', history: ChatTurn[]): P
 
 // Voice → text via the backend (Gemini). Returns ok:false if nothing was understood
 // or the backend is unreachable — the UI then asks her to type or call 7711.
-export async function transcribeVoice(wavBase64: string): Promise<{ transcript: string; ok: boolean }> {
+export async function transcribeVoice(wavBase64: string, lang: Lang = 'am'): Promise<{ transcript: string; ok: boolean }> {
   try {
     const res = await fetch(`${API_URL}/ai/voice`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       cache: 'no-store',
-      body: JSON.stringify({ audio: wavBase64, mimeType: 'audio/wav' }),
+      body: JSON.stringify({ audio: wavBase64, mimeType: 'audio/wav', lang }),
       signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) throw new Error(String(res.status));
