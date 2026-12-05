@@ -1,0 +1,72 @@
+'use client';
+
+// F12 Report in person (Person 4). Distance is computed on the phone; location never leaves it.
+import { useMemo, useState } from 'react';
+import { getServices } from '@/lib/api';
+import { DEMO_LOCATION, SERVICE_LABEL } from '@/lib/mock';
+import type { IconName, ServiceType } from '@/lib/types';
+import { Icon } from '@/components/Icon';
+import { CallButton, ShopHeader, Title } from '@/components/ui';
+
+const FILTERS: (ServiceType | 'all')[] = ['all', 'one_stop', 'police', 'legal', 'hospital', 'shelter'];
+const TYPE_STYLE: Record<ServiceType, { icon: IconName; bg: string; fg: string }> = {
+  one_stop: { icon: 'shield', bg: '#ffe4ea', fg: '#be123c' },
+  police: { icon: 'shield', bg: '#e0ecff', fg: '#1d4ed8' },
+  legal: { icon: 'check', bg: '#fbf1df', fg: '#8a5a00' },
+  hospital: { icon: 'heart', bg: '#e3f4ec', fg: '#157a52' },
+  shelter: { icon: 'home', bg: '#f1e8ff', fg: '#6d28d9' },
+};
+
+export function InPerson({ onBack }: { onBack: () => void }) {
+  const [filter, setFilter] = useState<ServiceType | 'all'>('all');
+  const [mapWarn, setMapWarn] = useState<string | null>(null);
+  const list = useMemo(() => getServices(DEMO_LOCATION.lat, DEMO_LOCATION.lng), []);
+  const shown = list.filter((s) => filter === 'all' || s.type === filter);
+
+  return (
+    <>
+      <ShopHeader onBack={onBack} title="በአካል ይሂዱ" />
+      <div className="page fade-in" style={{ paddingTop: 6 }}>
+        <Title text="በአቅራቢያዎ ያሉ የእርዳታ ቦታዎች" />
+        <div className="row muted small"><Icon name="pin" size={14} /> በ{DEMO_LOCATION.label} አቅራቢያ (የሙከራ ቦታ)</div>
+        <div className="chips">
+          {FILTERS.map((f) => (
+            <button key={f} className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>{f === 'all' ? 'ሁሉም' : SERVICE_LABEL[f]}</button>
+          ))}
+        </div>
+        <div className="cards">
+        {shown.map((s) => {
+          const st = TYPE_STYLE[s.type];
+          return (
+            <div key={s.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="row" style={{ alignItems: 'flex-start' }}>
+                <span className="avatar" style={{ background: st.bg, borderRadius: 14 }}><Icon name={st.icon} color={st.fg} /></span>
+                <div style={{ flex: 1 }}>
+                  <b>{s.name}</b>
+                  <div className="muted small">{SERVICE_LABEL[s.type]} · {s.address}</div>
+                  <div className="muted small">{s.hours}</div>
+                </div>
+                <span className="badge" style={{ background: 'var(--surface)' }}>{s.km.toFixed(1)} ኪ.ሜ</span>
+              </div>
+              <div className="row">
+                <CallButton phone={s.phone} label={`ይደውሉ ${s.phone}`} variant="dark" />
+                <button className="btn btn-soft" style={{ minHeight: 42, padding: '8px 14px', fontSize: 14 }} onClick={() => setMapWarn(mapWarn === s.id ? null : s.id)}>
+                  <Icon name="pin" size={16} /> አቅጣጫ
+                </button>
+              </div>
+              {mapWarn === s.id && (
+                <div className="note warn" style={{ flexDirection: 'column' }}>
+                  <span>ጉግል ካርታን መክፈት ይህን ቦታ በካርታ ታሪክዎ ውስጥ ያስቀምጣል። ደህና ከሆነ ብቻ ይቀጥሉ።</span>
+                  <a className="btn btn-dark" style={{ minHeight: 40 }} target="_blank" rel="noreferrer"
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`}>ወደ ካርታ ቀጥል</a>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        </div>
+        <p className="muted small" style={{ textAlign: 'center' }}>የሙከራ ዝርዝር። ከመጀመሩ በፊት እያንዳንዱ ቦታ ከአጋሮች ጋር ይረጋገጣል።</p>
+      </div>
+    </>
+  );
+}
