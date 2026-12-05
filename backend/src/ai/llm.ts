@@ -117,7 +117,10 @@ export function voiceConfig() {
   return { key: envValue('GEMINI_API_KEY'), model: envValue('GEMINI_VOICE_MODEL') || 'gemini-3.5-flash-lite' };
 }
 
-export async function transcribeAudio(base64: string, mimeType: string, signal?: AbortSignal): Promise<string> {
+const SPOKEN: Record<string, string> = { am: 'Amharic', en: 'English', om: 'Afaan Oromoo', ti: 'Tigrinya' };
+
+export async function transcribeAudio(base64: string, mimeType: string, signal?: AbortSignal, lang = 'am'): Promise<string> {
+  const hint = `\n- The app is set to ${SPOKEN[lang] ?? 'Amharic'}, so that is the most likely language, but transcribe whatever language is actually spoken. Amharic and Tigrinya: Ge'ez script. Afaan Oromoo: Latin script (Qubee).`;
   const { key, model } = voiceConfig();
   if (!key) throw new Error('GEMINI_API_KEY is not set in backend/.env');
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
@@ -125,7 +128,7 @@ export async function transcribeAudio(base64: string, mimeType: string, signal?:
     signal,
     headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ inlineData: { mimeType, data: base64 } }, { text: TRANSCRIBE_PROMPT }] }],
+      contents: [{ role: 'user', parts: [{ inlineData: { mimeType, data: base64 } }, { text: TRANSCRIBE_PROMPT + hint }] }],
       generationConfig: { maxOutputTokens: 800, temperature: 0, responseMimeType: 'application/json' },
     }),
   });

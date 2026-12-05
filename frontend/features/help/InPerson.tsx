@@ -11,7 +11,7 @@ import { useT } from '@/lib/i18n';
 
 const FILTERS: (ServiceType | 'all')[] = ['all', 'one_stop', 'police', 'legal', 'hospital', 'shelter'];
 const TYPE_STYLE: Record<ServiceType, { icon: IconName; bg: string; fg: string }> = {
-  one_stop: { icon: 'shield', bg: '#ffe4ea', fg: '#be123c' },
+  one_stop: { icon: 'shield', bg: '#dcfce7', fg: '#15803d' },
   police: { icon: 'shield', bg: '#e0ecff', fg: '#1d4ed8' },
   legal: { icon: 'check', bg: '#fbf1df', fg: '#8a5a00' },
   hospital: { icon: 'heart', bg: '#e3f4ec', fg: '#157a52' },

@@ -78,7 +78,7 @@ export function CaseChat({ initial, onBack }: { initial: CaseView; onBack: () =>
       <div className="page narrow fade-in" style={{ paddingTop: 4, paddingBottom: 100 }}>
         {c.counselor && (
           <div className="card-soft row">
-            <span className="avatar" style={{ background: 'linear-gradient(135deg,#e11d48,#6b2d5c)', color: '#fff' }}>{c.counselor.name.replace('ዶ/ር ', '')[0]}</span>
+            <span className="avatar" style={{ background: 'linear-gradient(135deg,#4ade80,#15803d)', color: '#fff' }}>{c.counselor.name.replace('ዶ/ር ', '')[0]}</span>
             <div style={{ flex: 1 }}>
               <b>{t(c.counselor.name)}</b>
               <div className="muted small">{t(ROLE_LABEL[c.counselor.role])} · {t(c.counselor.org)}</div>

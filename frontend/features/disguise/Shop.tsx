@@ -7,7 +7,8 @@ import { CATEGORIES, HERO_SLIDES, PRODUCTS } from '@/lib/mock';
 import type { Product, ShopCategory } from '@/lib/types';
 import { Icon } from '@/components/Icon';
 import { ProductArt } from '@/components/ProductArt';
-import { NavContext, ShopHeader, TabBar, TopNav, birr, scrollTop } from '@/components/ui';
+import { Announcement, NavContext, NavIcons, ShopHeader, TabBar, TopNav, birr, scrollTop } from '@/components/ui';
+import { Logo } from '@/components/Logo';
 import { Assistant } from '@/features/ai/Assistant';
 import { LanguageSwitch, useT } from '@/lib/i18n';
 
@@ -32,8 +33,8 @@ export function Shop({ onLock }: { onLock: () => void }) {
     { id: 'home', label: 'መነሻ', icon: 'home' as const },
     { id: 'cats', label: 'ምድቦች', icon: 'grid' as const },
     { id: 'deals', label: 'ቅናሽ', icon: 'tag' as const },
-    { id: 'cart', label: 'ቅርጫት', icon: 'cart' as const, badge: cartCount },
-    { id: 'me', label: 'እኔ', icon: 'user' as const },
+    { id: 'me', label: 'እኔ', icon: 'user' as const, desk: 'icon' as const },
+    { id: 'cart', label: 'ቅርጫት', icon: 'cart' as const, badge: cartCount, desk: 'icon' as const },
   ];
   const nav = { tabs, active: open ? '' : tab, onChange: (id: string) => go(id as ShopTab) };
 
@@ -77,7 +78,7 @@ export function Shop({ onLock }: { onLock: () => void }) {
         <>
           <ShopHeader title="የዛሬ ቅናሾች" />
           <div className="page fade-in">
-            <div className="card-soft" style={{ background: 'linear-gradient(135deg,#ffe4ea,#fff3e0)' }}>
+            <div className="card-soft" style={{ background: 'linear-gradient(135deg,#dcfce7,#fefce8)' }}>
               <b style={{ fontSize: 18 }}>{t('እስከ 50% ቅናሽ')} 🔥</b>
               <div className="muted small">{t('ቅናሹ ዛሬ ማታ ያበቃል')}</div>
             </div>
@@ -109,24 +110,26 @@ function Home({ cat, setCat, query, setQuery, liked, onLike, onOpen, cartCount, 
   return (
     <>
       <header className="header">
+        <Announcement />
         <div className="head-row">
-          <div className="brand">{t('ቆንጆ')}<b>.</b></div>
-          <label className="search">
+          <Logo size={34} />
+          <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
             <Icon name="search" size={18} />
-            <span className="sr-only">{t('ፈልግ')}</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ቀሚስ፣ ጉትቻ፣ ሽቶ ይፈልጉ…')}
-              style={{ border: 'none', background: 'transparent', outline: 'none', flex: 1, fontSize: 14, minWidth: 0 }} />
-          </label>
-          <TopNav />
+            <label className="sr-only" htmlFor="shop-search">{t('ፈልግ')}</label>
+            <input id="shop-search" className="search-input" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ቀሚስ፣ ጉትቻ፣ ሽቶ ይፈልጉ…')} />
+            <button type="submit" className="search-btn">{t('ፈልግ')}</button>
+          </form>
           <div className="header-right">
+            <NavIcons />
             <LanguageSwitch compact />
-            <button className="icon-btn" aria-label={t('ማሳወቂያ')}><Icon name="heart" /></button>
+            <button className="icon-btn mob-only" aria-label={t('ማሳወቂያ')}><Icon name="heart" /></button>
             <button className="icon-btn mob-only" aria-label={t('ቅርጫት')} onClick={onCart}>
               <Icon name="cart" />
               {cartCount > 0 && <span className="count">{cartCount}</span>}
             </button>
           </div>
         </div>
+        <div className="subnav desk-only"><div className="subnav-row"><TopNav /></div></div>
       </header>
 
       <div className="page fade-in" style={{ paddingTop: 6 }}>
@@ -219,7 +222,7 @@ function Grid({ items, liked, onLike, onOpen }: { items: Product[]; liked: Set<s
             <ProductArt kind={p.art} color={p.color} accent={p.accent} bg={p.bg} ratio={p.ratio} image={p.image} />
             {p.oldPrice ? <span className="badge-sale">-{Math.round((1 - p.price / p.oldPrice) * 100)}%</span> : p.tag === 'new' ? <span className="badge-new">{t('አዲስ')}</span> : null}
             <button className="heart" aria-label={t('ወደ ተወዳጆች')} onClick={(e) => { e.stopPropagation(); onLike(p.id); }}>
-              <Icon name="heart" size={17} color={liked.has(p.id) ? '#e11d48' : '#161616'} fill={liked.has(p.id) ? '#e11d48' : 'none'} />
+              <Icon name="heart" size={17} color={liked.has(p.id) ? '#16a34a' : '#161616'} fill={liked.has(p.id) ? '#16a34a' : 'none'} />
             </button>
           </div>
           <div className="name">{p.tag === 'hot' && <b style={{ color: 'var(--rose)' }}>{t('ተወዳጅ')} · </b>}{t(p.name)}</div>
@@ -251,7 +254,7 @@ function ProductPage({ p, liked, onLike, onBack, onOpen, cartCount, onCart, onAd
     <>
       <ShopHeader onBack={onBack} right={
         <>
-          <button className="icon-btn" aria-label={t('ተወዳጅ')} onClick={onLike}><Icon name="heart" color={liked ? '#e11d48' : '#161616'} fill={liked ? '#e11d48' : 'none'} /></button>
+          <button className="icon-btn" aria-label={t('ተወዳጅ')} onClick={onLike}><Icon name="heart" color={liked ? '#16a34a' : '#161616'} fill={liked ? '#16a34a' : 'none'} /></button>
           <button className="icon-btn" aria-label={t('ቅርጫት')} onClick={onCart}><Icon name="cart" />{cartCount > 0 && <span className="count">{cartCount}</span>}</button>
         </>
       } />
@@ -411,7 +414,7 @@ function Me({ onLock, liked }: { onLock: () => void; liked: number }) {
       <ShopHeader title="የእኔ መለያ" />
       <div className="page narrow fade-in">
         <div className="row" style={{ padding: '6px 0' }}>
-          <span className="avatar" style={{ background: 'linear-gradient(135deg,#e11d48,#6b2d5c)', color: '#fff', width: 58, height: 58, fontSize: 22 }}>{t('ቤተልሔም')[0]}</span>
+          <span className="avatar" style={{ background: 'linear-gradient(135deg,#4ade80,#15803d)', color: '#fff', width: 58, height: 58, fontSize: 22 }}>{t('ቤተልሔም')[0]}</span>
           <div><b style={{ fontSize: 18 }}>{t('ሰላም፣ ቤተልሔም')}</b><div className="muted small">{t('የወርቅ አባል · 340 ነጥቦች')}</div></div>
         </div>
         <div className="grid2" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>

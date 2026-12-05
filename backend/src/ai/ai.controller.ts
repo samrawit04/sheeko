@@ -6,14 +6,14 @@ import { callLlm, llmConfig, voiceConfig, type Provider } from './llm.js';
 export class AiController {
   constructor(private readonly ai: AiService) {}
 
-  /** POST /ai/assistant  { mode: 'shop' | 'safe', messages: [{ role: 'user' | 'assistant', text }] } */
+  /** POST /ai/assistant  { mode: 'shop' | 'safe', lang?: 'am' | 'en' | 'om' | 'ti', messages: [{ role: 'user' | 'assistant', text }] } */
   @Post('assistant')
   @HttpCode(200)
   async assistant(@Body() body: unknown): Promise<AssistantReply> {
     return this.ai.reply(this.ai.validate(body));
   }
 
-  /** POST /ai/voice  { audio: <base64 WAV>, mimeType: 'audio/wav' } → { transcript, ok }
+  /** POST /ai/voice  { audio: <base64 WAV>, mimeType: 'audio/wav', lang?: 'am' | 'en' | 'om' | 'ti' } → { transcript, ok }
    *  Only transcribes. The frontend shows the text for her to confirm, then sends it to /ai/assistant. */
   @Post('voice')
   @HttpCode(200)
