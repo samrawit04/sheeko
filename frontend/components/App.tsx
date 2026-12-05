@@ -6,6 +6,7 @@
 // Layout: responsive website — top nav on desktop, bottom tab bar on phones.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sendSilentAlert } from '@/lib/api';
+import { DEMO_LOCATION, DEMO_TRUSTED_CONTACTS } from '@/lib/mock';
 import type { CaseView } from '@/lib/types';
 import { PinScreen } from '@/features/disguise/PinScreen';
 import { Shop } from '@/features/disguise/Shop';
@@ -84,7 +85,12 @@ export function App() {
         onUnlock={(r) => {
           if (r === 'emergency') {
             // F16 Emergency PIN: looks like the shop, alert goes out silently.
-            void sendSilentAlert();
+            // A failure must never show: the screen has to look like a normal shop.
+            sendSilentAlert({
+              source: 'emergency_pin',
+              contacts: DEMO_TRUSTED_CONTACTS.map((c) => c.phone),
+              location: { lat: DEMO_LOCATION.lat, lng: DEMO_LOCATION.lng },
+            }).catch(() => {});
             setMode('shop');
           } else setMode(r);
         }}
@@ -106,7 +112,7 @@ export function App() {
       <NavContext.Provider value={nav}>
         <div key={session}>
           {screen === 'home' && <SupportHome go={go} />}
-          {screen === 'urgent' && <Urgent onBack={home} />}
+          {screen === 'urgent' && <Urgent onBack={home} code={chat?.code} />}
           {screen === 'report' && <ReportFlow onHome={home} onTalk={() => go('talk')} />}
           {screen === 'talk' && <TalkMatch onBack={home} onChat={openChat} onUrgent={() => go('urgent')} onHaveCode={() => go('case')} />}
           {screen === 'inperson' && <InPerson onBack={home} />}

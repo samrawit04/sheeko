@@ -114,19 +114,48 @@ export interface MatchResult {
   summaryForCounselor: string;
 }
 
+// ---------- Staff (caseworker dashboard, Person 4 — real backend) ----------
+// Staff never see her case code: a case is addressed by `id` and shown as `ref` (e.g. C-3DE79F).
+export type StaffRisk = Risk | 'unknown';
+
 export interface StaffCase {
-  code: string;
-  risk: Risk;
-  harm: string;
-  region: string;
-  wants: Wish;
+  id: string;
+  ref: string;
+  risk: StaffRisk;
   status: CaseStatus;
+  harms: HarmType[];
+  region: string | null;
+  wants: Wish | null;
   received: string; // day only
-  summary: string;
-  redacted: string;
-  urgentAlert?: boolean;
-  messages: Message[];
+  urgentAlert: boolean;
+  assigned: boolean; // false = not yet taken by an organisation
+  messageCount: number;
+  summary: string | null; // null when she did not agree to share it
+  summaryShared: boolean;
 }
+
+export interface StaffAlert {
+  id: string;
+  caseId: string;
+  caseRef: string;
+  source: 'silent_alert' | 'emergency_pin';
+  location: string | null; // "lat,lng"
+  contactsCount: number;
+  at: string;
+  acknowledged: boolean;
+}
+
+export interface StaffCaseDetail extends StaffCase {
+  reporter: 'self' | 'other' | null;
+  when: string | null;
+  setting: string | null;
+  redacted: string | null;
+  messages: Message[];
+  notes: { kind: 'status' | 'referral' | 'note'; detail: string; service: string | null; by: string | null; at: string }[];
+  alerts: Omit<StaffAlert, 'caseId' | 'caseRef'>[];
+}
+
+export interface Caseworker { id: string; username: string; role: 'caseworker' | 'admin'; organizationId: string; organizationName: string }
 
 export type IconName =
   | 'bag' | 'dress' | 'ring' | 'lipstick' | 'scarf' | 'shoe' | 'perfume' | 'necklace'
