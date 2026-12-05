@@ -3,14 +3,15 @@
 //   Person 1: checkPin
 //   Person 2: submitReport, getCase, sendMessage, startChat
 //   Person 3: aiMatch, aiAssistant (risk check + name removal live on the backend)
-//   Person 4: sendSilentAlert, getServices, staff* functions
+//   Person 4: sendSilentAlert, staff* functions  -> DONE, real backend (see "Person 4" below)
+//             getServices stays mock until Person 1's GET /api/services exists
 // Nothing is saved in the browser: data lives only in memory and is gone on refresh.
 
 import { COUNSELORS, DEMO_PINS, SERVICES, STAFF_CASES } from './mock';
 import type { Lang } from './translations';
 import type {
-  CaseStatus, CaseView, Counselor, HarmType, MatchResult, Message, PinResult,
-  Referral, ReportInput, ReportResult, Risk, Service, StaffCase,
+  CaseStatus, CaseView, Caseworker, Counselor, HarmType, MatchResult, Message, PinResult,
+  Referral, ReportInput, ReportResult, Risk, Service, StaffAlert, StaffCase, StaffCaseDetail,
 } from './types';
 
 const wait = (ms = 600) => new Promise((r) => setTimeout(r, ms));
@@ -22,13 +23,12 @@ cases.set('ROSE-47-SUN', {
   code: 'ROSE-47-SUN',
   status: 'reviewed',
   counselor: COUNSELORS[0],
-  messages: STAFF_CASES[0].messages.concat({
-    from: 'counselor',
-    text: 'እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?',
-    time: '09:24',
-  }),
+  messages: [
+    { from: 'counselor', text: 'ሰላም። ሪፖርትዎን አግኝተናል። አሁን ደህና ነዎት?', time: '09:12' },
+    { from: 'me', text: 'አዎ፣ እህቴ ቤት ነኝ።', time: '09:20' },
+    { from: 'counselor', text: 'እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?', time: '09:24' },
+  ],
 });
-const staffCases: StaffCase[] = STAFF_CASES.map((c) => ({ ...c, messages: [...c.messages] }));
 
 // ---------- Person 1: disguise ----------
 export async function checkPin(pin: string): Promise<PinResult> {
@@ -214,12 +214,46 @@ export async function sendMessage(code: string, text: string, voice = false): Pr
   return [...c.messages];
 }
 
-// ---------- Person 4: urgent, in person, staff ----------
-export async function sendSilentAlert(): Promise<{ sentTo: number }> {
-  await wait(800); // real version: POST /alerts → server sends SMS + flags dashboard
-  staffCases[1] = { ...staffCases[1], urgentAlert: true };
-  return { sentTo: 2 };
+// ---------- Person 4: real backend (NestJS, /api/auth, /api/dashboard, /api/alerts) ----------
+export class ApiError extends Error {
+  constructor(readonly status: number, message: string) { super(message); }
 }
+
+async function call<T>(path: string, init: RequestInit & { code?: string; token?: string } = {}): Promise<T> {
+  const { code, token, headers, ...rest } = init;
+  const res = await fetch(`${API_URL}${path}`, {
+    ...rest,
+    cache: 'no-store',
+    headers: {
+      ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(code ? { 'X-Case-Code': code.trim() } : {}), // her case code: header only, never the URL
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...headers,
+    },
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const msg = Array.isArray(body.message) ? body.message.join(', ') : body.message;
+    throw new ApiError(res.status, msg ?? res.statusText);
+  }
+  return (res.status === 204 ? undefined : await res.json()) as T;
+}
+const post = <T>(path: string, body: unknown, extra: { code?: string; token?: string } = {}) =>
+  call<T>(path, { method: 'POST', body: JSON.stringify(body), ...extra });
+
+/** F6 silent alert / F16 emergency PIN. The server sends the SMS (mock) and alerts the dashboard.
+ *  Trusted contacts' numbers are never stored; location is sent only because she triggered the alert. */
+export function sendSilentAlert(opts: {
+  source?: 'silent_alert' | 'emergency_pin';
+  contacts?: string[];
+  location?: { lat: number; lng: number };
+  code?: string;
+} = {}): Promise<{ sentTo: number }> {
+  const { code, ...body } = opts;
+  return post('/api/alerts', body, { code });
+}
+
+// ---------- In person (mock list until Person 1's GET /api/services exists) ----------
 
 function km(aLat: number, aLng: number, bLat: number, bLng: number) {
   const R = 6371, rad = Math.PI / 180;
@@ -233,23 +267,34 @@ export function getServices(lat: number, lng: number): (Service & { km: number }
   return SERVICES.map((s) => ({ ...s, km: km(lat, lng, s.lat, s.lng) })).sort((a, b) => a.km - b.km);
 }
 
-export async function staffListCases(): Promise<StaffCase[]> {
-  await wait(300);
-  const order: Record<Risk, number> = { high: 0, medium: 1, low: 2 };
-  return [...staffCases].sort((a, b) => order[a.risk] - order[b.risk]);
+// ---------- Person 4: caseworker dashboard (needs the token from staffLogin) ----------
+// The token lives in memory only: reloading the page signs the caseworker out.
+export function staffLogin(username: string, password: string): Promise<{ accessToken: string; expiresIn: number; caseworker: Caseworker }> {
+  return post('/api/auth/login', { username, password });
 }
 
-export async function staffReply(code: string, text: string): Promise<void> {
-  await wait(300);
-  const s = staffCases.find((c) => c.code === code);
-  s?.messages.push({ from: 'counselor', text, time: now() });
-  cases.get(code)?.messages.push({ from: 'counselor', text, time: now() });
+/** Her organisation's cases plus unassigned ones: urgent alerts first, then high → low risk, newest first. */
+export function staffListCases(token: string): Promise<StaffCase[]> {
+  return call('/api/dashboard/cases', { token });
 }
 
-export async function staffSetStatus(code: string, status: CaseStatus): Promise<void> {
-  await wait(200);
-  const s = staffCases.find((c) => c.code === code);
-  if (s) s.status = status;
-  const c = cases.get(code);
-  if (c) c.status = status;
+export function staffGetCase(token: string, id: string): Promise<StaffCaseDetail> {
+  return call(`/api/dashboard/cases/${id}`, { token });
+}
+
+/** Writes into the same messages the survivor's chat reads (Person 3). */
+export function staffReply(token: string, id: string, text: string): Promise<Message[]> {
+  return post(`/api/dashboard/cases/${id}/reply`, { text }, { token });
+}
+
+export function staffUpdate(token: string, id: string, change: { status?: CaseStatus; referTo?: string; note?: string }): Promise<StaffCaseDetail> {
+  return call(`/api/dashboard/cases/${id}`, { method: 'PATCH', body: JSON.stringify(change), token });
+}
+
+export function staffAlerts(token: string): Promise<StaffAlert[]> {
+  return call('/api/dashboard/alerts', { token });
+}
+
+export function staffAckAlert(token: string, alertId: string): Promise<{ ok: true }> {
+  return call(`/api/dashboard/alerts/${alertId}/ack`, { method: 'POST', token });
 }
