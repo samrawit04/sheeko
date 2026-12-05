@@ -11,8 +11,11 @@ async function bootstrap() {
   });
   app.disable('x-powered-by');
   // The frontend (Next.js) runs on another origin and must be allowed to call the API.
+    // Voice messages (up to 60 s of WAV as base64) need more than the 100 KB default.
+  app.useBodyParser('json', { limit: '5mb' });
   app.enableCors({
-    origin: (process.env.CORS_ORIGINS ?? 'http://localhost:3000').split(',').map((s) => s.trim()),
+    origin: (process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000').split(','),
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Case-Code'],
   });
   // Safety rule for every endpoint: no response may be cached by the browser or a proxy.
@@ -21,6 +24,6 @@ async function bootstrap() {
     next();
   });
   app.useGlobalPipes(new StandardSchemaValidationPipe());
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();

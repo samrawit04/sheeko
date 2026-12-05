@@ -7,6 +7,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { AlertsModule } from './alerts/alerts.module.js';
+import { AiModule } from './ai/ai.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -25,6 +26,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule, // global login guard: routes need a caseworker token unless @Public()
     DashboardModule, // Person 4
     AlertsModule, // Person 4
+    AiModule,
   ],
   controllers: [AppController],
   providers: [AppService],
