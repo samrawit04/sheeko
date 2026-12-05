@@ -121,7 +121,7 @@ function CounselorInline({ c, big }: { c: Counselor; big?: boolean }) {
   const t = useT();
   return (
     <div className="row" style={{ gap: 12 }}>
-      <span className="avatar" style={{ background: 'linear-gradient(135deg,#ffe4ea,#fde3b0)', width: big ? 56 : 46, height: big ? 56 : 46, fontSize: big ? 22 : 18 }}>
+      <span className="avatar" style={{ background: 'linear-gradient(135deg,#dcfce7,#fef9c3)', width: big ? 56 : 46, height: big ? 56 : 46, fontSize: big ? 22 : 18 }}>
         {t(c.name).replace('ዶ/ር ', '').replace('Dr ', '')[0]}
       </span>
       <div style={{ flex: 1 }}>

@@ -14,6 +14,16 @@
     "om": "7711 bilbili",
     "ti": "7711 ደውሉ"
   },
+  "Sheeko ረዳት": {
+    "en": "Sheeko assistant",
+    "om": "Gargaaraa Sheeko",
+    "ti": "ሓጋዚ Sheeko"
+  },
+  "sheeko — ፋሽን፣ ጌጣጌጥ፣ ውበት": {
+    "en": "sheeko — fashion, jewellery, beauty",
+    "om": "sheeko — faashinii, faayaa, bareedina",
+    "ti": "sheeko — ፋሽን፡ ስልማት፡ ጽባቐ"
+  },
   "{n} ሰዓት": {
     "en": "{n} h",
     "om": "Sa'aatii {n}",
@@ -273,6 +283,11 @@
     "en": "Trafficking 8797",
     "om": "Daldala namaa 8797",
     "ti": "ዘይሕጋዊ ዝውውር 8797"
+  },
+  "መለያ ይክፈቱ": {
+    "en": "Create an account",
+    "om": "Herrega bani",
+    "ti": "ሕሳብ ክፈቱ"
   },
   "መልእክት": {
     "en": "Message",
@@ -569,20 +584,20 @@
     "om": "Salaamaawiit ogeettii xiinsammuu ti. Murtii malee si dhaggeeffatti, nageenya akka sitti dhaga'amu si gargaarti.",
     "ti": "ሰላማዊት ክኢላ ስነ-ኣእምሮ እያ። ብዘይ ፍርዲ ክትሰምዓኩም፡ ውሕስነት ክስምዓኩም ክትሕግዘኩም እያ።"
   },
-  "ሰላም! እኔ ቆንጆ ረዳት ነኝ 💕 ልዩ ነገር እየፈለጉ ነው? መጻፍ ወይም በድምፅ መናገር ይችላሉ።": {
-    "en": "Hi! I'm the Konjo assistant 💕 Looking for something special? You can type or speak.",
-    "om": "Akkam! Ani gargaaraa Konjo ti 💕 Waan addaa barbaadaa jirtaa? Barreessuu ykn sagaleedhaan dubbachuu dandeessa.",
-    "ti": "ሰላም! ኣነ ሓጋዚ ቆንጆ እየ 💕 ፍሉይ ነገር ትደልዩ ዲኹም? ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም።"
+  "ሰላም! እኔ Sheeko ረዳት ነኝ 💚 ልዩ ነገር እየፈለጉ ነው? መጻፍ ወይም በድምፅ መናገር ይችላሉ።": {
+    "en": "Hi! I'm the Sheeko assistant 💚 Looking for something special? You can type or speak.",
+    "om": "Akkam! Ani gargaaraa Sheeko ti 💚 Waan addaa barbaadaa jirtaa? Barreessuu ykn sagaleedhaan dubbachuu dandeessa.",
+    "ti": "ሰላም! ኣነ ሓጋዚ Sheeko እየ 💚 ፍሉይ ነገር ትደልዩ ዲኹም? ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም።"
   },
   "ሰላም። ሪፖርትዎን አግኝተናል። አሁን ደህና ነዎት?": {
     "en": "Hello. We received your report. Are you safe now?",
     "om": "Akkam. Gabaasa kee arganneerra. Amma nagaa dha?",
     "ti": "ሰላም። ሪፖርትኩም ተቐቢልናዮ። ሕጂ ደሓን ዲኹም?"
   },
-  "ሰላም። እኔ ቆንጆ ረዳት ነኝ። ትክክለኛውን እርዳታ እንዲያገኙ ልረዳዎ እዚህ ነኝ። መጻፍ ወይም በድምፅ መናገር ይችላሉ። ምን እየሆነ ነው?": {
-    "en": "Hello. I'm the Konjo assistant. I'm here to help you find the right support. You can type or speak. What is happening?",
-    "om": "Akkam. Ani gargaaraa Konjo ti. Gargaarsa sirrii akka argattu si gargaaruuf asan jira. Barreessuu ykn sagaleedhaan dubbachuu dandeessa. Maaltu ta'aa jira?",
-    "ti": "ሰላም። ኣነ ሓጋዚ ቆንጆ እየ። ቅኑዕ ሓገዝ ክትረኽቡ ክሕግዘኩም ኣብዚ ኣለኹ። ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም። እንታይ ይኸውን ኣሎ?"
+  "ሰላም። እኔ Sheeko ረዳት ነኝ። ትክክለኛውን እርዳታ እንዲያገኙ ልረዳዎ እዚህ ነኝ። መጻፍ ወይም በድምፅ መናገር ይችላሉ። ምን እየሆነ ነው?": {
+    "en": "Hello. I'm the Sheeko assistant. I'm here to help you find the right support. You can type or speak. What is happening?",
+    "om": "Akkam. Ani gargaaraa Sheeko ti. Gargaarsa sirrii akka argattu si gargaaruuf asan jira. Barreessuu ykn sagaleedhaan dubbachuu dandeessa. Maaltu ta'aa jira?",
+    "ti": "ሰላም። ኣነ ሓጋዚ Sheeko እየ። ቅኑዕ ሓገዝ ክትረኽቡ ክሕግዘኩም ኣብዚ ኣለኹ። ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም። እንታይ ይኸውን ኣሎ?"
   },
   "ሰላም። ከእርስዎ ጋር ነኝ። ከአማካሪ ወይም ከጠበቃ ጋር መነጋገር፣ የሆነውን ሪፖርት ማድረግ፣ ወይም በአቅራቢያዎ እርዳታ ማግኘት ይችላሉ። የትኛው ይሻልዎታል?": {
     "en": "Hello. I'm here with you. You can talk to a counsellor or lawyer, report what happened, or find help nearby. Which would you prefer?",
@@ -643,6 +658,21 @@
     "en": "Thank you for telling me. You are not alone. May I explain your options?",
     "om": "Waan natti himteef galatoomi. Ati qofaa kee miti. Filannoowwan kee siif ibsuu?",
     "ti": "ስለ ዝነገርኩምኒ የቐንየለይ። በይንኹም ኣይኮንኩምን። ዘለኩም ኣማራጺታት ክገልጸልኩም?"
+  },
+  "ስላየንሽ ደስ ብሎናል። ይህ ቦታ ላንቺ ነው — በራስሽ ጊዜና በራስሽ መንገድ።": {
+    "en": "We're so glad you're here. This space is yours — in your own time, in your own way.",
+    "om": "Si arguu keenyatti gammadneerra. Bakki kun kan kee ti — yeroo keetiin, karaa keetiin.",
+    "ti": "ብምርኣይናኺ ተሓጒስና። እዚ ቦታ ናትኪ እዩ — ብናትኪ ግዜን ብናትኪ መንገድን።"
+  },
+  "ስልክ ቁጥሩ ወይም ፒኑ ትክክል አይደለም። እንደገና ይሞክሩ።": {
+    "en": "The phone number or PIN is incorrect. Please try again.",
+    "om": "Lakkoofsi bilbilaa ykn PIN sirrii miti. Irra deebi'ii yaali.",
+    "ti": "ቁጽሪ ስልኪ ወይ ፒን ቅኑዕ ኣይኮነን። እንደገና ፈትኑ።"
+  },
+  "ስልክ ቁጥር": {
+    "en": "Phone number",
+    "om": "Lakkoofsa bilbilaa",
+    "ti": "ቁጽሪ ስልኪ"
   },
   "ስሜታዊ": {
     "en": "Emotional",
@@ -789,21 +819,6 @@
     "om": "Waraabbii xumuri",
     "ti": "ቅዳሕ ወድእ"
   },
-  "ቆንጆ": {
-    "en": "Konjo",
-    "om": "Konjo",
-    "ti": "ቆንጆ"
-  },
-  "ቆንጆ ረዳት": {
-    "en": "Konjo assistant",
-    "om": "Gargaaraa Konjo",
-    "ti": "ሓጋዚ ቆንጆ"
-  },
-  "ቆንጆ — ፋሽን፣ ጌጣጌጥ፣ ውበት": {
-    "en": "Konjo — fashion, jewellery, beauty",
-    "om": "Konjo — faashinii, faayaa, bareedina",
-    "ti": "ቆንጆ — ፋሽን፡ ስልማት፡ ጽባቐ"
-  },
   "በ7 ቀናት ውስጥ በነፃ መመለስ ይቻላል": {
     "en": "Free returns within 7 days",
     "om": "Guyyaa 7 keessatti bilisaan deebisuun ni danda'ama",
@@ -853,6 +868,11 @@
     "en": "Because you mentioned harm to your body: Dr Lidya can give you confidential medical help.",
     "om": "Miidhaa qaama kee irra gahe waan kaafteef, Dr Liidiyaa gargaarsa yaalaa icciitiin siif kennuu danda'u.",
     "ti": "ኣብ ኣካልኩም ብዛዕባ ዝበጽሐ ጉድኣት ስለ ዝጠቐስኩም፡ ዶ/ር ሊድያ ብምስጢር ሕክምናዊ ሓገዝ ክህቡኹም ይኽእሉ።"
+  },
+  "በቴሌብር": {
+    "en": "telebirr",
+    "om": "telebirr",
+    "ti": "ብቴሌብር"
   },
   "በኋላ": {
     "en": "Later",
@@ -918,6 +938,11 @@
     "en": "Speak instead",
     "om": "Sagaleedhaan dubbadhu",
     "ti": "ብድምጺ ተዛረቡ"
+  },
+  "በጉግል": {
+    "en": "Google",
+    "om": "Google",
+    "ti": "ብጉግል"
   },
   "በግልጽ አልተሰማም። እባክዎ እንደገና ይሞክሩ ወይም ይጻፉ።": {
     "en": "That wasn't clear. Please try again or type.",
@@ -1109,6 +1134,11 @@
     "om": "Ajajawwan kee fi kaardii olkaa'amte ilaaluuf lakkoofsa icciitii galchi",
     "ti": "ትእዛዛትኩምን ዝተዓቀቡ ካርድታትኩምን ንምርኣይ ምስጢራዊ ቁጽሪ ኣእትዉ"
   },
+  "ትዕዛዞችዎን፣ ተወዳጆችዎንና ነጥቦችዎን ለማየት ይግቡ።": {
+    "en": "Sign in to see your orders, favourites and points.",
+    "om": "Ajajawwan kee, filatamtoota kee fi qabxiiwwan kee ilaaluuf seeni.",
+    "ti": "ትእዛዛትኩም፡ ፍቱዋትኩምን ነጥብታትኩምን ንምርኣይ እተዉ።"
+  },
   "ትዕግስት ኃይሌ": {
     "en": "Tigist Haile",
     "om": "Tigist Hayilee",
@@ -1214,6 +1244,11 @@
     "om": "Magaalaa xiqqaa Aradaa",
     "ti": "ኣራዳ ክፍለ ከተማ"
   },
+  "አሳይ": {
+    "en": "Show",
+    "om": "Agarsiisi",
+    "ti": "ኣርኢ"
+  },
   "አስተላልፍ ለ": {
     "en": "Refer to",
     "om": "Dabarsi gara",
@@ -1223,6 +1258,11 @@
     "en": "Edit",
     "om": "Sirreessi",
     "ti": "ኣስተኻኽል"
+  },
+  "አስታውሰኝ": {
+    "en": "Remember me",
+    "om": "Na yaadadhu",
+    "ti": "ዘክረኒ"
   },
   "አስቸኳይ": {
     "en": "Urgent",
@@ -1283,6 +1323,11 @@
     "en": "Addis Ababa",
     "om": "Finfinnee",
     "ti": "ኣዲስ ኣበባ"
+  },
+  "አዲስ ደንበኛ ነዎት?": {
+    "en": "New customer?",
+    "om": "Maamila haaraa dha?",
+    "ti": "ሓድሽ ዓሚል ዲኹም?"
   },
   "አድራሻው በስልክ ይነገራል": {
     "en": "Address given by phone",
@@ -1354,6 +1399,11 @@
     "om": "Hanga 50% hir'ina\nuffata aadaa irratti",
     "ti": "ክሳብ 50% ቅናሽ\nኣብ ሓበሻ ክዳውንቲ"
   },
+  "እባክዎ ባለ 4 አሃዝ ፒንዎን ያስገቡ።": {
+    "en": "Please enter your 4-digit PIN.",
+    "om": "Maaloo PIN lakkoofsa 4 qabu galchi.",
+    "ti": "በጃኹም ባለ 4 ኣሃዝ ፒንኩም ኣእትዉ።"
+  },
   "እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?": {
     "en": "Thank you. I'm Hana, a lawyer. I can explain your rights and help you get a protection order. When is a safe time to talk?",
     "om": "Galatoomaa. Maqaan koo Hanaa dha, abukaatoo dha. Mirga kee siif ibsuu fi ajaja eegumsaa akka argattu si gargaaruu nan danda'a. Yeroon haasa'uuf nagaa ta'e yoomi?",
@@ -1368,6 +1418,11 @@
     "en": "Welcome",
     "om": "Baga nagaan dhuftan",
     "ti": "እንቋዕ ብደሓን መጻእኩም"
+  },
+  "እንኳን ደህና መጣሽ": {
+    "en": "Welcome",
+    "om": "Baga nagaan dhufte",
+    "ti": "እንቋዕ ብደሓን መጻእኺ"
   },
   "እንደገና": {
     "en": "Again",
@@ -1418,6 +1473,11 @@
     "en": "over 2,000 birr · in 1–3 days",
     "om": "Birrii 2,000 ol · guyyaa 1–3 keessatti",
     "ti": "ልዕሊ 2,000 ብር · ኣብ 1–3 መዓልቲ"
+  },
+  "ከ2,000 ብር በላይ ነፃ ማድረሻ": {
+    "en": "Free delivery over 2,000 birr",
+    "om": "Birrii 2,000 ol geejjiba bilisaa",
+    "ti": "ልዕሊ 2,000 ብር ነጻ ምብጻሕ"
   },
   "ከመላኩ በፊት በስልክዎ ላይ ይመሰጠራል። ስምዎ በፍጹም አይጠየቅም።": {
     "en": "It is encrypted on your phone before sending. Your name is never asked.",
@@ -1513,6 +1573,11 @@
     "en": "Enter your code",
     "om": "Koodii kee galchi",
     "ti": "ኮድኩም ኣእትዉ"
+  },
+  "ወይም": {
+    "en": "or",
+    "om": "ykn",
+    "ti": "ወይ"
   },
   "ወደ ቅርጫት": {
     "en": "Add to cart",
@@ -2009,6 +2074,11 @@
     "om": "Itoophiyaa Kibbaa",
     "ti": "ደቡብ ኢትዮጵያ"
   },
+  "ደብቅ": {
+    "en": "Hide",
+    "om": "Dhoksi",
+    "ti": "ሕባእ"
+  },
   "ድምፅዎ አይቀመጥም — ወደ ጽሑፍ ከተቀየረ በኋላ ይጠፋል።": {
     "en": "Your voice is not saved — it is deleted after it becomes text.",
     "om": "Sagaleen kee hin olkaa'amu — erga barreeffamatti jijjiiramee booda ni bada.",
@@ -2164,6 +2234,11 @@
     "om": "Hir'ina saffisaa",
     "ti": "ቅልጡፍ ቅናሽ"
   },
+  "ፋሽን፣ ጌጣጌጥና ውበት — በአንድ ቦታ": {
+    "en": "Fashion, jewellery and beauty — all in one place",
+    "om": "Faashinii, faayaa fi bareedina — bakka tokkotti",
+    "ti": "ፋሽን፡ ስልማትን ጽባቐን — ኣብ ሓደ ቦታ"
+  },
   "ፍላጎት": {
     "en": "Wants",
     "om": "Fedhii",
@@ -2178,6 +2253,16 @@
     "en": "Photos, threats",
     "om": "Suuraa, sodaachisuu",
     "ti": "ስእሊ፡ ፈኸራ"
+  },
+  "ፒኑን ረሱት?": {
+    "en": "Forgot your PIN?",
+    "om": "PIN irraanfattee?",
+    "ti": "ፒን ረሲዕኩም?"
+  },
+  "ፒን (4 አሃዝ)": {
+    "en": "PIN (4 digits)",
+    "om": "PIN (lakkoofsa 4)",
+    "ti": "ፒን (4 ኣሃዝ)"
   },
   "ፖሊስ": {
     "en": "Police",

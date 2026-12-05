@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import { aiAssistant, transcribeVoice, type AssistantAction, type ChatTurn } from '@/lib/api';
 import { MAX_SECONDS, startRecording, toWavBase64, type Recording } from '@/lib/voice';
 import { Icon } from '@/components/Icon';
+import { LogoMark } from '@/components/Logo';
 import type { Screen } from '@/components/App';
 import { useT } from '@/lib/i18n';
 
@@ -32,8 +33,8 @@ const SUGGEST = {
 
 export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s: Screen) => void; raised?: boolean }) {
   const greeting = mode === 'shop'
-    ? 'ሰላም! እኔ ቆንጆ ረዳት ነኝ 💕 ልዩ ነገር እየፈለጉ ነው? መጻፍ ወይም በድምፅ መናገር ይችላሉ።'
-    : 'ሰላም። እኔ ቆንጆ ረዳት ነኝ። ትክክለኛውን እርዳታ እንዲያገኙ ልረዳዎ እዚህ ነኝ። መጻፍ ወይም በድምፅ መናገር ይችላሉ። ምን እየሆነ ነው?';
+    ? 'ሰላም! እኔ Sheeko ረዳት ነኝ 💚 ልዩ ነገር እየፈለጉ ነው? መጻፍ ወይም በድምፅ መናገር ይችላሉ።'
+    : 'ሰላም። እኔ Sheeko ረዳት ነኝ። ትክክለኛውን እርዳታ እንዲያገኙ ልረዳዎ እዚህ ነኝ። መጻፍ ወይም በድምፅ መናገር ይችላሉ። ምን እየሆነ ነው?';
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'ai', text: greeting }]);
   const [text, setText] = useState('');
@@ -113,7 +114,7 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
   return (
     <>
       <button className="fab" style={raised === false ? { bottom: 16 } : undefined} aria-label={t('ረዳቱን ክፈት')} onClick={() => setOpen(true)}>
-        <Icon name="sparkle" color="#fff" size={24} />
+        <LogoMark size={46} flat />
       </button>
       {open && (
         <>
@@ -121,9 +122,9 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
           <div className="sheet" role="dialog" aria-label={t('ረዳት')}>
             <div className="grab" />
             <div className="row">
-              <span className="pin-logo" style={{ width: 40, height: 40, borderRadius: 13 }}><Icon name="sparkle" size={20} color="#fff" /></span>
+              <LogoMark size={40} />
               <div style={{ flex: 1 }}>
-                <b>{t('ቆንጆ ረዳት')}</b>
+                <b>{t('Sheeko ረዳት')}</b>
                 <div className="muted small">{mode === 'shop' ? t('የግዢ ረዳት') : t('የድጋፍ መመሪያ · አማካሪ አይደለም')}</div>
               </div>
               <button className="icon-btn" aria-label={t('ዝጋ')} onClick={() => setOpen(false)}><Icon name="x" /></button>

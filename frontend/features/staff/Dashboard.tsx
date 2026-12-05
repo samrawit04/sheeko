@@ -62,7 +62,7 @@ export function Dashboard() {
             <h1 style={{ margin: 0, fontSize: 24 }}>{tab === 'cases' ? t('ጉዳዮች') : t('ስታቲስቲክስ')}</h1>
             <p className="muted" style={{ margin: 0 }}>{tab === 'cases' ? t('በአደጋ ደረጃ የተደረደሩ። ስሞችና ስልክ ቁጥሮች በራስ-ሰር ይወገዳሉ።') : t('ስም-አልባ ድምሮች ብቻ። ምንም የግል መረጃ የለም።')}</p>
           </div>
-          <span className="badge" style={{ border: '1.5px dashed #c8643b', color: '#9a4a2a' }}>{t('የሙከራ መረጃ — ልብ ወለድ')}</span>
+          <span className="badge" style={{ border: '1.5px dashed #16a34a', color: '#166534' }}>{t('የሙከራ መረጃ — ልብ ወለድ')}</span>
         </div>
 
         {alerts.length > 0 && tab === 'cases' && (

@@ -17,7 +17,7 @@ export const HOTLINES = [
 
 // ---------- Shop ----------
 export const CATEGORIES: { id: ShopCategory; name: string; art: Product['art']; color: string; bg: [string, string] }[] = [
-  { id: 'all', name: 'ሁሉም', art: 'dress', color: '#e11d48', bg: ['#ffe4ea', '#ffd0dc'] },
+  { id: 'all', name: 'ሁሉም', art: 'dress', color: '#16a34a', bg: ['#dcfce7', '#bbf7d0'] },
   { id: 'dresses', name: 'ቀሚሶች', art: 'dress', color: '#7c3aed', bg: ['#efe6ff', '#e0d1ff'] },
   { id: 'habesha', name: 'ሀበሻ ልብስ', art: 'kemis', color: '#15803d', bg: ['#f3f9ef', '#e3f1db'] },
   { id: 'jewellery', name: 'ጌጣጌጥ', art: 'earrings', color: '#c8963e', bg: ['#fff6e0', '#fbe8bf'] },
@@ -46,9 +46,9 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const HERO_SLIDES = [
-  { kicker: 'የበዓል ቅናሽ', title: 'እስከ 50% ቅናሽ\nበሀበሻ ልብሶች', cta: 'አሁን ይግዙ', bg: 'linear-gradient(135deg, #e11d48 0%, #6b2d5c 100%)', art: 'kemis' as const, color: '#fdfbf6', accent: '#facc15' },
-  { kicker: 'አዲስ ስብስብ', title: 'የምሽት ቀሚሶች\nለሠርግ ወቅት', cta: 'ይመልከቱ', bg: 'linear-gradient(135deg, #111827 0%, #6d28d9 100%)', art: 'dress' as const, color: '#f472b6', accent: '#d4a340' },
-  { kicker: 'ነፃ ማድረሻ', title: 'ከ2,000 ብር በላይ\nበአዲስ አበባ', cta: 'ጌጣጌጥ ይግዙ', bg: 'linear-gradient(135deg, #b45309 0%, #c8963e 100%)', art: 'earrings' as const, color: '#e11d48', accent: '#fde68a' },
+  { kicker: 'የበዓል ቅናሽ', title: 'እስከ 50% ቅናሽ\nበሀበሻ ልብሶች', cta: 'አሁን ይግዙ', bg: 'linear-gradient(135deg, #22c55e 0%, #15803d 100%)', art: 'kemis' as const, color: '#fdfbf6', accent: '#facc15' },
+  { kicker: 'አዲስ ስብስብ', title: 'የምሽት ቀሚሶች\nለሠርግ ወቅት', cta: 'ይመልከቱ', bg: 'linear-gradient(135deg, #14532d 0%, #0f766e 100%)', art: 'dress' as const, color: '#fef3c7', accent: '#d4a340' },
+  { kicker: 'ነፃ ማድረሻ', title: 'ከ2,000 ብር በላይ\nበአዲስ አበባ', cta: 'ጌጣጌጥ ይግዙ', bg: 'linear-gradient(135deg, #65a30d 0%, #15803d 100%)', art: 'earrings' as const, color: '#fef08a', accent: '#fde68a' },
 ];
 
 // ---------- Support ----------
