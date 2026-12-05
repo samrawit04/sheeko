@@ -274,6 +274,11 @@
     "om": "Daldala namaa 8797",
     "ti": "ዘይሕጋዊ ዝውውር 8797"
   },
+  "መለያ": {
+    "en": "Ref",
+    "om": "Eenyummeessa",
+    "ti": "መለለዪ"
+  },
   "መልእክት": {
     "en": "Message",
     "om": "Ergaa",
@@ -429,6 +434,11 @@
     "om": "Akeekkachiisni namoota amanaman {n} fi ogeessaaf ergameera. Hamma dandeessu of eegi.",
     "ti": "እቲ መጠንቀቕታ ናብ {n} እሙናት ሰባትን ክኢላን ተላኢኹ። ክሳብ ዝኽእሉ ድሕንነትኩም ሓልዉ።"
   },
+  "ማንቂያው አልተላከም (ኢንተርኔት የለም)። እባክዎ 991 ወይም 7711 ይደውሉ።": {
+    "en": "The alert was not sent (no internet). Please call 991 or 7711.",
+    "om": "Akeekkachiisni hin ergamne (interneetiin hin jiru). Maaloo 991 ykn 7711 bilbili.",
+    "ti": "እቲ መጠንቀቕታ ኣይተላእከን (ኢንተርነት የለን)። በጃኹም 991 ወይ 7711 ደውሉ።"
+  },
   "ማንን ማነጋገር ይፈልጋሉ?": {
     "en": "Who would you like to talk to?",
     "om": "Eenyu wajjin haasa'uu barbaadda?",
@@ -548,6 +558,11 @@
     "en": "See your report or continue a chat",
     "om": "Gabaasa kee ilaali ykn haasaa itti fufi",
     "ti": "ሪፖርትኩም ርኣዩ ወይ ዕላል ቀጽሉ"
+  },
+  "ሪፖርቶች በጉዳት አይነት": {
+    "en": "Reports by harm type",
+    "om": "Gabaasa gosa miidhaatiin",
+    "ti": "ሪፖርታት ብዓይነት ጉድኣት"
   },
   "ሪፖርቶች በጉዳት አይነት · ያለፉት 8 ሳምንታት": {
     "en": "Reports by harm type · last 8 weeks",
@@ -834,6 +849,11 @@
     "om": "Banaa jira…",
     "ti": "ይኽፈት ኣሎ…"
   },
+  "በመግባት ላይ…": {
+    "en": "Signing in…",
+    "om": "Seenaa jira…",
+    "ti": "ይኣቱ ኣሎ…"
+  },
   "በመጻፍ ላይ…": {
     "en": "Typing…",
     "om": "Barreessaa jira…",
@@ -959,6 +979,11 @@
     "om": "Beenishaangul Gumuz",
     "ti": "ቤኒሻንጉል ጉሙዝ"
   },
+  "ብዙ ሙከራዎች። ከአንድ ደቂቃ በኋላ እንደገና ይሞክሩ።": {
+    "en": "Too many attempts. Try again in a minute.",
+    "om": "Yaaliin baay'ateera. Daqiiqaa tokko booda irra deebi'ii yaali.",
+    "ti": "ብዙሕ ፈተነታት። ድሕሪ ሓደ ደቒቕ እንደገና ፈትኑ።"
+  },
   "ቦሌ፣ አዲስ አበባ": {
     "en": "Bole, Addis Ababa",
     "om": "Boolee, Finfinnee",
@@ -999,6 +1024,11 @@
     "om": "Meeshaalee walfakkaatan",
     "ti": "ተመሳሳሊ ኣቑሑ"
   },
+  "ተቀብያለሁ": {
+    "en": "Acknowledge",
+    "om": "Fudhadheera",
+    "ti": "ተቐቢለዮ"
+  },
   "ተቀድቷል": {
     "en": "Copied",
     "om": "Garagalfameera",
@@ -1023,6 +1053,11 @@
     "en": "Closed",
     "om": "Cufameera",
     "ti": "ተዓጽዩ"
+  },
+  "ተጎጂዋ ማጠቃለያውን ለማጋራት አልፈቀደችም።": {
+    "en": "She did not agree to share the summary.",
+    "om": "Miidhamtuun cuunfaa qooduuf hin eeyyamne.",
+    "ti": "ግዳይቲ ነቲ ጽማቝ ንምክፋል ኣይፈቐደትን።"
   },
   "ተጨምሯል": {
     "en": "Added",
@@ -1159,6 +1194,11 @@
     "om": "Ida'ama xiqqaa",
     "ti": "ንኡስ ድምር"
   },
+  "አሁኑኑ ምላሽ ይስጡ": {
+    "en": "respond now",
+    "om": "amma deebii kenni",
+    "ti": "ሕጂ መልሲ ሃቡ"
+  },
   "አሁን ለእርስዎ ደህና የሆነውን ይምረጡ": {
     "en": "Choose what is safe for you right now",
     "om": "Waan amma siif nagaa ta'e filadhu",
@@ -1214,6 +1254,11 @@
     "om": "Magaalaa xiqqaa Aradaa",
     "ti": "ኣራዳ ክፍለ ከተማ"
   },
+  "አስተላልፍ": {
+    "en": "Refer",
+    "om": "Dabarsi",
+    "ti": "ኣሰጋግር"
+  },
   "አስተላልፍ ለ": {
     "en": "Refer to",
     "om": "Dabarsi gara",
@@ -1228,6 +1273,16 @@
     "en": "Urgent",
     "om": "Ariifachiisaa",
     "ti": "ህጹጽ"
+  },
+  "አስቸኳይ ማንቂያዎች": {
+    "en": "Urgent alerts",
+    "om": "Akeekkachiisa ariifachiisaa",
+    "ti": "ህጹጽ መጠንቀቕታታት"
+  },
+  "አስቸኳይ ማንቂያዎች መጀመሪያ፣ ከዚያ በአደጋ ደረጃ። ስሞችና ስልክ ቁጥሮች በራስ-ሰር ይወገዳሉ።": {
+    "en": "Urgent alerts first, then by risk. Names and phone numbers are removed automatically.",
+    "om": "Akeekkachiisni ariifachiisaa dursa, achiis sadarkaa balaatiin. Maqaafi lakkoofsi bilbilaa ofumaan ni haqamu.",
+    "ti": "ህጹጽ መጠንቀቕታታት ቀዳሞት፡ ድሕሪኡ ብደረጃ ሓደጋ። ስማትን ቁጽርታት ስልክን ብኣውቶማቲክ ይእለዩ።"
   },
   "አስቸኳይ እርዳታ": {
     "en": "Urgent help",
@@ -1344,6 +1399,11 @@
     "om": "MSI Itoophiyaa",
     "ti": "ኤምኤስኣይ ኢትዮጵያ"
   },
+  "እህቴ": {
+    "en": "My sister",
+    "om": "Obboleettii koo",
+    "ti": "ሓፍተይ"
+  },
   "እስከ 50% ቅናሽ": {
     "en": "Up to 50% off",
     "om": "Hanga 50% hir'ina",
@@ -1438,6 +1498,16 @@
     "en": "I want to talk to someone",
     "om": "Nama tokko wajjin haasa'uun barbaada",
     "ti": "ምስ ሓደ ሰብ ክዛረብ እደሊ"
+  },
+  "ከአገልጋዩ ጋር መገናኘት አልተቻለም።": {
+    "en": "Cannot reach the server.",
+    "om": "Sarvarii wajjin walqunnamuun hin danda'amne.",
+    "ti": "ምስ ሰርቨር ክራኸብ ኣይተኻእለን።"
+  },
+  "ከአገልጋዩ ጋር መገናኘት አልተቻለም። በራስ-ሰር እንደገና ይሞከራል…": {
+    "en": "Cannot reach the server. Retrying automatically…",
+    "om": "Sarvarii wajjin walqunnamuun hin danda'amne. Ofumaan irra deebi'ee yaalama…",
+    "ti": "ምስ ሰርቨር ክራኸብ ኣይተኻእለን። ብኣውቶማቲክ እንደገና ይፍተን ኣሎ…"
   },
   "ከዚያ በፊት": {
     "en": "Before that",
@@ -1709,6 +1779,16 @@
     "om": "Sharraa midii walitti qabame",
     "ti": "ዝተሸብሸበ ሚዲ ጉርድ ቀምሽ"
   },
+  "የተጠቃሚ ስም": {
+    "en": "Username",
+    "om": "Maqaa fayyadamaa",
+    "ti": "ስም ተጠቃሚ"
+  },
+  "የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።": {
+    "en": "Wrong username or password.",
+    "om": "Maqaan fayyadamaa ykn jechi icciitii sirrii miti.",
+    "ti": "ስም ተጠቃሚ ወይ ቃል ምሕላፍ ጌጋ እዩ።"
+  },
   "የታመኑ ሰዎች (ለሙከራ)፦ እህቴ · ጓደኛዬ ቤተልሔም": {
     "en": "Trusted people (demo): my sister · my friend Bethlehem",
     "om": "Namoota amanaman (yaalii): obboleettii koo · michuu koo Beetiliheem",
@@ -1758,6 +1838,11 @@
     "en": "Necklace with diamond-like stone",
     "om": "Callee morma dhagaa almaaza fakkaatu wajjin",
     "ti": "ናይ ክሳድ መቑጸርቲ ምስ ኣልማዝ ዝመስል እምኒ"
+  },
+  "የአደጋ ፒን": {
+    "en": "Emergency PIN",
+    "om": "PIN ariifachiisaa",
+    "ti": "ፒን ህጹጽ"
   },
   "የእኔ መለያ": {
     "en": "My account",
@@ -1839,6 +1924,11 @@
     "om": "Qajeelfama deeggarsaa · gorsaa miti",
     "ti": "መምርሒ ደገፍ · ኣማኻሪ ኣይኮነን"
   },
+  "የገባው፦": {
+    "en": "Signed in:",
+    "om": "Kan seene:",
+    "ti": "ዝኣተወ፦"
+  },
   "የገባው፦ ባለሙያ (ሙከራ)": {
     "en": "Signed in: caseworker (demo)",
     "om": "Kan seene: ogeessa (yaalii)",
@@ -1918,6 +2008,11 @@
     "en": "Without consent",
     "om": "Fedhii malee",
     "ti": "ብዘይ ፍቓድ ዝግበር"
+  },
+  "ያልታወቀ": {
+    "en": "Unknown",
+    "om": "Hin beekamu",
+    "ti": "ዘይተፈልጠ"
   },
   "ያበቃል": {
     "en": "Ends in",
@@ -2029,6 +2124,11 @@
     "om": "Dr Liidiyaa Makonnin",
     "ti": "ዶ/ር ሊድያ መኮንን"
   },
+  "ገና መልእክት የለም።": {
+    "en": "No messages yet.",
+    "om": "Ergaan ammaaf hin jiru.",
+    "ti": "ገና መልእኽቲ የለን።"
+  },
   "ገንዘብ መከልከል": {
     "en": "Withholding money",
     "om": "Maallaqa dhowwuu",
@@ -2088,6 +2188,11 @@
     "en": "Harmful practices",
     "om": "Aadaa miidhaa qabu",
     "ti": "ጎዳኢ ልምድታት"
+  },
+  "ጓደኛዬ ቤተልሔም": {
+    "en": "My friend Bethlehem",
+    "om": "Michuu koo Beetiliheem",
+    "ti": "ዓርከይ ቤተልሄም"
   },
   "ጠቅላላ": {
     "en": "Total",

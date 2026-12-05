@@ -1,20 +1,29 @@
-import './env.js';
+import './env.js'; // must stay first: loads .env before other modules read process.env
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { NextFunction, Request, Response } from 'express';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     instrument: ObserveInstrument,
   });
-  // Voice messages (up to 60 s of WAV as base64) need more than the 100 KB default.
+  app.disable('x-powered-by');
+  // The frontend (Next.js) runs on another origin and must be allowed to call the API.
+    // Voice messages (up to 60 s of WAV as base64) need more than the 100 KB default.
   app.useBodyParser('json', { limit: '5mb' });
-  // The Next.js frontend runs on another port, so allow it to call the API.
   app.enableCors({
     origin: (process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000').split(','),
     methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Case-Code'],
   });
-  // 4000 so it doesn't clash with the frontend on 3000.
+  // Safety rule for every endpoint: no response may be cached by the browser or a proxy.
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
   await app.listen(process.env.PORT ?? 4000);
 }
 await bootstrap();

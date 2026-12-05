@@ -3,13 +3,14 @@
 // F5 Urgent call buttons + F6 Silent alert (Person 4)
 import { useEffect, useState } from 'react';
 import { sendSilentAlert } from '@/lib/api';
+import { DEMO_LOCATION, DEMO_TRUSTED_CONTACTS } from '@/lib/mock';
 import { Icon } from '@/components/Icon';
 import { CallButton, ShopHeader, Title } from '@/components/ui';
 import { useT } from '@/lib/i18n';
 
-type AlertState = 'idle' | 'countdown' | 'sending' | 'sent';
+type AlertState = 'idle' | 'countdown' | 'sending' | 'sent' | 'failed';
 
-export function Urgent({ onBack }: { onBack: () => void }) {
+export function Urgent({ onBack, code }: { onBack: () => void; code?: string }) {
   const [state, setState] = useState<AlertState>('idle');
   const [left, setLeft] = useState(5);
   const [sentTo, setSentTo] = useState(0);
@@ -19,7 +20,15 @@ export function Urgent({ onBack }: { onBack: () => void }) {
     if (state !== 'countdown') return;
     if (left === 0) {
       setState('sending');
-      sendSilentAlert().then((r) => { setSentTo(r.sentTo); setState('sent'); });
+      // Demo: fixed location and fictional contacts. Production: GPS (only if she allows) and her own contacts.
+      sendSilentAlert({
+        source: 'silent_alert',
+        contacts: DEMO_TRUSTED_CONTACTS.map((c) => c.phone),
+        location: { lat: DEMO_LOCATION.lat, lng: DEMO_LOCATION.lng },
+        code,
+      })
+        .then((r) => { setSentTo(r.sentTo); setState('sent'); })
+        .catch(() => setState('failed'));
       return;
     }
     const timer = setTimeout(() => setLeft(left - 1), 1000);
@@ -60,6 +69,12 @@ export function Urgent({ onBack }: { onBack: () => void }) {
             </>
           )}
           {state === 'sending' && <div className="note warn">{t('በመላክ ላይ…')}</div>}
+          {state === 'failed' && (
+            <div className="note warn" style={{ flexDirection: 'column' }}>
+              <span>{t('ማንቂያው አልተላከም (ኢንተርኔት የለም)። እባክዎ 991 ወይም 7711 ይደውሉ።')}</span>
+              <button className="btn btn-danger" style={{ minHeight: 40 }} onClick={() => { setLeft(5); setState('countdown'); }}>{t('እንደገና ሞክር')}</button>
+            </div>
+          )}
           {state === 'sent' && (
             <div className="note ok"><Icon name="check" size={18} /> {t('ማንቂያው ለ{n} የታመኑ ሰዎችና ለባለሙያ ተልኳል። የቻሉትን ያህል ደህንነትዎን ይጠብቁ።', { n: sentTo })}</div>
           )}
