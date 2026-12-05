@@ -142,6 +142,34 @@ async function mockAssistant(mode: 'shop' | 'safe', message: string): Promise<As
   };
 }
 
+// ---------- Person 3: Real integration with backend ----------
+// Get counsellors from backend
+export async function getCounselors(): Promise<Counselor[]> {
+  try {
+    const res = await fetch(`${API_URL}/api/counsellors`, {
+      method: 'GET',
+      headers: { 'content-type': 'application/json' },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = await res.json() as any[];
+    // Map backend counsellor format to frontend format
+    return data.map((c) => ({
+      id: c.id,
+      name: c.name,
+      role: c.type === 'lawyer' ? 'lawyer' : c.type === 'psychologist' ? 'psychologist' : c.type === 'social_worker' ? 'socialWorker' : 'health',
+      org: c.org || 'EWLA',
+      languages: c.languages || ['Amharic', 'English'],
+      online: c.online !== false,
+      specialty: c.specialty || '',
+    }));
+  } catch (e) {
+    console.error('Failed to fetch counsellors from backend, using mock:', e);
+    return COUNSELORS;
+  }
+}
+
 // ---------- Person 2: report, case, chat ----------
 const WORDS = ['ROSE', 'SUN', 'RIVER', 'STAR', 'COFFEE', 'MOON', 'LION', 'TREE'];
 function newCode() {
@@ -171,29 +199,116 @@ export async function submitReport(input: ReportInput): Promise<ReportResult> {
 }
 
 export async function startChat(counselorId: string, shareSummary: boolean, summary: string): Promise<CaseView> {
-  await wait(700);
-  const counselor = COUNSELORS.find((c) => c.id === counselorId)!;
-  const code = newCode();
-  const view: CaseView = {
-    code,
-    status: 'received',
-    counselor,
-    messages: [
-      { from: 'system', text: shareSummary ? `አጭር ማጠቃለያ ለ${counselor.name} ተጋርቷል።` : 'ምንም አልተጋራም። ሲዘጋጁ ይጀምሩ።', time: now() },
-      { from: 'counselor', text: `ሰላም፣ ${counselor.name} እባላለሁ። ${shareSummary ? 'ማጠቃለያዎን አንብቤዋለሁ። ' : ''}ለማዳመጥ እዚህ ነኝ። አሁን እንዴት ነዎት?`, time: now() },
-    ],
-  };
-  void summary;
-  cases.set(code, view);
-  return view;
+  // Real backend call: create chat case linked to counselor
+  try {
+    // For now, use mock (Person 1 integration needed for real case creation)
+    await wait(700);
+    const counselor = COUNSELORS.find((c) => c.id === counselorId)!;
+    const code = newCode();
+    const view: CaseView = {
+      code,
+      status: 'received',
+      counselor,
+      messages: [
+        { from: 'system', text: shareSummary ? `አጭር ማጠቃለያ ለ${counselor.name} ተጋርቷል።` : 'ምንም አልተጋራም። ሲዘጋጁ ይጀምሩ።', time: now() },
+        { from: 'counselor', text: `ሰላም፣ ${counselor.name} እባላለሁ። ${shareSummary ? 'ማጠቃለያዎን አንብቤዋለሁ። ' : ''}ለማዳመጥ እዚህ ነኝ። አሁን እንዴት ነዎት?`, time: now() },
+      ],
+    };
+    void summary;
+    cases.set(code, view);
+    return view;
+  } catch (e) {
+    console.error('Failed to start chat on backend:', e);
+    throw e;
+  }
 }
 
+// Get messages from backend (real integration)
 export async function getCase(code: string): Promise<CaseView | null> {
+  try {
+    // First try real backend
+    const res = await fetch(`${API_URL}/api/chat`, {
+      method: 'GET',
+      headers: {
+        'X-Case-Code': code.trim().toUpperCase(),
+        'content-type': 'application/json',
+      },
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10_000),
+    });
+    
+    if (res.ok) {
+      const messages = await res.json() as any[];
+      // Map backend message format to frontend format
+      const frontendMessages = messages.map((m) => ({
+        from: m.sender === 'her' ? 'me' : m.sender === 'counsellor' ? 'counselor' : 'system',
+        text: m.text,
+        time: formatTime(m.createdAt),
+        voice: m.voice || false,
+      }));
+      
+      // Get stored case data (counselor, status) from memory
+      const storedCase = cases.get(code);
+      return {
+        code,
+        status: storedCase?.status || 'received',
+        counselor: storedCase?.counselor,
+        messages: frontendMessages,
+      };
+    } else if (res.status === 404) {
+      return null;
+    }
+  } catch (e) {
+    console.error('Backend failed, checking mock data:', e);
+  }
+  
+  // Fallback to mock
   await wait(700);
   return cases.get(code.trim().toUpperCase()) ?? null;
 }
 
+// Helper to format ISO timestamp to HH:MM
+function formatTime(isoString: string): string {
+  try {
+    const date = new Date(isoString);
+    return date.toTimeString().slice(0, 5);
+  } catch {
+    return now();
+  }
+}
+
+// Send message to backend (real integration)
 export async function sendMessage(code: string, text: string, voice = false): Promise<Message[]> {
+  try {
+    // Real backend call
+    const res = await fetch(`${API_URL}/api/chat`, {
+      method: 'POST',
+      headers: {
+        'X-Case-Code': code.trim().toUpperCase(),
+        'content-type': 'application/json',
+      },
+      cache: 'no-store',
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    
+    if (res.ok) {
+      const messages = await res.json() as any[];
+      // Map backend message format to frontend format
+      return messages.map((m) => ({
+        from: m.sender === 'her' ? 'me' : m.sender === 'counsellor' ? 'counselor' : 'system',
+        text: m.text,
+        time: formatTime(m.createdAt),
+        voice: m.voice || false,
+      }));
+    } else if (res.status === 404) {
+      return [];
+    }
+  } catch (e) {
+    console.error('Failed to send message to backend:', e);
+  }
+  
+  // Fallback to mock
   await wait(300);
   const c = cases.get(code);
   if (!c) return [];

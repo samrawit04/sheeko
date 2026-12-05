@@ -1,8 +1,5 @@
-'use client';
-
-// F9 AI counselor match (Person 3). AI suggests, she decides.
 import { useState } from 'react';
-import { aiMatch, startChat } from '@/lib/api';
+import { aiMatch, startChat, getCounselors } from '@/lib/api';
 import { COUNSELORS, ROLE_LABEL } from '@/lib/mock';
 import type { CaseView, Counselor, MatchResult } from '@/lib/types';
 import { Icon } from '@/components/Icon';
@@ -25,9 +22,18 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
   const [match, setMatch] = useState<MatchResult | null>(null);
   const [share, setShare] = useState(true);
   const [showAll, setShowAll] = useState(false);
+  const [counselors, setCounselors] = useState<Counselor[]>(COUNSELORS);
 
   async function find() {
     setBusy(true);
+    try {
+      // Fetch real counselors from backend
+      const backendCounselors = await getCounselors();
+      setCounselors(backendCounselors.length > 0 ? backendCounselors : COUNSELORS);
+    } catch (e) {
+      console.error('Failed to fetch counselors:', e);
+      setCounselors(COUNSELORS);
+    }
     setMatch(await aiMatch(story, needs.map((n) => NEEDS.find((x) => x.id === n)!.label)));
     setBusy(false);
     scrollTop();
@@ -75,7 +81,7 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
           </label>
           <button className="btn btn-dark btn-block" onClick={() => start(c)}><Icon name="chat" size={18} /> ውይይት ጀምር</button>
           <button className="btn btn-ghost" onClick={() => setShowAll(!showAll)}>ሌሎች አማካሪዎችን ይመልከቱ</button>
-          {showAll && COUNSELORS.filter((x) => x.id !== c.id).map((x) => (
+          {showAll && counselors.filter((x) => x.id !== c.id).map((x) => (
             <button key={x.id} className="card" style={{ textAlign: 'left' }} onClick={() => start(x)}><CounselorInline c={x} /></button>
           ))}
           <p className="muted small" style={{ textAlign: 'center' }}>ሰው ሰራሽ አስተውሎት ይጠቁማል፤ እርስዎ ይመርጣሉ። መልስ የሚሰጠው ሁልጊዜ የሰለጠነ ሰው ነው።</p>
