@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { entities } from '../entities.js';
@@ -25,3 +26,29 @@ import { entities } from '../entities.js';
   ],
 })
 export class DatabaseModule {}
+=======
+import { Global, Module } from '@nestjs/common';
+import pg from 'pg';
+
+export const PG_POOL = 'PG_POOL';
+
+@Global()
+@Module({
+  providers: [
+    {
+      provide: PG_POOL,
+      useFactory: async () => {
+        const pool = new pg.Pool({
+          connectionString: process.env.DATABASE_URL,
+          ssl: { rejectUnauthorized: false },
+        });
+        await pool.query('select 1');
+        console.log('Database connected');
+        return pool;
+      },
+    },
+  ],
+  exports: [PG_POOL],
+})
+export class DatabaseModule {}
+>>>>>>> be1c8ef (Add cases endpoints: reports, status, delete, services)
