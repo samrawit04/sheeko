@@ -7,6 +7,7 @@ import { COUNSELORS, ROLE_LABEL } from '@/lib/mock';
 import type { CaseView, Counselor, MatchResult } from '@/lib/types';
 import { Icon } from '@/components/Icon';
 import { CallButton, ShopHeader, Spinner, Title, scrollTop } from '@/components/ui';
+import { useT } from '@/lib/i18n';
 
 const NEEDS = [
   { id: 'rights', label: 'መብቴን ማወቅ (ሕግ)' },
@@ -25,6 +26,7 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
   const [match, setMatch] = useState<MatchResult | null>(null);
   const [share, setShare] = useState(true);
   const [showAll, setShowAll] = useState(false);
+  const t = useT();
 
   async function find() {
     setBusy(true);
@@ -50,35 +52,35 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
         <div className="page narrow fade-in" style={{ paddingTop: 6 }}>
           {match.urgency === 'high' && (
             <div className="danger-box">
-              <h2>አሁን አደጋ ላይ ሊሆኑ ይችላሉ።</h2>
+              <h2>{t('አሁን አደጋ ላይ ሊሆኑ ይችላሉ።')}</h2>
               <div className="grid2">
-                <a className="btn btn-white" href="tel:991">ፖሊስ 991</a>
-                <button className="btn btn-glass" onClick={onUrgent}>ጸጥ ያለ ማንቂያ</button>
+                <a className="btn btn-white" href="tel:991">{t('ፖሊስ 991')}</a>
+                <button className="btn btn-glass" onClick={onUrgent}>{t('ጸጥ ያለ ማንቂያ')}</button>
               </div>
             </div>
           )}
           <div className="card" style={{ border: '2px solid var(--ink)', padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <span className="badge" style={{ alignSelf: 'flex-start', background: 'var(--rose-soft)', color: 'var(--rose)' }}>
-              <Icon name="sparkle" size={12} /> በሰው ሰራሽ አስተውሎት የተመረጠ
+              <Icon name="sparkle" size={12} /> {t('በሰው ሰራሽ አስተውሎት የተመረጠ')}
             </span>
             <CounselorInline c={c} big />
-            <div className="muted small">{c.specialty}</div>
-            <div className="note rose" style={{ fontSize: 14 }}>{match.reasonAm}</div>
+            <div className="muted small">{t(c.specialty)}</div>
+            <div className="note rose" style={{ fontSize: 14 }}>{t(match.reasonAm)}</div>
           </div>
           <label className="card row" style={{ alignItems: 'flex-start' }}>
             <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2, accentColor: '#161616' }} />
             <span>
-              <b>አጭር ማጠቃለያ ለ{c.name.split(' ')[0]} ይጋራ?</b>
-              <span className="muted small" style={{ display: 'block', marginTop: 4 }}>ታሪክዎን እንደገና እንዳይናገሩ። ስምና ስልክ ቁጥር ይወገዳሉ።</span>
+              <b>{t('አጭር ማጠቃለያ ለ{name} ይጋራ?', { name: t(c.name).split(' ')[0] })}</b>
+              <span className="muted small" style={{ display: 'block', marginTop: 4 }}>{t('ታሪክዎን እንደገና እንዳይናገሩ። ስምና ስልክ ቁጥር ይወገዳሉ።')}</span>
               <span className="small" style={{ display: 'block', marginTop: 6, fontStyle: 'italic' }}>«{match.summaryForCounselor}»</span>
             </span>
           </label>
-          <button className="btn btn-dark btn-block" onClick={() => start(c)}><Icon name="chat" size={18} /> ውይይት ጀምር</button>
-          <button className="btn btn-ghost" onClick={() => setShowAll(!showAll)}>ሌሎች አማካሪዎችን ይመልከቱ</button>
+          <button className="btn btn-dark btn-block" onClick={() => start(c)}><Icon name="chat" size={18} /> {t('ውይይት ጀምር')}</button>
+          <button className="btn btn-ghost" onClick={() => setShowAll(!showAll)}>{t('ሌሎች አማካሪዎችን ይመልከቱ')}</button>
           {showAll && COUNSELORS.filter((x) => x.id !== c.id).map((x) => (
             <button key={x.id} className="card" style={{ textAlign: 'left' }} onClick={() => start(x)}><CounselorInline c={x} /></button>
           ))}
-          <p className="muted small" style={{ textAlign: 'center' }}>ሰው ሰራሽ አስተውሎት ይጠቁማል፤ እርስዎ ይመርጣሉ። መልስ የሚሰጠው ሁልጊዜ የሰለጠነ ሰው ነው።</p>
+          <p className="muted small" style={{ textAlign: 'center' }}>{t('ሰው ሰራሽ አስተውሎት ይጠቁማል፤ እርስዎ ይመርጣሉ። መልስ የሚሰጠው ሁልጊዜ የሰለጠነ ሰው ነው።')}</p>
         </div>
       </>
     );
@@ -92,41 +94,42 @@ export function TalkMatch({ onBack, onChat, onUrgent, onHaveCode }: {
         <div className="chips wrap">
           {NEEDS.map((n) => (
             <button key={n.id} className={`chip ${needs.includes(n.id) ? 'on' : ''}`}
-              onClick={() => setNeeds(needs.includes(n.id) ? needs.filter((x) => x !== n.id) : [...needs, n.id])}>{n.label}</button>
+              onClick={() => setNeeds(needs.includes(n.id) ? needs.filter((x) => x !== n.id) : [...needs, n.id])}>{t(n.label)}</button>
           ))}
         </div>
-        <label className="sr-only" htmlFor="talk-story">ሁኔታዎ</label>
+        <label className="sr-only" htmlFor="talk-story">{t('ሁኔታዎ')}</label>
         <textarea id="talk-story" className="textarea" autoComplete="off" value={story} onChange={(e) => setStory(e.target.value)}
-          placeholder="ከፈለጉ ይጻፉ… ለምሳሌ፦ «ባለቤቴ ያስፈራራኛል፣ መብቴን ማወቅ እፈልጋለሁ»" />
-        <button className="btn btn-dark btn-block" onClick={find}><Icon name="sparkle" size={18} /> ትክክለኛውን ሰው ፈልግ</button>
-        <button className="btn btn-ghost" onClick={() => { setStory(''); setNeeds([]); find(); }}>ዝለል — ማንኛውንም አማካሪ አሳየኝ</button>
+          placeholder={t('ከፈለጉ ይጻፉ… ለምሳሌ፦ «ባለቤቴ ያስፈራራኛል፣ መብቴን ማወቅ እፈልጋለሁ»')} />
+        <button className="btn btn-dark btn-block" onClick={find}><Icon name="sparkle" size={18} /> {t('ትክክለኛውን ሰው ፈልግ')}</button>
+        <button className="btn btn-ghost" onClick={() => { setStory(''); setNeeds([]); find(); }}>{t('ዝለል — ማንኛውንም አማካሪ አሳየኝ')}</button>
         <button className="card row" style={{ textAlign: 'left' }} onClick={onHaveCode}>
           <span className="avatar" style={{ background: 'var(--surface)' }}><Icon name="chat" /></span>
-          <span style={{ flex: 1 }}><b>ውይይቴን ቀጥል</b><span className="muted small" style={{ display: 'block' }}>አዲስ መልሶችን በኮድዎ ይመልከቱ</span></span>
+          <span style={{ flex: 1 }}><b>{t('ውይይቴን ቀጥል')}</b><span className="muted small" style={{ display: 'block' }}>{t('አዲስ መልሶችን በኮድዎ ይመልከቱ')}</span></span>
           <Icon name="chevron" size={18} />
         </button>
         <div className="card-soft row">
-          <span style={{ flex: 1 }} className="muted small">መደወል ይመርጣሉ? የጾታዊ ጥቃት መስመሩ ነፃ ነው።</span>
+          <span style={{ flex: 1 }} className="muted small">{t('መደወል ይመርጣሉ? የጾታዊ ጥቃት መስመሩ ነፃ ነው።')}</span>
           <CallButton phone="7711" label="7711" variant="dark" />
         </div>
-        <p className="muted small" style={{ textAlign: 'center' }}>የጻፉት ሰው ለመጠቆም ብቻ ይጠቅማል፣ ከዚያም ይጠፋል። ሰው ሰራሽ አስተውሎቱ ታሪክዎን አያስቀምጥም።</p>
+        <p className="muted small" style={{ textAlign: 'center' }}>{t('የጻፉት ሰው ለመጠቆም ብቻ ይጠቅማል፣ ከዚያም ይጠፋል። ሰው ሰራሽ አስተውሎቱ ታሪክዎን አያስቀምጥም።')}</p>
       </div>
     </>
   );
 }
 
 function CounselorInline({ c, big }: { c: Counselor; big?: boolean }) {
+  const t = useT();
   return (
     <div className="row" style={{ gap: 12 }}>
       <span className="avatar" style={{ background: 'linear-gradient(135deg,#ffe4ea,#fde3b0)', width: big ? 56 : 46, height: big ? 56 : 46, fontSize: big ? 22 : 18 }}>
-        {c.name.replace('ዶ/ር ', '')[0]}
+        {t(c.name).replace('ዶ/ር ', '').replace('Dr ', '')[0]}
       </span>
       <div style={{ flex: 1 }}>
-        <b style={{ fontSize: big ? 18 : 15 }}>{c.name}</b>
-        <div className="muted small">{ROLE_LABEL[c.role]} · {c.org}</div>
-        <div className="muted small">{c.languages.join('፣ ')}</div>
+        <b style={{ fontSize: big ? 18 : 15 }}>{t(c.name)}</b>
+        <div className="muted small">{t(ROLE_LABEL[c.role])} · {t(c.org)}</div>
+        <div className="muted small">{c.languages.map((l) => t(l)).join(', ')}</div>
       </div>
-      <span className="row small" style={{ gap: 5 }}><span className={`dot ${c.online ? 'on' : ''}`} />{c.online ? 'መስመር ላይ' : 'በኋላ'}</span>
+      <span className="row small" style={{ gap: 5 }}><span className={`dot ${c.online ? 'on' : ''}`} />{c.online ? t('መስመር ላይ') : t('በኋላ')}</span>
     </div>
   );
 }

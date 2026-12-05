@@ -1,0 +1,2192 @@
+{
+  "2 በመንገድ ላይ": {
+    "en": "2 on the way",
+    "om": "2 karaa irra jiru",
+    "ti": "2 ኣብ መንገዲ"
+  },
+  "24 ሰዓት": {
+    "en": "24 hours",
+    "om": "Sa'aatii 24",
+    "ti": "24 ሰዓት"
+  },
+  "7711 ይደውሉ": {
+    "en": "Call 7711",
+    "om": "7711 bilbili",
+    "ti": "7711 ደውሉ"
+  },
+  "{n} ሰዓት": {
+    "en": "{n} h",
+    "om": "Sa'aatii {n}",
+    "ti": "{n} ሰዓት"
+  },
+  "{n} ብር": {
+    "en": "{n} birr",
+    "om": "Birrii {n}",
+    "ti": "{n} ብር"
+  },
+  "{n} አስተያየቶች": {
+    "en": "{n} reviews",
+    "om": "Yaada {n}",
+    "ti": "{n} ርእይቶታት"
+  },
+  "{n} ከ4 ቁጥሮች ገብተዋል": {
+    "en": "{n} of 4 digits entered",
+    "om": "Lakkoofsa 4 keessaa {n} galeera",
+    "ti": "ካብ 4 ቁጽርታት {n} ኣትዮም"
+  },
+  "{n} ኪ.ሜ": {
+    "en": "{n} km",
+    "om": "km {n}",
+    "ti": "{n} ኪ.ሜ"
+  },
+  "{n} ዕቃዎች": {
+    "en": "{n} items",
+    "om": "Meeshaalee {n}",
+    "ti": "{n} ኣቑሑ"
+  },
+  "{n} ፋይል — ከመላኩ በፊት ቦታና የስልክ መረጃ ይወገዳል።": {
+    "en": "{n} file(s) — location and phone details are removed before sending.",
+    "om": "Faayilii {n} — osoo hin ergamin dura odeeffannoon iddoo fi bilbilaa ni haqama.",
+    "ti": "{n} ፋይል — ቅድሚ ምልኣኹ ሓበሬታ ቦታን ስልክን ይእለ።"
+  },
+  "{n}% ተሸጧል": {
+    "en": "{n}% sold",
+    "om": "{n}% gurgurameera",
+    "ti": "{n}% ተሸይጡ"
+  },
+  "{n}+ ተሸጧል": {
+    "en": "{n}+ sold",
+    "om": "{n}+ gurgurameera",
+    "ti": "{n}+ ተሸይጡ"
+  },
+  "«{query}» ውጤቶች": {
+    "en": "Results for “{query}”",
+    "om": "Bu'aa “{query}”",
+    "ti": "ውጽኢት “{query}”"
+  },
+  "«የጽጌረዳ ሽቶ» በብዛት የሚሸጥ ምርጥ ስጦታ ነው። አሁን 23% ቅናሽ አለው።": {
+    "en": "“Rose perfume” is a best-selling gift. It is 23% off now.",
+    "om": "“Shittoo roozii” kennaa baay'ee gurguramu dha. Amma hir'ina 23% qaba.",
+    "ti": "“ናይ ጽገረዳ ሽቶ” ብብዝሒ ዝሽየጥ ጽቡቕ ህያብ እዩ። ሕጂ 23% ቅናሽ ኣለዎ።"
+  },
+  "ሀበሻ ልብስ": {
+    "en": "Habesha wear",
+    "om": "Uffata aadaa",
+    "ti": "ሓበሻ ክዳን"
+  },
+  "ሁሉም": {
+    "en": "All",
+    "om": "Hunda",
+    "ti": "ኩሉ"
+  },
+  "ሁሉም ጥያቄዎች በፍላጎት ናቸው": {
+    "en": "Every question is optional",
+    "om": "Gaaffiin hundi fedhii irratti hundaa'a",
+    "ti": "ኩሎም ሕቶታት ብድሌት እዮም"
+  },
+  "ሁኔታ": {
+    "en": "Status",
+    "om": "Haala",
+    "ti": "ኩነታት"
+  },
+  "ሁኔታዎ": {
+    "en": "Your situation",
+    "om": "Haala kee",
+    "ti": "ኩነታትኩም"
+  },
+  "ሆስፒታል": {
+    "en": "Hospital",
+    "om": "Hospitaala",
+    "ti": "ሆስፒታል"
+  },
+  "ለሌላ ሰው ነው ሪፖርት የማደርገው": {
+    "en": "I am reporting for someone else",
+    "om": "Nama biraaf gabaasaan jira",
+    "ti": "ንኻልእ ሰብ እየ ሪፖርት ዝገብር"
+  },
+  "ለሕገወጥ ዝውውርና ለግዳጅ ሥራ": {
+    "en": "For trafficking and forced labour",
+    "om": "Daldala namaa fi hojii dirqisiisaaf",
+    "ti": "ንዘይሕጋዊ ዝውውርን ናይ ግዲ ስራሕን"
+  },
+  "ለሙከራ፦": {
+    "en": "Demo:",
+    "om": "Yaalii:",
+    "ti": "ንፈተነ፦"
+  },
+  "ለሙከራ፦ ማንኛውም ግብዓት ይሰራል።": {
+    "en": "Demo: any credentials work.",
+    "om": "Yaalii: odeeffannoon kamiyyuu ni hojjeta.",
+    "ti": "ንፈተነ፦ ዝኾነ ኣእታዊ ይሰርሕ።"
+  },
+  "ለሙከራ፦ ሱቅ {shop} · ድጋፍ {safe} · አስቸኳይ {emergency}": {
+    "en": "Demo: shop {shop} · support {safe} · emergency {emergency}",
+    "om": "Yaalii: suuqii {shop} · deeggarsa {safe} · ariifachiisaa {emergency}",
+    "ti": "ንፈተነ፦ ድኳን {shop} · ደገፍ {safe} · ህጹጽ {emergency}"
+  },
+  "ለማጋራት ደህንነት የሚሰማዎትን ብቻ ይጻፉ።": {
+    "en": "Write only what you feel safe to share.",
+    "om": "Waan qooduuf nageenya sitti dhaga'amu qofa barreessi.",
+    "ti": "ንምክፋል ውሕስነት ዝስምዓኩም ጥራይ ጽሓፉ።"
+  },
+  "ለሠርግ «የሠርግ ሀበሻ ቀሚስ — ወርቃማ ጥልፍ»ን ከ«የወርቅ ጠብታ ጉትቻ» ጋር ይሞክሩ። ሁለቱም በክምችት አሉ።": {
+    "en": "For a wedding, try the “Habesha wedding dress — gold embroidery” with the “Gold drop earrings”. Both are in stock.",
+    "om": "Cidhaaf, “Uffata cidhaa aadaa — hodhaa warqee” “Faaya gurraa warqee” wajjin yaali. Lamaanuu kuusaa keessa jiru.",
+    "ti": "ንመርዓ “ናይ መርዓ ሓበሻ ቀምሽ — ወርቃዊ ጥልፊ” ምስ “ናይ ወርቂ ጠብታ ኣልቦ” ፈትኑ። ክልቲኦም ኣብ መኽዘን ኣለዉ።"
+  },
+  "ለሠርግ ምን ልልበስ?": {
+    "en": "What should I wear to a wedding?",
+    "om": "Cidhaaf maal uffadha?",
+    "ti": "ንመርዓ እንታይ ክኽደን?"
+  },
+  "ለስጦታ የሚሆን": {
+    "en": "Something for a gift",
+    "om": "Kan kennaaf ta'u",
+    "ti": "ንህያብ ዝኸውን"
+  },
+  "ለተጎጂዋ ላክ": {
+    "en": "Send to survivor",
+    "om": "Miidhamtuuf ergi",
+    "ti": "ንግዳይቲ ስደድ"
+  },
+  "ለተጎጂዋ ይጻፉ…": {
+    "en": "Write to the survivor…",
+    "om": "Miidhamtuuf barreessi…",
+    "ti": "ንግዳይቲ ጽሓፉ…"
+  },
+  "ለተፈቀደላቸው የአጋር ድርጅት ባለሙያዎች ብቻ።": {
+    "en": "For authorised partner-organisation staff only.",
+    "om": "Ogeeyyii dhaabbata michuu hayyamamaniif qofa.",
+    "ti": "ንፍቑዳት ክኢላታት መሻርኽቲ ትካላት ጥራይ።"
+  },
+  "ለአሁን መዝገብ ብቻ ይቀመጥ": {
+    "en": "Just keep a record for now",
+    "om": "Amma galmee qofa haa ta'u",
+    "ti": "ንሕጂ መዝገብ ጥራይ ይዕቀብ"
+  },
+  "ለእርስዎ የሚመከር": {
+    "en": "Recommended for you",
+    "om": "Siif kan gorfame",
+    "ti": "ንዓኹም ዝተመኽረ"
+  },
+  "ለእርስዎ የተመረጡ": {
+    "en": "Picked for you",
+    "om": "Siif filataman",
+    "ti": "ንዓኹም ዝተመርጹ"
+  },
+  "ለጓደኛ፣ ለቤተሰብ፣ ለተማሪ…": {
+    "en": "For a friend, family member, student…",
+    "om": "Michuu, maatii, barataaf…",
+    "ti": "ንዓርኪ፡ ንስድራ፡ ንተማሃራይ…"
+  },
+  "ሊረዱዎት የሚችሉ": {
+    "en": "Who can help you",
+    "om": "Kanneen si gargaaruu danda'an",
+    "ti": "ክሕግዙኹም ዝኽእሉ"
+  },
+  "ላክ": {
+    "en": "Send",
+    "om": "Ergi",
+    "ti": "ስደድ"
+  },
+  "ሌላ": {
+    "en": "Other",
+    "om": "Kan biraa",
+    "ti": "ካልእ"
+  },
+  "ሌላ ሰው": {
+    "en": "Someone else",
+    "om": "Nama biraa",
+    "ti": "ካልእ ሰብ"
+  },
+  "ሌላ ጉዳት": {
+    "en": "Other harm",
+    "om": "Miidhaa biraa",
+    "ti": "ካልእ ጉድኣት"
+  },
+  "ሌሎች ነፃ መስመሮች": {
+    "en": "Other free lines",
+    "om": "Sararoota bilisaa biroo",
+    "ti": "ካልኦት ነጻ መስመራት"
+  },
+  "ሌሎች አማካሪዎችን ይመልከቱ": {
+    "en": "See other counsellors",
+    "om": "Gorsitoota biroo ilaali",
+    "ti": "ካልኦት ኣማኸርቲ ርኣዩ"
+  },
+  "ልብስ፣ ጌጣጌጥ ወይም የውበት ምርቶችን እንዲያገኙ ልረዳዎ እችላለሁ። ዛሬ ምን እየፈለጉ ነው?": {
+    "en": "I can help you find clothes, jewellery or beauty products. What are you looking for today?",
+    "om": "Uffata, faayaa ykn meeshaalee bareedinaa akka argattu si gargaaruu nan danda'a. Har'a maal barbaadaa jirta?",
+    "ti": "ክዳውንቲ፡ ስልማት ወይ ፍርያት ጽባቐ ክትረኽቡ ክሕግዘኩም እኽእል እየ። ሎሚ እንታይ ትደልዩ?"
+  },
+  "ልብስ፣ ጌጣጌጥና የውበት ምርቶች በአዲስ አበባ።": {
+    "en": "Clothes, jewellery and beauty products in Addis Ababa.",
+    "om": "Uffata, faayaa fi meeshaalee bareedinaa Finfinnee keessatti.",
+    "ti": "ክዳውንቲ፡ ስልማትን ፍርያት ጽባቐን ኣብ ኣዲስ ኣበባ።"
+  },
+  "ልደታ ክፍለ ከተማ": {
+    "en": "Lideta sub-city",
+    "om": "Magaalaa xiqqaa Lideetaa",
+    "ti": "ልደታ ክፍለ ከተማ"
+  },
+  "ልደታ ክፍለ ከተማ፣ ዋና መንገድ": {
+    "en": "Lideta sub-city, main road",
+    "om": "Magaalaa xiqqaa Lideetaa, karaa guddaa",
+    "ti": "ልደታ ክፍለ ከተማ፡ ቀንዲ መንገዲ"
+  },
+  "ልደታ ፖሊስ ጣቢያ (ሙከራ)": {
+    "en": "Lideta police station (demo)",
+    "om": "Buufata poolisii Lideetaa (yaalii)",
+    "ti": "ፖሊስ ጣብያ ልደታ (ፈተነ)"
+  },
+  "ልደታ፣ አዲስ አበባ": {
+    "en": "Lideta, Addis Ababa",
+    "om": "Lideetaa, Finfinnee",
+    "ti": "ልደታ፡ ኣዲስ ኣበባ"
+  },
+  "ሐረሪ": {
+    "en": "Harari",
+    "om": "Hararii",
+    "ti": "ሓረሪ"
+  },
+  "ሐና ተስፋዬ": {
+    "en": "Hana Tesfaye",
+    "om": "Hanaa Tasfaayee",
+    "ti": "ሓና ተስፋየ"
+  },
+  "ሕክምና፣ ማስረጃና የምክር አገልግሎት በአንድ ቦታ": {
+    "en": "Medical care, evidence and counselling in one place",
+    "om": "Yaala, ragaa fi gorsa iddoo tokkotti",
+    "ti": "ሕክምና፡ መርትዖን ምኽርን ኣብ ሓደ ቦታ"
+  },
+  "ሕዝብ የሚበዛበት ቦታ": {
+    "en": "Public place",
+    "om": "Iddoo namni baay'atu",
+    "ti": "ህዝቢ ዝበዝሓሉ ቦታ"
+  },
+  "ሕገወጥ ዝውውር": {
+    "en": "Trafficking",
+    "om": "Daldala namaa",
+    "ti": "ዘይሕጋዊ ዝውውር"
+  },
+  "ሕገወጥ ዝውውር 8797": {
+    "en": "Trafficking 8797",
+    "om": "Daldala namaa 8797",
+    "ti": "ዘይሕጋዊ ዝውውር 8797"
+  },
+  "መልእክት": {
+    "en": "Message",
+    "om": "Ergaa",
+    "ti": "መልእኽቲ"
+  },
+  "መልእክት ይጻፉ…": {
+    "en": "Write a message…",
+    "om": "Ergaa barreessi…",
+    "ti": "መልእኽቲ ጽሓፉ…"
+  },
+  "መልእክቶች": {
+    "en": "Messages",
+    "om": "Ergaawwan",
+    "ti": "መልእኽትታት"
+  },
+  "መልእክቶች ተመስጥረዋል፤ በዚህ ስልክ ላይ አይቀመጡም": {
+    "en": "Messages are encrypted; they are not saved on this phone",
+    "om": "Ergaawwan icciitiin eegamaniiru; bilbila kana irratti hin olkaa'aman",
+    "ti": "መልእኽትታት ተመስጢሮም፤ ኣብዚ ስልኪ ኣይዕቀቡን"
+  },
+  "መምታት፣ መግፋት": {
+    "en": "Hitting, pushing",
+    "om": "Rukuttaa, dhiibuu",
+    "ti": "ምውቃዕ፡ ምድፋእ"
+  },
+  "መስመር ላይ": {
+    "en": "Online",
+    "om": "Sarara irra",
+    "ti": "ኣብ መስመር"
+  },
+  "መብቴን ማወቅ (ሕግ)": {
+    "en": "Know my rights (law)",
+    "om": "Mirga koo beekuu (seera)",
+    "ti": "መሰለይ ምፍላጥ (ሕጊ)"
+  },
+  "መተግበሪያውን ቆልፍ": {
+    "en": "Lock the app",
+    "om": "Appii cufi",
+    "ti": "ኣፕሊኬሽን ዓጽው"
+  },
+  "መቼ": {
+    "en": "When",
+    "om": "Yoom",
+    "ti": "መዓስ"
+  },
+  "መቼ ተከሰተ?": {
+    "en": "When did it happen?",
+    "om": "Yoom ta'e?",
+    "ti": "መዓስ ኣጋጠመ?"
+  },
+  "መነሻ": {
+    "en": "Home",
+    "om": "Mana",
+    "ti": "መበገሲ"
+  },
+  "መነጋገር": {
+    "en": "Talk",
+    "om": "Haasaa",
+    "ti": "ምዝርራብ"
+  },
+  "መናገር ከቻሉ": {
+    "en": "If you can speak",
+    "om": "Yoo dubbachuu dandeesse",
+    "ti": "ክትዛረቡ እንተ ኽኢልኩም"
+  },
+  "መናገር ካልቻሉ": {
+    "en": "If you can't speak",
+    "om": "Yoo dubbachuu dadhabde",
+    "ti": "ክትዛረቡ እንተ ዘይከኣልኩም"
+  },
+  "መካከለኛ": {
+    "en": "Medium",
+    "om": "Giddugaleessa",
+    "ti": "ማእከላይ"
+  },
+  "መዝገብ": {
+    "en": "Record only",
+    "om": "Galmee qofa",
+    "ti": "መዝገብ ጥራይ"
+  },
+  "መደበኛ": {
+    "en": "Formal report",
+    "om": "Gabaasa seera qabeessa",
+    "ti": "ወግዓዊ ሪፖርት"
+  },
+  "መደበኛ ሪፖርት ማቅረብ እፈልጋለሁ": {
+    "en": "I want to make a formal report",
+    "om": "Gabaasa seera qabeessa dhiyeessuun barbaada",
+    "ti": "ወግዓዊ ሪፖርት ከቕርብ እደሊ"
+  },
+  "መደወል ይመርጣሉ? የጾታዊ ጥቃት መስመሩ ነፃ ነው።": {
+    "en": "Prefer to call? The GBV line is free.",
+    "om": "Bilbiluu filattaa? Sararri miidhaa saalaa bilisa.",
+    "ti": "ምድዋል ትመርጹ ዲኹም? መስመር ጾታዊ ዓመጽ ነጻ እዩ።"
+  },
+  "መጀመሪያ ይደውሉ": {
+    "en": "Call first",
+    "om": "Dursa bilbili",
+    "ti": "መጀመርታ ደውሉ"
+  },
+  "መጠለያ": {
+    "en": "Shelter",
+    "om": "Iddoo boqonnaa",
+    "ti": "መዕቆቢ"
+  },
+  "መጠለያ / ገንዘብ": {
+    "en": "Shelter / money",
+    "om": "Iddoo boqonnaa / maallaqa",
+    "ti": "መዕቆቢ / ገንዘብ"
+  },
+  "መጠለያ፣ ገንዘብ፣ ቀጣይ እርምጃዎች": {
+    "en": "Shelter, money, next steps",
+    "om": "Iddoo boqonnaa, maallaqa, tarkaanfii itti aanu",
+    "ti": "መዕቆቢ፡ ገንዘብ፡ ዝቕጽሉ ስጉምትታት"
+  },
+  "መጠን": {
+    "en": "Size",
+    "om": "Hamma",
+    "ti": "መጠን"
+  },
+  "ማሳወቂያ": {
+    "en": "Notifications",
+    "om": "Beeksisa",
+    "ti": "መተሓሳሰቢ"
+  },
+  "ማስረጃ (በፍላጎት) — ፎቶ ወይም ስክሪንሾት": {
+    "en": "Evidence (optional) — photo or screenshot",
+    "om": "Ragaa (fedhii) — suuraa ykn suuraa iskiriinii",
+    "ti": "መርትዖ (ብድሌት) — ስእሊ ወይ ስክሪንሾት"
+  },
+  "ማት ሊፕስቲክ — ቀኑን ሙሉ የሚቆይ": {
+    "en": "Matte lipstick — lasts all day",
+    "om": "Liipistikii maatii — guyyaa guutuu tura",
+    "ti": "ማት ሊፕስቲክ — ምሉእ መዓልቲ ዝጸንሕ"
+  },
+  "ማኅበራዊ ሠራተኛ": {
+    "en": "Social worker",
+    "om": "Hojjetaa hawaasaa",
+    "ti": "ማሕበራዊ ሰራሕተኛ"
+  },
+  "ማንም አያገኝዎትም፤ በኋላ መወሰን ይችላሉ": {
+    "en": "No one will contact you; you can decide later",
+    "om": "Namni si hin quunnamu; booda murteessuu dandeessa",
+    "ti": "ማንም ኣይረኽበኩምን፤ ደሓር ክትውስኑ ትኽእሉ"
+  },
+  "ማንቂያ ላክ": {
+    "en": "Send alert",
+    "om": "Akeekkachiisa ergi",
+    "ti": "መጠንቀቕታ ስደድ"
+  },
+  "ማንቂያው ለ{n} የታመኑ ሰዎችና ለባለሙያ ተልኳል። የቻሉትን ያህል ደህንነትዎን ይጠብቁ።": {
+    "en": "Alert sent to {n} trusted people and a professional. Stay as safe as you can.",
+    "om": "Akeekkachiisni namoota amanaman {n} fi ogeessaaf ergameera. Hamma dandeessu of eegi.",
+    "ti": "እቲ መጠንቀቕታ ናብ {n} እሙናት ሰባትን ክኢላን ተላኢኹ። ክሳብ ዝኽእሉ ድሕንነትኩም ሓልዉ።"
+  },
+  "ማንን ማነጋገር ይፈልጋሉ?": {
+    "en": "Who would you like to talk to?",
+    "om": "Eenyu wajjin haasa'uu barbaadda?",
+    "ti": "ምስ መን ክትዘራረቡ ትደልዩ?"
+  },
+  "ማዕከላዊ ኢትዮጵያ": {
+    "en": "Central Ethiopia",
+    "om": "Itoophiyaa Giddugaleessaa",
+    "ti": "ማእከላይ ኢትዮጵያ"
+  },
+  "ማይክሮፎን መጠቀም አልተፈቀደም። እባክዎ ይጻፉ።": {
+    "en": "Microphone access was not allowed. Please type.",
+    "om": "Maayikiroofoonii fayyadamuun hin hayyamamne. Maaloo barreessi.",
+    "ti": "ማይክሮፎን ምጥቃም ኣይተፈቕደን። በጃኹም ጽሓፉ።"
+  },
+  "ማድረሻ": {
+    "en": "Delivery",
+    "om": "Geejjiba",
+    "ti": "ምብጻሕ"
+  },
+  "ሜሮን አለሙ": {
+    "en": "Meron Alemu",
+    "om": "Meroon Alamuu",
+    "ti": "ሜሮን ኣለሙ"
+  },
+  "ምን ማድረግ እንዳለብኝ አላውቅም": {
+    "en": "I don't know what to do",
+    "om": "Maal gochuu akka qabu hin beeku",
+    "ti": "እንታይ ክገብር ከም ዘለኒ ኣይፈልጥን"
+  },
+  "ምን ተከሰተ": {
+    "en": "What happened",
+    "om": "Maaltu ta'e",
+    "ti": "እንታይ ኣጋጠመ"
+  },
+  "ምን ተከሰተ?": {
+    "en": "What happened?",
+    "om": "Maaltu ta'e?",
+    "ti": "እንታይ ኣጋጠመ?"
+  },
+  "ምን አይነት ጉዳት ደረሰ?": {
+    "en": "What kind of harm happened?",
+    "om": "Miidhaa akkamii tu gahe?",
+    "ti": "እንታይ ዓይነት ጉድኣት ኣጋጢሙ?"
+  },
+  "ምንም አልተገኘም።": {
+    "en": "Nothing found.",
+    "om": "Homtuu hin argamne.",
+    "ti": "ዋላ ሓንቲ ኣይተረኽበን።"
+  },
+  "ምንም አልተጋራም። ሲዘጋጁ ይጀምሩ።": {
+    "en": "Nothing was shared. Start when you are ready.",
+    "om": "Homtuu hin qoodamne. Yeroo qophoofte jalqabi.",
+    "ti": "ዋላ ሓንቲ ኣይተኻፈለን። ምስ ተዳለኹም ጀምሩ።"
+  },
+  "ምድቦች": {
+    "en": "Categories",
+    "om": "Gosoota",
+    "ti": "ምድባት"
+  },
+  "ሥራ ቦታ": {
+    "en": "Workplace",
+    "om": "Iddoo hojii",
+    "ti": "ቦታ ስራሕ"
+  },
+  "ረዳቱን ክፈት": {
+    "en": "Open the assistant",
+    "om": "Gargaaraa bani",
+    "ti": "ሓጋዚ ክፈት"
+  },
+  "ረዳት": {
+    "en": "Assistant",
+    "om": "Gargaaraa",
+    "ti": "ሓጋዚ"
+  },
+  "ሪፖርት": {
+    "en": "Report",
+    "om": "Gabaasa",
+    "ti": "ሪፖርት"
+  },
+  "ሪፖርት ማድረግ እፈልጋለሁ": {
+    "en": "I want to report",
+    "om": "Gabaasuun barbaada",
+    "ti": "ሪፖርት ክገብር እደሊ"
+  },
+  "ሪፖርት አድራጊ": {
+    "en": "Reporter",
+    "om": "Gabaasaa",
+    "ti": "ሪፖርት ዝገበረ"
+  },
+  "ሪፖርት የሚያደርገው ማን ነው?": {
+    "en": "Who is reporting?",
+    "om": "Eenyutu gabaasa?",
+    "ti": "ሪፖርት ዝገብር መን እዩ?"
+  },
+  "ሪፖርት ያድርጉ": {
+    "en": "Report",
+    "om": "Gabaasi",
+    "ti": "ሪፖርት ግበሩ"
+  },
+  "ሪፖርት ደርሷል": {
+    "en": "Report received",
+    "om": "Gabaasni gaheera",
+    "ti": "ሪፖርት በጺሑ"
+  },
+  "ሪፖርትዎ ደርሷል። ባለሙያ እዚህ ይመልስልዎታል።": {
+    "en": "Your report has arrived. A professional will reply here.",
+    "om": "Gabaasni kee gaheera. Ogeessi asitti siif deebisa.",
+    "ti": "ሪፖርትኩም በጺሑ። ክኢላ ኣብዚ ክምልሰልኩም እዩ።"
+  },
+  "ሪፖርትዎን ለማየት ወይም ውይይትዎን ለመቀጠል።": {
+    "en": "To see your report or continue your chat.",
+    "om": "Gabaasa kee ilaaluuf ykn haasaa kee itti fufuuf.",
+    "ti": "ሪፖርትኩም ንምርኣይ ወይ ዕላልኩም ንምቕጻል።"
+  },
+  "ሪፖርትዎን ይመልከቱ ወይም ውይይት ይቀጥሉ": {
+    "en": "See your report or continue a chat",
+    "om": "Gabaasa kee ilaali ykn haasaa itti fufi",
+    "ti": "ሪፖርትኩም ርኣዩ ወይ ዕላል ቀጽሉ"
+  },
+  "ሪፖርቶች በጉዳት አይነት · ያለፉት 8 ሳምንታት": {
+    "en": "Reports by harm type · last 8 weeks",
+    "om": "Gabaasa gosa miidhaatiin · torban 8 darban",
+    "ti": "ሪፖርታት ብዓይነት ጉድኣት · ዝሓለፉ 8 ሰሙናት"
+  },
+  "ሰ***ት": {
+    "en": "S***t",
+    "om": "S***t",
+    "ti": "ሰ***ት"
+  },
+  "ሰላማዊት በቀለ": {
+    "en": "Selamawit Bekele",
+    "om": "Salaamaawiit Baqqalaa",
+    "ti": "ሰላማዊት በቀለ"
+  },
+  "ሰላማዊት የሥነ-ልቦና ባለሙያ ናት። ያለ ፍርድ ታዳምጥዎታለች፣ ደህንነት እንዲሰማዎትም ትረዳዎታለች።": {
+    "en": "Selamawit is a psychologist. She will listen without judgement and help you feel safe.",
+    "om": "Salaamaawiit ogeettii xiinsammuu ti. Murtii malee si dhaggeeffatti, nageenya akka sitti dhaga'amu si gargaarti.",
+    "ti": "ሰላማዊት ክኢላ ስነ-ኣእምሮ እያ። ብዘይ ፍርዲ ክትሰምዓኩም፡ ውሕስነት ክስምዓኩም ክትሕግዘኩም እያ።"
+  },
+  "ሰላም! እኔ ቆንጆ ረዳት ነኝ 💕 ልዩ ነገር እየፈለጉ ነው? መጻፍ ወይም በድምፅ መናገር ይችላሉ።": {
+    "en": "Hi! I'm the Konjo assistant 💕 Looking for something special? You can type or speak.",
+    "om": "Akkam! Ani gargaaraa Konjo ti 💕 Waan addaa barbaadaa jirtaa? Barreessuu ykn sagaleedhaan dubbachuu dandeessa.",
+    "ti": "ሰላም! ኣነ ሓጋዚ ቆንጆ እየ 💕 ፍሉይ ነገር ትደልዩ ዲኹም? ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም።"
+  },
+  "ሰላም። ሪፖርትዎን አግኝተናል። አሁን ደህና ነዎት?": {
+    "en": "Hello. We received your report. Are you safe now?",
+    "om": "Akkam. Gabaasa kee arganneerra. Amma nagaa dha?",
+    "ti": "ሰላም። ሪፖርትኩም ተቐቢልናዮ። ሕጂ ደሓን ዲኹም?"
+  },
+  "ሰላም። እኔ ቆንጆ ረዳት ነኝ። ትክክለኛውን እርዳታ እንዲያገኙ ልረዳዎ እዚህ ነኝ። መጻፍ ወይም በድምፅ መናገር ይችላሉ። ምን እየሆነ ነው?": {
+    "en": "Hello. I'm the Konjo assistant. I'm here to help you find the right support. You can type or speak. What is happening?",
+    "om": "Akkam. Ani gargaaraa Konjo ti. Gargaarsa sirrii akka argattu si gargaaruuf asan jira. Barreessuu ykn sagaleedhaan dubbachuu dandeessa. Maaltu ta'aa jira?",
+    "ti": "ሰላም። ኣነ ሓጋዚ ቆንጆ እየ። ቅኑዕ ሓገዝ ክትረኽቡ ክሕግዘኩም ኣብዚ ኣለኹ። ክትጽሕፉ ወይ ብድምጺ ክትዛረቡ ትኽእሉ ኢኹም። እንታይ ይኸውን ኣሎ?"
+  },
+  "ሰላም። ከእርስዎ ጋር ነኝ። ከአማካሪ ወይም ከጠበቃ ጋር መነጋገር፣ የሆነውን ሪፖርት ማድረግ፣ ወይም በአቅራቢያዎ እርዳታ ማግኘት ይችላሉ። የትኛው ይሻልዎታል?": {
+    "en": "Hello. I'm here with you. You can talk to a counsellor or lawyer, report what happened, or find help nearby. Which would you prefer?",
+    "om": "Akkam. Si wajjin jira. Gorsaa ykn abukaatoo wajjin haasa'uu, waan ta'e gabaasuu, ykn gargaarsa dhihoo argachuu dandeessa. Kam filatta?",
+    "ti": "ሰላም። ምሳኹም ኣለኹ። ምስ ኣማኻሪ ወይ ጠበቓ ክትዘራረቡ፡ ዘጋጠመ ሪፖርት ክትገብሩ፡ ወይ ኣብ ጥቓኹም ሓገዝ ክትረኽቡ ትኽእሉ ኢኹም። ኣየናይ ይሓይሽኩም?"
+  },
+  "ሰላም፣ ቤተልሔም": {
+    "en": "Hi, Bethlehem",
+    "om": "Akkam, Beetiliheem",
+    "ti": "ሰላም፡ ቤተልሄም"
+  },
+  "ሰርዝ": {
+    "en": "Cancel",
+    "om": "Haqi",
+    "ti": "ሰርዝ"
+  },
+  "ሰኞ–ዓርብ 2:30–11:30": {
+    "en": "Mon–Fri 8:30–17:30",
+    "om": "Wiixata–Jimaata 2:30–11:30",
+    "ti": "ሰኑይ–ዓርቢ 2:30–11:30"
+  },
+  "ሰከንድ ውስጥ ይላካል": {
+    "en": "seconds until it is sent",
+    "om": "sekondii booda ni ergama",
+    "ti": "ኣብ ካልኢታት ክለኣኽ እዩ"
+  },
+  "ሰው ሰራሽ አስተውሎት ይጠቁማል፤ እርስዎ ይመርጣሉ። መልስ የሚሰጠው ሁልጊዜ የሰለጠነ ሰው ነው።": {
+    "en": "AI suggests; you choose. A trained person always replies.",
+    "om": "AI'n ni yaada; ati filatta. Deebii kan kennu yeroo hunda nama leenji'e dha.",
+    "ti": "ኣርቲፊሻል ኢንተሊጀንስ ይሕብር፤ እስኹም ትመርጹ። መልሲ ዝህብ ኩሉ ግዜ ዝሰልጠነ ሰብ እዩ።"
+  },
+  "ሲዳማ": {
+    "en": "Sidama",
+    "om": "Sidaamaa",
+    "ti": "ሲዳማ"
+  },
+  "ስህተት ካለ እዚሁ ማስተካከል ይችላሉ።": {
+    "en": "You can fix any mistakes here.",
+    "om": "Dogoggora yoo jiraate asumaan sirreessuu dandeessa.",
+    "ti": "ጌጋ እንተሎ ኣብዚ ከተስተኻኽሉ ትኽእሉ ኢኹም።"
+  },
+  "ስለ መብትዎ ስለጠየቁ፣ ሐና በቤተሰብ ሕግና በጥበቃ ትዕዛዝ የምትረዳ ጠበቃ ናት።": {
+    "en": "Because you asked about your rights: Hana is a lawyer who helps with family law and protection orders.",
+    "om": "Waa'ee mirga keetii waan gaafatteef, Hanaan abukaatoo seera maatii fi ajaja eegumsaatiin gargaartu dha.",
+    "ti": "ብዛዕባ መሰልኩም ስለ ዝሓተትኩም፡ ሓና ብሕጊ ስድራን ትእዛዝ ሓለዋን እትሕግዝ ጠበቓ እያ።"
+  },
+  "ስለ ምርቶች ይጠይቁ…": {
+    "en": "Ask about products…",
+    "om": "Waa'ee meeshaalee gaafadhu…",
+    "ti": "ብዛዕባ ፍርያት ሕተቱ…"
+  },
+  "ስለ ፎቶ ወይም ኦንላይን ጥቃት ስለጠቀሱ፣ ሜሮን በዚህ ጉዳይ የተካነች ጠበቃ ናት።": {
+    "en": "Because you mentioned photos or online abuse: Meron is a lawyer who specialises in this.",
+    "om": "Waa'ee suuraa ykn miidhaa toora interneetii waan kaafteef, Meroon abukaatoo dhimma kanaan beekamtu dha.",
+    "ti": "ብዛዕባ ስእሊ ወይ ኦንላይን ዓመጽ ስለ ዝጠቐስኩም፡ ሜሮን ኣብዚ ጉዳይ ክኢላ ጠበቓ እያ።"
+  },
+  "ስለነገሩኝ አመሰግናለሁ። ብቻዎን አይደሉም። ያሉዎትን አማራጮች ላስረዳዎት?": {
+    "en": "Thank you for telling me. You are not alone. May I explain your options?",
+    "om": "Waan natti himteef galatoomi. Ati qofaa kee miti. Filannoowwan kee siif ibsuu?",
+    "ti": "ስለ ዝነገርኩምኒ የቐንየለይ። በይንኹም ኣይኮንኩምን። ዘለኩም ኣማራጺታት ክገልጸልኩም?"
+  },
+  "ስሜታዊ": {
+    "en": "Emotional",
+    "om": "Miiraa",
+    "ti": "ስምዒታዊ"
+  },
+  "ስሜታዊ / ዛቻ": {
+    "en": "Emotional / threats",
+    "om": "Miiraa / sodaachisuu",
+    "ti": "ስምዒታዊ / ፈኸራ"
+  },
+  "ስሜቴ": {
+    "en": "My feelings",
+    "om": "Miira koo",
+    "ti": "ስምዒተይ"
+  },
+  "ስም ሳያስፈልግ": {
+    "en": "No name needed",
+    "om": "Maqaa malee",
+    "ti": "ስም ከየድለየ"
+  },
+  "ስም የለም። መለያ የለም። በዚህ ስልክ ላይ ምንም አይቀመጥም። «ውጣ»ን ወይም Esc ቁልፍን ሲጫኑ ወዲያው ወደ ሱቁ ይመለሳል።": {
+    "en": "No name. No account. Nothing is saved on this phone. Press “Exit” or the Esc key to go straight back to the shop.",
+    "om": "Maqaan hin jiru. Herregni hin jiru. Bilbila kana irratti homtuu hin olkaa'amu. “Ba'i” ykn furtuu Esc yoo tuqxe, battaluma gara suuqiitti deebita.",
+    "ti": "ስም የለን። ሕሳብ የለን። ኣብዚ ስልኪ ዋላ ሓንቲ ኣይዕቀብን። “ውጻእ” ወይ Esc ምስ ጠወቕኩም ብቕጽበት ናብ ድኳን ትምለሱ።"
+  },
+  "ስም-አልባ ድምሮች ብቻ። ምንም የግል መረጃ የለም።": {
+    "en": "Anonymous totals only. No personal data.",
+    "om": "Ida'ama maqaa malee qofa. Odeeffannoon dhuunfaa hin jiru.",
+    "ti": "ስም ዘይብሎም ድምርታት ጥራይ። ዋላ ሓንቲ ውልቃዊ ሓበሬታ የለን።"
+  },
+  "ስሞችና ስልክ ቁጥሮች በራስ-ሰር ተወግደዋል": {
+    "en": "Names and phone numbers were removed automatically",
+    "om": "Maqaafi lakkoofsi bilbilaa ofumaan haqamaniiru",
+    "ti": "ስማትን ቁጽርታት ስልክን ብኣውቶማቲክ ተኣልዮም"
+  },
+  "ስታቲስቲክስ": {
+    "en": "Statistics",
+    "om": "Istaatistiksii",
+    "ti": "ስታቲስቲክስ"
+  },
+  "ስድብ፣ ማስፈራራት": {
+    "en": "Insults, intimidation",
+    "om": "Arrabsoo, sodaachisuu",
+    "ti": "ጸርፊ፡ ምፍርራሕ"
+  },
+  "ሶማሌ": {
+    "en": "Somali",
+    "om": "Somaalee",
+    "ti": "ሶማሊ"
+  },
+  "ቀለም": {
+    "en": "Colour",
+    "om": "Halluu",
+    "ti": "ሕብሪ"
+  },
+  "ቀሚስ፣ ጉትቻ፣ ሽቶ ይፈልጉ…": {
+    "en": "Search dresses, earrings, perfume…",
+    "om": "Uffata dubartii, gurraa, shittoo barbaadi…",
+    "ti": "ቀምሽ፡ ኣልቦ፡ ሽቶ ድለዩ…"
+  },
+  "ቀሚሶች": {
+    "en": "Dresses",
+    "om": "Uffata dubartii",
+    "ti": "ቀምሻት"
+  },
+  "ቀን": {
+    "en": "Date",
+    "om": "Guyyaa",
+    "ti": "ዕለት"
+  },
+  "ቀንስ": {
+    "en": "Decrease",
+    "om": "Hir'isi",
+    "ti": "ኣጉድል"
+  },
+  "ቀጣይ": {
+    "en": "Next step",
+    "om": "Itti aansee",
+    "ti": "ዝቕጽል"
+  },
+  "ቀጥል": {
+    "en": "Continue",
+    "om": "Itti fufi",
+    "ti": "ቀጽል"
+  },
+  "ቀጥሎ ምን እንዲሆን ይፈልጋሉ?": {
+    "en": "What would you like to happen next?",
+    "om": "Itti aansee maal akka ta'u barbaadda?",
+    "ti": "ቀጺሉ እንታይ ክኸውን ትደልዩ?"
+  },
+  "ቁጥሩን ረሱት?": {
+    "en": "Forgot your number?",
+    "om": "Lakkoofsa irraanfattee?",
+    "ti": "ቁጽሪ ረሲዕኩም?"
+  },
+  "ቂርቆስ ክፍለ ከተማ": {
+    "en": "Kirkos sub-city",
+    "om": "Magaalaa xiqqaa Qirqoos",
+    "ti": "ቂርቆስ ክፍለ ከተማ"
+  },
+  "ቂርቆስ ፖሊስ ጣቢያ (ሙከራ)": {
+    "en": "Kirkos police station (demo)",
+    "om": "Buufata poolisii Qirqoos (yaalii)",
+    "ti": "ፖሊስ ጣብያ ቂርቆስ (ፈተነ)"
+  },
+  "ቅርጫት": {
+    "en": "Cart",
+    "om": "Gaagura",
+    "ti": "ዘንቢል"
+  },
+  "ቅርጫት ({n})": {
+    "en": "Cart ({n})",
+    "om": "Gaagura ({n})",
+    "ti": "ዘንቢል ({n})"
+  },
+  "ቅርጫትዎ ባዶ ነው።": {
+    "en": "Your cart is empty.",
+    "om": "Gaagurri kee duwwaa dha.",
+    "ti": "ዘንቢልኩም ባዶ እዩ።"
+  },
+  "ቅናሹ ዛሬ ማታ ያበቃል": {
+    "en": "The sale ends tonight",
+    "om": "Hir'inni gatii halkan har'aa xumurama",
+    "ti": "እቲ ቅናሽ ሎሚ ምሸት ይውዳእ"
+  },
+  "ቅናሹ የሚያበቃበት ጊዜ": {
+    "en": "Time until the sale ends",
+    "om": "Yeroo hir'inni gatii xumuramu",
+    "ti": "እቲ ቅናሽ ዝውድኣሉ ግዜ"
+  },
+  "ቅናሽ": {
+    "en": "Deals",
+    "om": "Hir'ina gatii",
+    "ti": "ቅናሽ"
+  },
+  "ቅጂውን ሰርዝ": {
+    "en": "Cancel recording",
+    "om": "Waraabbii haqi",
+    "ti": "ቅዳሕ ሰርዝ"
+  },
+  "ቅጂውን ጨርስ": {
+    "en": "Finish recording",
+    "om": "Waraabbii xumuri",
+    "ti": "ቅዳሕ ወድእ"
+  },
+  "ቆንጆ": {
+    "en": "Konjo",
+    "om": "Konjo",
+    "ti": "ቆንጆ"
+  },
+  "ቆንጆ ረዳት": {
+    "en": "Konjo assistant",
+    "om": "Gargaaraa Konjo",
+    "ti": "ሓጋዚ ቆንጆ"
+  },
+  "ቆንጆ — ፋሽን፣ ጌጣጌጥ፣ ውበት": {
+    "en": "Konjo — fashion, jewellery, beauty",
+    "om": "Konjo — faashinii, faayaa, bareedina",
+    "ti": "ቆንጆ — ፋሽን፡ ስልማት፡ ጽባቐ"
+  },
+  "በ7 ቀናት ውስጥ በነፃ መመለስ ይቻላል": {
+    "en": "Free returns within 7 days",
+    "om": "Guyyaa 7 keessatti bilisaan deebisuun ni danda'ama",
+    "ti": "ኣብ ውሽጢ 7 መዓልቲ ብነጻ ምምላስ ይከኣል"
+  },
+  "በ{place} አቅራቢያ (የሙከራ ቦታ)": {
+    "en": "Near {place} (demo location)",
+    "om": "{place} bira (iddoo yaalii)",
+    "ti": "ኣብ ጥቓ {place} (ናይ ፈተነ ቦታ)"
+  },
+  "በመላክ ላይ…": {
+    "en": "Sending…",
+    "om": "Ergaa jira…",
+    "ti": "ይለኣኽ ኣሎ…"
+  },
+  "በመቅዳት ላይ": {
+    "en": "Recording",
+    "om": "Waraabaa jira",
+    "ti": "ይቕዳሕ ኣሎ"
+  },
+  "በመቅዳት ላይ…": {
+    "en": "Recording…",
+    "om": "Waraabaa jira…",
+    "ti": "ይቕዳሕ ኣሎ…"
+  },
+  "በመክፈት ላይ…": {
+    "en": "Opening…",
+    "om": "Banaa jira…",
+    "ti": "ይኽፈት ኣሎ…"
+  },
+  "በመጻፍ ላይ…": {
+    "en": "Typing…",
+    "om": "Barreessaa jira…",
+    "ti": "ይጽሕፍ ኣሎ…"
+  },
+  "በሰው ሰራሽ አስተውሎት የተመረጠ": {
+    "en": "Chosen by AI",
+    "om": "AI'n kan filatame",
+    "ti": "ብኣርቲፊሻል ኢንተሊጀንስ ዝተመርጸ"
+  },
+  "በሰው ሰራሽ አስተውሎት የተጠቆመ። ውሳኔው የእርስዎ ነው።": {
+    "en": "Suggested by AI. The decision is yours.",
+    "om": "AI'n kan yaadame. Murtiin kan kee ti.",
+    "ti": "ብኣርቲፊሻል ኢንተሊጀንስ ዝተሓበረ። ውሳኔ ናትኩም እዩ።"
+  },
+  "በሰውነትዎ ላይ ስለደረሰው ጉዳት ስለጠቀሱ፣ ዶ/ር ሊዲያ በምስጢር የሕክምና እርዳታ ሊሰጡዎት ይችላሉ።": {
+    "en": "Because you mentioned harm to your body: Dr Lidya can give you confidential medical help.",
+    "om": "Miidhaa qaama kee irra gahe waan kaafteef, Dr Liidiyaa gargaarsa yaalaa icciitiin siif kennuu danda'u.",
+    "ti": "ኣብ ኣካልኩም ብዛዕባ ዝበጽሐ ጉድኣት ስለ ዝጠቐስኩም፡ ዶ/ር ሊድያ ብምስጢር ሕክምናዊ ሓገዝ ክህቡኹም ይኽእሉ።"
+  },
+  "በኋላ": {
+    "en": "Later",
+    "om": "Booda",
+    "ti": "ደሓር"
+  },
+  "በአቅራቢያ እርዳታ": {
+    "en": "Help nearby",
+    "om": "Gargaarsa dhihoo",
+    "ti": "ኣብ ጥቓ ሓገዝ"
+  },
+  "በአቅራቢያዎ ያሉ ቦታዎች": {
+    "en": "Places near you",
+    "om": "Iddoowwan sitti dhihoo",
+    "ti": "ኣብ ጥቓኹም ዘለዉ ቦታታት"
+  },
+  "በአቅራቢያዎ ያሉ የእርዳታ ቦታዎች": {
+    "en": "Help places near you",
+    "om": "Iddoowwan gargaarsaa sitti dhihoo",
+    "ti": "ኣብ ጥቓኹም ዘለዉ ቦታታት ሓገዝ"
+  },
+  "በአካል እርዳታ የሚሰጡ በአቅራቢያዎ ያሉ ቦታዎች፦ የአንድ ማዕከል አገልግሎት፣ ፖሊስ ጣቢያና የሕግ ድጋፍ።": {
+    "en": "Places near you that help in person: one-stop centre, police station and legal aid.",
+    "om": "Iddoowwan sitti dhihoo gargaarsa qaamaan kennan: wiirtuu tajaajila tokkoo, buufata poolisii fi deeggarsa seeraa.",
+    "ti": "ኣብ ጥቓኹም ብኣካል ሓገዝ ዝህቡ ቦታታት፦ ማእከል ሓደ-ቦታ፡ ፖሊስ ጣብያን ሕጋዊ ደገፍን።"
+  },
+  "በአካል ይሂዱ": {
+    "en": "Go in person",
+    "om": "Qaamaan deemi",
+    "ti": "ብኣካል ኪዱ"
+  },
+  "በአደጋ ደረጃ የተደረደሩ። ስሞችና ስልክ ቁጥሮች በራስ-ሰር ይወገዳሉ።": {
+    "en": "Sorted by risk level. Names and phone numbers are removed automatically.",
+    "om": "Sadarkaa balaatiin tartiibeeffaman. Maqaafi lakkoofsi bilbilaa ofumaan ni haqamu.",
+    "ti": "ብደረጃ ሓደጋ ዝተሰርዑ። ስማትን ቁጽርታት ስልክን ብኣውቶማቲክ ይእለዩ።"
+  },
+  "በእጅ የተጠለፈ የሀበሻ ቀሚስ — ልዩ ጥበብ": {
+    "en": "Hand-embroidered Habesha dress — fine craft",
+    "om": "Uffata aadaa harkaan hodhame — ogummaa addaa",
+    "ti": "ብኢድ ዝተጠልፈ ሓበሻ ቀምሽ — ፍሉይ ጥበብ"
+  },
+  "በዚህ ሳምንት": {
+    "en": "This week",
+    "om": "Torban kana",
+    "ti": "ኣብዚ ሰሙን"
+  },
+  "በዚህ ወር": {
+    "en": "This month",
+    "om": "Ji'a kana",
+    "ti": "ኣብዚ ወርሒ"
+  },
+  "በደህንነት በመላክ ላይ…": {
+    "en": "Sending securely…",
+    "om": "Nageenyaan ergaa jira…",
+    "ti": "ብውሕስነት ይለኣኽ ኣሎ…"
+  },
+  "በደህንነት ይላኩ": {
+    "en": "Send securely",
+    "om": "Nageenyaan ergi",
+    "ti": "ብውሕስነት ስደዱ"
+  },
+  "በድምፅ ይናገሩ": {
+    "en": "Speak instead",
+    "om": "Sagaleedhaan dubbadhu",
+    "ti": "ብድምጺ ተዛረቡ"
+  },
+  "በግልጽ አልተሰማም። እባክዎ እንደገና ይሞክሩ ወይም ይጻፉ።": {
+    "en": "That wasn't clear. Please try again or type.",
+    "om": "Ifatti hin dhaga'amne. Maaloo irra deebi'ii yaali ykn barreessi.",
+    "ti": "ብንጹር ኣይተሰምዐን። በጃኹም እንደገና ፈትኑ ወይ ጽሓፉ።"
+  },
+  "በግልጽ አልተሰማም። እባክዎ እንደገና ይሞክሩ፣ ይጻፉ፣ ወይም 7711 ይደውሉ።": {
+    "en": "That wasn't clear. Please try again, type, or call 7711.",
+    "om": "Ifatti hin dhaga'amne. Maaloo irra deebi'ii yaali, barreessi, ykn 7711 bilbili.",
+    "ti": "ብንጹር ኣይተሰምዐን። በጃኹም እንደገና ፈትኑ፡ ጽሓፉ፡ ወይ 7711 ደውሉ።"
+  },
+  "በጣም ያምራል! ልክ በፎቶው እንዳለ ነው። በፍጥነት ደረሰ።": {
+    "en": "Very beautiful! Exactly like the photo. Arrived fast.",
+    "om": "Baay'ee bareedaa! Akkuma suuraa irratti mul'atu. Dafee gahe.",
+    "ti": "ኣዝዩ ጽቡቕ! ልክዕ ከም ኣብ ስእሊ። ቀልጢፉ በጺሑ።"
+  },
+  "ባለቤቴ ትናንት ማታ ዳግመኛ ዛተብኝ።": {
+    "en": "My husband threatened me again last night.",
+    "om": "Abbaan manaa koo edda halkan irra deebi'ee na sodaachise.",
+    "ti": "ሰብኣየይ ትማሊ ምሸት እንደገና ፈኺሩለይ።"
+  },
+  "ቤ***ም": {
+    "en": "B***m",
+    "om": "B***m",
+    "ti": "ቤ***ም"
+  },
+  "ቤተልሔም": {
+    "en": "Bethlehem",
+    "om": "Beetiliheem",
+    "ti": "ቤተልሄም"
+  },
+  "ቤት": {
+    "en": "Home",
+    "om": "Mana",
+    "ti": "ገዛ"
+  },
+  "ቤኒሻንጉል ጉሙዝ": {
+    "en": "Benishangul-Gumuz",
+    "om": "Beenishaangul Gumuz",
+    "ti": "ቤኒሻንጉል ጉሙዝ"
+  },
+  "ቦሌ፣ አዲስ አበባ": {
+    "en": "Bole, Addis Ababa",
+    "om": "Boolee, Finfinnee",
+    "ti": "ቦሌ፡ ኣዲስ ኣበባ"
+  },
+  "ቦርሳ": {
+    "en": "Bags",
+    "om": "Korojoo",
+    "ti": "ቦርሳ"
+  },
+  "ቦታ": {
+    "en": "Place",
+    "om": "Iddoo",
+    "ti": "ቦታ"
+  },
+  "ቦታዎች": {
+    "en": "Places",
+    "om": "Iddoowwan",
+    "ti": "ቦታታት"
+  },
+  "ቦታዎን የያዘ መልእክት ለታመኑ ሰዎችዎና ለሰለጠነ ባለሙያ ይልካል። በመልእክቶችዎ ውስጥ ምንም አይታይም።": {
+    "en": "Sends a message with your location to your trusted people and a trained professional. Nothing shows in your messages.",
+    "om": "Ergaa iddoo kee qabu namoota amanattee fi ogeessa leenji'eef erga. Ergaawwan kee keessatti homtuu hin mul'atu.",
+    "ti": "ቦታኹም ዝሓዘ መልእኽቲ ናብ እሙናት ሰባትኩምን ናብ ዝሰልጠነ ክኢላን ይሰድድ። ኣብ መልእኽትታትኩም ዋላ ሓንቲ ኣይርአን።"
+  },
+  "ተላልፏል": {
+    "en": "Referred",
+    "om": "Dabarfameera",
+    "ti": "ተሰጋጊሩ"
+  },
+  "ተመለስ": {
+    "en": "Back",
+    "om": "Deebi'i",
+    "ti": "ተመለስ"
+  },
+  "ተመሳሳይ ዕቃዎች": {
+    "en": "Similar items",
+    "om": "Meeshaalee walfakkaatan",
+    "ti": "ተመሳሳሊ ኣቑሑ"
+  },
+  "ተቀድቷል": {
+    "en": "Copied",
+    "om": "Garagalfameera",
+    "ti": "ተቐዲሑ"
+  },
+  "ተወዳጅ": {
+    "en": "Popular",
+    "om": "Jaallatamaa",
+    "ti": "ፍቱው"
+  },
+  "ተወዳጆቼ": {
+    "en": "My favourites",
+    "om": "Jaallatamoo koo",
+    "ti": "ፍቱዋተይ"
+  },
+  "ተወዳጆች": {
+    "en": "Favourites",
+    "om": "Jaallatamoo",
+    "ti": "ፍቱዋት"
+  },
+  "ተዘግቷል": {
+    "en": "Closed",
+    "om": "Cufameera",
+    "ti": "ተዓጽዩ"
+  },
+  "ተጨምሯል": {
+    "en": "Added",
+    "om": "Itti dabalameera",
+    "ti": "ተወሲኹ"
+  },
+  "ታሪክ": {
+    "en": "Story",
+    "om": "Seenaa",
+    "ti": "ታሪኽ"
+  },
+  "ታሪክዎን እንደገና እንዳይናገሩ። ስምና ስልክ ቁጥር ይወገዳሉ።": {
+    "en": "So you don't have to tell your story again. Name and phone number are removed.",
+    "om": "Akka seenaa kee irra deebitee hin himneef. Maqaa fi lakkoofsi bilbilaa ni haqamu.",
+    "ti": "ታሪኽኩም ደጊምኩም ከይትነግሩ። ስምን ቁጽሪ ስልክን ይእለዩ።"
+  },
+  "ታይቷል": {
+    "en": "Reviewed",
+    "om": "Ilaalameera",
+    "ti": "ተራእዩ"
+  },
+  "ቴሌብር": {
+    "en": "telebirr",
+    "om": "telebirr",
+    "ti": "ቴሌብር"
+  },
+  "ትምህርት ቤት": {
+    "en": "School",
+    "om": "Mana barumsaa",
+    "ti": "ቤት ትምህርቲ"
+  },
+  "ትሰማ · ባለሙያ": {
+    "en": "Tisema · Staff",
+    "om": "Tisemaa · Ogeessa",
+    "ti": "ትሰማ · ክኢላ"
+  },
+  "ትንሽ ይንገሩን፤ ትክክለኛውን አማካሪ ወይም ጠበቃ እንጠቁምዎታለን።": {
+    "en": "Tell us a little; we'll suggest the right counsellor or lawyer.",
+    "om": "Xiqqoo nutti himi; gorsaa ykn abukaatoo sirrii siif yaadna.",
+    "ti": "ቁሩብ ንገሩና፤ ቅኑዕ ኣማኻሪ ወይ ጠበቓ ክንሕብረኩም ኢና።"
+  },
+  "ትክክለኛውን ሰው በመፈለግ ላይ…": {
+    "en": "Finding the right person…",
+    "om": "Nama sirrii barbaadaa jira…",
+    "ti": "ቅኑዕ ሰብ ይድለ ኣሎ…"
+  },
+  "ትክክለኛውን ሰው ፈልግ": {
+    "en": "Find the right person",
+    "om": "Nama sirrii barbaadi",
+    "ti": "ቅኑዕ ሰብ ድለ"
+  },
+  "ትዕዛዝ": {
+    "en": "Order",
+    "om": "Ajaja",
+    "ti": "ትእዛዝ"
+  },
+  "ትዕዛዝ ቁጥር #KJ-20418 · በ1–3 ቀናት ውስጥ ይደርሳል። ሲደርስ ይከፍላሉ።": {
+    "en": "Order #KJ-20418 · arrives in 1–3 days. You pay on delivery.",
+    "om": "Ajaja #KJ-20418 · guyyaa 1–3 keessatti gaha. Yeroo gahu kaffalta.",
+    "ti": "ትእዛዝ #KJ-20418 · ኣብ 1–3 መዓልቲ ይበጽሕ። ምስ በጽሐ ትኸፍሉ።"
+  },
+  "ትዕዛዝ ያስገቡ": {
+    "en": "Place order",
+    "om": "Ajaja galchi",
+    "ti": "ትእዛዝ ኣእትዉ"
+  },
+  "ትዕዛዝዎ ተቀብለናል!": {
+    "en": "We've received your order!",
+    "om": "Ajaja kee fudhanneerra!",
+    "ti": "ትእዛዝኩም ተቐቢልናዮ!"
+  },
+  "ትዕዛዞቼ": {
+    "en": "My orders",
+    "om": "Ajajawwan koo",
+    "ti": "ትእዛዛተይ"
+  },
+  "ትዕዛዞች": {
+    "en": "Orders",
+    "om": "Ajajawwan",
+    "ti": "ትእዛዛት"
+  },
+  "ትዕዛዞችዎንና የተቀመጡ ካርዶችዎን ለማየት የይለፍ ቁጥርዎን ያስገቡ": {
+    "en": "Enter your passcode to see your orders and saved cards",
+    "om": "Ajajawwan kee fi kaardii olkaa'amte ilaaluuf lakkoofsa icciitii galchi",
+    "ti": "ትእዛዛትኩምን ዝተዓቀቡ ካርድታትኩምን ንምርኣይ ምስጢራዊ ቁጽሪ ኣእትዉ"
+  },
+  "ትዕግስት ኃይሌ": {
+    "en": "Tigist Haile",
+    "om": "Tigist Hayilee",
+    "ti": "ትዕግስቲ ሃይለ"
+  },
+  "ትግራይ": {
+    "en": "Tigray",
+    "om": "Tigiraay",
+    "ti": "ትግራይ"
+  },
+  "ትግርኛ": {
+    "en": "Tigrinya",
+    "om": "Afaan Tigiraay",
+    "ti": "ትግርኛ"
+  },
+  "ነጠላ በሀበሻ ጥለት": {
+    "en": "Netela with Habesha pattern",
+    "om": "Nashalaa akaakuu aadaa",
+    "ti": "ነጸላ ብሓበሻ ጥልፊ"
+  },
+  "ነጥቦች": {
+    "en": "Points",
+    "om": "Qabxii",
+    "ti": "ነጥብታት"
+  },
+  "ነፃ": {
+    "en": "Free",
+    "om": "Bilisa",
+    "ti": "ነጻ"
+  },
+  "ነፃ መስመር 7711": {
+    "en": "Free line 7711",
+    "om": "Sarara bilisaa 7711",
+    "ti": "ነጻ መስመር 7711"
+  },
+  "ነፃ ማድረሻ": {
+    "en": "Free delivery",
+    "om": "Geejjiba bilisaa",
+    "ti": "ነጻ ምብጻሕ"
+  },
+  "ነፃ የሕግ ምክርና የጥበቃ ትዕዛዝ": {
+    "en": "Free legal advice and protection orders",
+    "om": "Gorsa seeraa bilisaa fi ajaja eegumsaa",
+    "ti": "ነጻ ሕጋዊ ምኽርን ትእዛዝ ሓለዋን"
+  },
+  "ንዑስ ድምር": {
+    "en": "Subtotal",
+    "om": "Ida'ama xiqqaa",
+    "ti": "ንኡስ ድምር"
+  },
+  "አሁን ለእርስዎ ደህና የሆነውን ይምረጡ": {
+    "en": "Choose what is safe for you right now",
+    "om": "Waan amma siif nagaa ta'e filadhu",
+    "ti": "ሕጂ ንዓኹም ውሑስ ዝኾነ ምረጹ"
+  },
+  "አሁን አደጋ ላይ ሊሆኑ ይችላሉ።": {
+    "en": "You may be in danger right now.",
+    "om": "Amma balaa keessa jiraachuu dandeessa.",
+    "ti": "ሕጂ ኣብ ሓደጋ ክትኮኑ ትኽእሉ ኢኹም።"
+  },
+  "አሁን አደጋ ላይ ሊሆኑ ይችላሉ። እባክዎ 991 ወይም 7711 ይደውሉ፣ ወይም ጸጥ ያለ ማንቂያ ይላኩ።": {
+    "en": "You may be in danger right now. Please call 991 or 7711, or send a silent alert.",
+    "om": "Amma balaa keessa jiraachuu dandeessa. Maaloo 991 ykn 7711 bilbili, ykn akeekkachiisa callisaa ergi.",
+    "ti": "ሕጂ ኣብ ሓደጋ ክትኮኑ ትኽእሉ ኢኹም። በጃኹም 991 ወይ 7711 ደውሉ፡ ወይ ስቕ ዝበለ መጠንቀቕታ ስደዱ።"
+  },
+  "አሁን ከሰው ጋር ይነጋገሩ": {
+    "en": "Talk to someone now",
+    "om": "Amma nama wajjin haasa'i",
+    "ti": "ሕጂ ምስ ሰብ ተዘራረቡ"
+  },
+  "አሁን ይግዙ": {
+    "en": "Buy now",
+    "om": "Amma bitadhu",
+    "ti": "ሕጂ ዕደጉ"
+  },
+  "አሁንም እየቀጠለ ነው": {
+    "en": "It is still going on",
+    "om": "Ammallee itti fufaa jira",
+    "ti": "ሕጂ'ውን ይቕጽል ኣሎ"
+  },
+  "አማራ": {
+    "en": "Amhara",
+    "om": "Amaaraa",
+    "ti": "ኣምሓራ"
+  },
+  "አማርኛ": {
+    "en": "Amharic",
+    "om": "Afaan Amaaraa",
+    "ti": "ኣምሓርኛ"
+  },
+  "አማካሪ ወይም ጠበቃ በዚህ መተግበሪያ ይመልሳል": {
+    "en": "A counsellor or lawyer replies in this app",
+    "om": "Gorsaan ykn abukaatoon appii kana keessatti deebisa",
+    "ti": "ኣማኻሪ ወይ ጠበቓ ኣብዚ ኣፕ ይምልስ"
+  },
+  "አማካይ የመጀመሪያ ምላሽ": {
+    "en": "Average first reply",
+    "om": "Giddugaleessa deebii jalqabaa",
+    "ti": "ማእከላይ ቀዳማይ መልሲ"
+  },
+  "አራዳ ክፍለ ከተማ": {
+    "en": "Arada sub-city",
+    "om": "Magaalaa xiqqaa Aradaa",
+    "ti": "ኣራዳ ክፍለ ከተማ"
+  },
+  "አስተላልፍ ለ": {
+    "en": "Refer to",
+    "om": "Dabarsi gara",
+    "ti": "ኣሰጋግር ናብ"
+  },
+  "አስተካክል": {
+    "en": "Edit",
+    "om": "Sirreessi",
+    "ti": "ኣስተኻኽል"
+  },
+  "አስቸኳይ": {
+    "en": "Urgent",
+    "om": "Ariifachiisaa",
+    "ti": "ህጹጽ"
+  },
+  "አስቸኳይ እርዳታ": {
+    "en": "Urgent help",
+    "om": "Gargaarsa ariifachiisaa",
+    "ti": "ህጹጽ ሓገዝ"
+  },
+  "አቅጣጫ": {
+    "en": "Directions",
+    "om": "Kallattii",
+    "ti": "ኣንፈት"
+  },
+  "አካላዊ": {
+    "en": "Physical",
+    "om": "Qaama",
+    "ti": "ኣካላዊ"
+  },
+  "አካላዊ፣ ዛቻ": {
+    "en": "Physical, threats",
+    "om": "Qaama, sodaachisuu",
+    "ti": "ኣካላዊ፡ ፈኸራ"
+  },
+  "አዎ፣ እህቴ ቤት ነኝ።": {
+    "en": "Yes, I'm at my sister's house.",
+    "om": "Eeyyee, mana obboleettii kootii jira.",
+    "ti": "እወ፡ ኣብ ገዛ ሓፍተይ እየ ዘለኹ።"
+  },
+  "አደጋ": {
+    "en": "Risk",
+    "om": "Balaa",
+    "ti": "ሓደጋ"
+  },
+  "አደጋ ላይ ከሆኑ 991 ይደውሉ።": {
+    "en": "If you are in danger, call 991.",
+    "om": "Yoo balaa keessa jirte, 991 bilbili.",
+    "ti": "ኣብ ሓደጋ እንተሊኹም 991 ደውሉ።"
+  },
+  "አዲስ": {
+    "en": "New",
+    "om": "Haaraa",
+    "ti": "ሓድሽ"
+  },
+  "አዲስ መልሶችን በኮድዎ ይመልከቱ": {
+    "en": "See new replies with your code",
+    "om": "Deebii haaraa koodii keetiin ilaali",
+    "ti": "ሓደስቲ መልስታት ብኮድኩም ርኣዩ"
+  },
+  "አዲስ ስብስብ": {
+    "en": "New collection",
+    "om": "Walitti qabama haaraa",
+    "ti": "ሓድሽ ስብስብ"
+  },
+  "አዲስ አበባ": {
+    "en": "Addis Ababa",
+    "om": "Finfinnee",
+    "ti": "ኣዲስ ኣበባ"
+  },
+  "አድራሻው በስልክ ይነገራል": {
+    "en": "Address given by phone",
+    "om": "Teessoon bilbilaan himama",
+    "ti": "ኣድራሻ ብስልኪ ይንገር"
+  },
+  "አድራሻዎቼ": {
+    "en": "My addresses",
+    "om": "Teessoo koo",
+    "ti": "ኣድራሻታተይ"
+  },
+  "አጥፋ": {
+    "en": "Delete",
+    "om": "Haqi",
+    "ti": "ደምስስ"
+  },
+  "አጭር ማጠቃለያ ለ{name} ይጋራ?": {
+    "en": "Share a short summary with {name}?",
+    "om": "Cuunfaa gabaabaa {name} waliin qooduu?",
+    "ti": "ሓጺር ጽማቝ ምስ {name} ይኽፈል?"
+  },
+  "አፋር": {
+    "en": "Afar",
+    "om": "Affaar",
+    "ti": "ዓፋር"
+  },
+  "አፋን ኦሮሞ": {
+    "en": "Afaan Oromoo",
+    "om": "Afaan Oromoo",
+    "ti": "ኦሮምኛ"
+  },
+  "ኢሜይል": {
+    "en": "Email",
+    "om": "Imeelii",
+    "ti": "ኢመይል"
+  },
+  "ኢኮኖሚያዊ": {
+    "en": "Economic",
+    "om": "Diinagdee",
+    "ti": "ቁጠባዊ"
+  },
+  "ኤሊዳ": {
+    "en": "ELIDA",
+    "om": "ELIDA",
+    "ti": "ኤሊዳ"
+  },
+  "ኤሊዳ 9043": {
+    "en": "ELIDA 9043",
+    "om": "ELIDA 9043",
+    "ti": "ኤሊዳ 9043"
+  },
+  "ኤምኤስአይ 8844": {
+    "en": "MSI 8844",
+    "om": "MSI 8844",
+    "ti": "ኤምኤስኣይ 8844"
+  },
+  "ኤምኤስአይ ኢትዮጵያ": {
+    "en": "MSI Ethiopia",
+    "om": "MSI Itoophiyaa",
+    "ti": "ኤምኤስኣይ ኢትዮጵያ"
+  },
+  "እስከ 50% ቅናሽ": {
+    "en": "Up to 50% off",
+    "om": "Hanga 50% hir'ina",
+    "ti": "ክሳብ 50% ቅናሽ"
+  },
+  "እስከ 50% ቅናሽ\nበሀበሻ ልብሶች": {
+    "en": "Up to 50% off\nHabesha wear",
+    "om": "Hanga 50% hir'ina\nuffata aadaa irratti",
+    "ti": "ክሳብ 50% ቅናሽ\nኣብ ሓበሻ ክዳውንቲ"
+  },
+  "እናመሰግናለን። ሐና እባላለሁ፣ ጠበቃ ነኝ። መብትዎን ላስረዳዎትና የጥበቃ ትዕዛዝ እንዲያገኙ ልረዳዎት እችላለሁ። ለመነጋገር ደህና የሆነ ሰዓት መቼ ነው?": {
+    "en": "Thank you. I'm Hana, a lawyer. I can explain your rights and help you get a protection order. When is a safe time to talk?",
+    "om": "Galatoomaa. Maqaan koo Hanaa dha, abukaatoo dha. Mirga kee siif ibsuu fi ajaja eegumsaa akka argattu si gargaaruu nan danda'a. Yeroon haasa'uuf nagaa ta'e yoomi?",
+    "ti": "የቐንየልና። ሓና እበሃል፡ ጠበቓ እየ። መሰልኩም ክገልጸልኩምን ትእዛዝ ሓለዋ ክትረኽቡ ክሕግዘኩምን እኽእል እየ። ንምዝርራብ ውሑስ ዝኾነ ሰዓት መዓስ እዩ?"
+  },
+  "እኔ": {
+    "en": "Me",
+    "om": "Ana",
+    "ti": "ኣነ"
+  },
+  "እንኳን ደህና መጡ": {
+    "en": "Welcome",
+    "om": "Baga nagaan dhuftan",
+    "ti": "እንቋዕ ብደሓን መጻእኩም"
+  },
+  "እንደገና": {
+    "en": "Again",
+    "om": "Irra deebi'i",
+    "ti": "እንደገና"
+  },
+  "እንደገና ሞክር": {
+    "en": "Try again",
+    "om": "Irra deebi'ii yaali",
+    "ti": "እንደገና ፈትን"
+  },
+  "እንግሊዝኛ": {
+    "en": "English",
+    "om": "Afaan Ingiliffaa",
+    "ti": "እንግሊዝኛ"
+  },
+  "እዚህ ይጻፉ…": {
+    "en": "Write here…",
+    "om": "Asitti barreessi…",
+    "ti": "ኣብዚ ጽሓፉ…"
+  },
+  "እዚህ ደህንነትዎ የተጠበቀ ነው። የሚፈልጉትን ይምረጡ — በማንኛውም ጊዜ ማቆም ይችላሉ።": {
+    "en": "You are safe here. Choose what you need — you can stop at any time.",
+    "om": "Asitti nageenyi kee eegamaa dha. Waan barbaaddu filadhu — yeroo kamiyyuu dhaabuu dandeessa.",
+    "ti": "ኣብዚ ድሕንነትኩም ዝተሓለወ እዩ። ዝደለኹምዎ ምረጹ — ኣብ ዝኾነ ግዜ ከተቋርጹ ትኽእሉ ኢኹም።"
+  },
+  "እገዛ": {
+    "en": "Help",
+    "om": "Gargaarsa",
+    "ti": "ሓገዝ"
+  },
+  "ኦሮሚያ": {
+    "en": "Oromia",
+    "om": "Oromiyaa",
+    "ti": "ኦሮምያ"
+  },
+  "ኦንላይን": {
+    "en": "Online",
+    "om": "Toora interneetii",
+    "ti": "ኦንላይን"
+  },
+  "ከ2,000 ብር በላይ\nበአዲስ አበባ": {
+    "en": "Over 2,000 birr\nin Addis Ababa",
+    "om": "Birrii 2,000 ol\nFinfinnee keessatti",
+    "ti": "ልዕሊ 2,000 ብር\nኣብ ኣዲስ ኣበባ"
+  },
+  "ከ2,000 ብር በላይ · በ1–3 ቀናት": {
+    "en": "over 2,000 birr · in 1–3 days",
+    "om": "Birrii 2,000 ol · guyyaa 1–3 keessatti",
+    "ti": "ልዕሊ 2,000 ብር · ኣብ 1–3 መዓልቲ"
+  },
+  "ከመላኩ በፊት በስልክዎ ላይ ይመሰጠራል። ስምዎ በፍጹም አይጠየቅም።": {
+    "en": "It is encrypted on your phone before sending. Your name is never asked.",
+    "om": "Osoo hin ergamin dura bilbila kee irratti icciitiin eegama. Maqaan kee gonkumaa hin gaafatamu.",
+    "ti": "ቅድሚ ምልኣኹ ኣብ ስልክኹም ይምስጠር። ስምኩም ፈጺሙ ኣይሕተትን።"
+  },
+  "ከሰው ጋር ይነጋገሩ": {
+    "en": "Talk to someone",
+    "om": "Nama wajjin haasa'i",
+    "ti": "ምስ ሰብ ተዘራረቡ"
+  },
+  "ከአማካሪ ወይም ከጠበቃ ጋር": {
+    "en": "With a counsellor or lawyer",
+    "om": "Gorsaa ykn abukaatoo wajjin",
+    "ti": "ምስ ኣማኻሪ ወይ ጠበቓ"
+  },
+  "ከአንድ ሰው ጋር መነጋገር እፈልጋለሁ": {
+    "en": "I want to talk to someone",
+    "om": "Nama tokko wajjin haasa'uun barbaada",
+    "ti": "ምስ ሓደ ሰብ ክዛረብ እደሊ"
+  },
+  "ከዚያ በፊት": {
+    "en": "Before that",
+    "om": "Sana dura",
+    "ti": "ቅድሚኡ"
+  },
+  "ከፈለጉ ይጻፉ… ለምሳሌ፦ «ባለቤቴ ያስፈራራኛል፣ መብቴን ማወቅ እፈልጋለሁ»": {
+    "en": "Write if you want… e.g. “My husband threatens me; I want to know my rights”",
+    "om": "Yoo barbaadde barreessi… fkn “Abbaan manaa koo na sodaachisa; mirga koo beekuun barbaada”",
+    "ti": "እንተደሊኹም ጽሓፉ… ንኣብነት “ሰብኣየይ የፈራርሓኒ፡ መሰለይ ክፈልጥ እደሊ”"
+  },
+  "ከፍተኛ": {
+    "en": "High",
+    "om": "Olaanaa",
+    "ti": "ልዑል"
+  },
+  "ከፍተኛ {n} ሰ": {
+    "en": "max {n} s",
+    "om": "ol'aanaa sek {n}",
+    "ti": "ዝለዓለ {n} ካ"
+  },
+  "ከፍተኛ ተረከዝ ጫማ — ጥቁር ቬልቬት": {
+    "en": "High heels — black velvet",
+    "om": "Kophee kotte dheeraa — veelveetii gurraacha",
+    "ti": "ነዊሕ ተረኽዝ ጫማ — ጸሊም ቨልቨት"
+  },
+  "ከፍተኛ አደጋ": {
+    "en": "High risk",
+    "om": "Balaa olaanaa",
+    "ti": "ልዑል ሓደጋ"
+  },
+  "ኩፖኖች": {
+    "en": "Coupons",
+    "om": "Kuupoonii",
+    "ti": "ኩፖናት"
+  },
+  "ክልል": {
+    "en": "Region",
+    "om": "Naannoo",
+    "ti": "ክልል"
+  },
+  "ክፈት": {
+    "en": "Open",
+    "om": "Bani",
+    "ti": "ክፈት"
+  },
+  "ክፍት ከፍተኛ አደጋ": {
+    "en": "Open high risk",
+    "om": "Balaa olaanaa banaa",
+    "ti": "ክፉት ልዑል ሓደጋ"
+  },
+  "ክፍያ ሲደርስ · ቴሌብር · ሲቢኢ ብር": {
+    "en": "Pay on delivery · telebirr · CBE Birr",
+    "om": "Yeroo gahu kaffaltii · telebirr · CBE Birr",
+    "ti": "ክፍሊት ምስ በጽሐ · ቴሌብር · ሲቢኢ ብር"
+  },
+  "ኮዱን ቅዳ": {
+    "en": "Copy the code",
+    "om": "Koodii garagalchi",
+    "ti": "ኮድ ቅዳሕ"
+  },
+  "ኮድ": {
+    "en": "Code",
+    "om": "Koodii",
+    "ti": "ኮድ"
+  },
+  "ኮድ አለኝ": {
+    "en": "I have a code",
+    "om": "Koodii qaba",
+    "ti": "ኮድ ኣለኒ"
+  },
+  "ኮድዎን ያስገቡ": {
+    "en": "Enter your code",
+    "om": "Koodii kee galchi",
+    "ti": "ኮድኩም ኣእትዉ"
+  },
+  "ወደ ቅርጫት": {
+    "en": "Add to cart",
+    "om": "Gaagura keessa galchi",
+    "ti": "ናብ ዘንቢል"
+  },
+  "ወደ ተወዳጆች": {
+    "en": "Add to favourites",
+    "om": "Jaallatamoo keessa galchi",
+    "ti": "ናብ ፍቱዋት"
+  },
+  "ወደ ካርታ ቀጥል": {
+    "en": "Continue to map",
+    "om": "Gara kaartaatti itti fufi",
+    "ti": "ናብ ካርታ ቀጽል"
+  },
+  "ወደ ፖሊስ ወይም የሕግ ድጋፍ እንዲተላለፍ": {
+    "en": "Passed on to police or legal aid",
+    "om": "Poolisii ykn deeggarsa seeraatti akka dabarfamu",
+    "ti": "ናብ ፖሊስ ወይ ሕጋዊ ደገፍ ክሰጋገር"
+  },
+  "ዋና ምናሌ": {
+    "en": "Main menu",
+    "om": "Baafata ijoo",
+    "ti": "ቀንዲ ዝርዝር"
+  },
+  "ውበት": {
+    "en": "Beauty",
+    "om": "Bareedina",
+    "ti": "ጽባቐ"
+  },
+  "ውይይቴን ቀጥል": {
+    "en": "Continue my chat",
+    "om": "Haasaa koo itti fufi",
+    "ti": "ዕላለይ ቀጽል"
+  },
+  "ውይይት ጀምር": {
+    "en": "Start chat",
+    "om": "Haasaa jalqabi",
+    "ti": "ዕላል ጀምር"
+  },
+  "ውጣ": {
+    "en": "Exit",
+    "om": "Ba'i",
+    "ti": "ውጻእ"
+  },
+  "ዛሬ": {
+    "en": "Today",
+    "om": "Har'a",
+    "ti": "ሎሚ"
+  },
+  "ዝለል — ማንኛውንም አማካሪ አሳየኝ": {
+    "en": "Skip — show me any counsellor",
+    "om": "Darbi — gorsaa kamiyyuu natti agarsiisi",
+    "ti": "ሕለፍ — ዝኾነ ኣማኻሪ ኣርእየኒ"
+  },
+  "ዝቅተኛ": {
+    "en": "Low",
+    "om": "Gadi aanaa",
+    "ti": "ትሑት"
+  },
+  "ዝጋ": {
+    "en": "Close",
+    "om": "Cufi",
+    "ti": "ዕጸው"
+  },
+  "የሐር ሸሚዝ — ለቢሮና ለቀን": {
+    "en": "Silk blouse — for office and day",
+    "om": "Shamiizii hariiraa — waajjiraa fi guyyaaf",
+    "ti": "ናይ ሓሪር ሸሚዝ — ንቤት ጽሕፈትን ንመዓልትን"
+  },
+  "የሕገወጥ ዝውውር መስመር": {
+    "en": "Trafficking hotline",
+    "om": "Sarara daldala namaa",
+    "ti": "መስመር ዘይሕጋዊ ዝውውር"
+  },
+  "የሕግ ድጋፍ": {
+    "en": "Legal aid",
+    "om": "Deeggarsa seeraa",
+    "ti": "ሕጋዊ ደገፍ"
+  },
+  "የመጠን መመሪያ": {
+    "en": "Size guide",
+    "om": "Qajeelfama hammaa",
+    "ti": "መምርሒ መጠን"
+  },
+  "የሙከራ መረጃ — ልብ ወለድ": {
+    "en": "Demo data — fictional",
+    "om": "Odeeffannoo yaalii — kan uumame",
+    "ti": "ናይ ፈተነ ሓበሬታ — ልብ ወለድ"
+  },
+  "የሙከራ ዝርዝር። ከመጀመሩ በፊት እያንዳንዱ ቦታ ከአጋሮች ጋር ይረጋገጣል።": {
+    "en": "Demo list. Every place will be verified with partners before launch.",
+    "om": "Tarree yaalii. Osoo hin jalqabin dura iddoon hundi michoota wajjin ni mirkanaa'a.",
+    "ti": "ናይ ፈተነ ዝርዝር። ቅድሚ ምጅማሩ ነፍሲ ወከፍ ቦታ ምስ መሻርኽቲ ክረጋገጽ እዩ።"
+  },
+  "የሚመለከተውን ሁሉ ይምረጡ።": {
+    "en": "Choose all that apply.",
+    "om": "Kan ilaallatu hunda filadhu.",
+    "ti": "ዝምልከቶ ኩሉ ምረጹ።"
+  },
+  "የምሽት ሳቲን ቀሚስ — ለሠርግና ለግብዣ": {
+    "en": "Satin evening dress — for weddings and parties",
+    "om": "Uffata galgalaa saatinii — cidhaa fi affeerraaf",
+    "ti": "ናይ ምሸት ሳቲን ቀምሽ — ንመርዓን ዕድመን"
+  },
+  "የምሽት ቀሚሶች\nለሠርግ ወቅት": {
+    "en": "Evening dresses\nfor wedding season",
+    "om": "Uffata galgalaa\nyeroo cidhaatiif",
+    "ti": "ናይ ምሸት ቀምሻት\nንግዜ መርዓ"
+  },
+  "የሠርግ ሀበሻ ቀሚስ — ወርቃማ ጥልፍ": {
+    "en": "Habesha wedding dress — gold embroidery",
+    "om": "Uffata cidhaa aadaa — hodhaa warqee",
+    "ti": "ናይ መርዓ ሓበሻ ቀምሽ — ወርቃዊ ጥልፊ"
+  },
+  "የሥነ-ልቦና ባለሙያ": {
+    "en": "Psychologist",
+    "om": "Ogeessa xiinsammuu",
+    "ti": "ክኢላ ስነ-ኣእምሮ"
+  },
+  "የሥነ-ተዋልዶ ጤና": {
+    "en": "Reproductive health",
+    "om": "Fayyaa wal-hormaataa",
+    "ti": "ጥዕና ስነ-ተዋልዶ"
+  },
+  "የሰው ሰራሽ አስተውሎት ማጠቃለያ፦": {
+    "en": "AI summary:",
+    "om": "Cuunfaa AI:",
+    "ti": "ጽማቝ ኣርቲፊሻል ኢንተሊጀንስ፦"
+  },
+  "የሴቶች መጠለያ (ሙከራ)": {
+    "en": "Women's shelter (demo)",
+    "om": "Iddoo boqonnaa dubartootaa (yaalii)",
+    "ti": "መዕቆቢ ደቂ ኣንስትዮ (ፈተነ)"
+  },
+  "የሴቶች የሕግ ድጋፍ": {
+    "en": "Women's legal aid",
+    "om": "Deeggarsa seeraa dubartootaa",
+    "ti": "ሕጋዊ ደገፍ ደቂ ኣንስትዮ"
+  },
+  "የሴቶች የሕግ ድጋፍ ማኅበር (ሙከራ)": {
+    "en": "Women's legal aid association (demo)",
+    "om": "Waldaa deeggarsa seeraa dubartootaa (yaalii)",
+    "ti": "ማሕበር ሕጋዊ ደገፍ ደቂ ኣንስትዮ (ፈተነ)"
+  },
+  "የሴቶች የሕግ ድጋፍ ቢሮ (ሙከራ)": {
+    "en": "Women's legal aid office (demo)",
+    "om": "Waajjira deeggarsa seeraa dubartootaa (yaalii)",
+    "ti": "ቤት ጽሕፈት ሕጋዊ ደገፍ ደቂ ኣንስትዮ (ፈተነ)"
+  },
+  "የስሜት ቁስልና የሥነ-ልቦና ድጋፍ": {
+    "en": "Trauma and psychological support",
+    "om": "Madaa miiraa fi deeggarsa xiinsammuu",
+    "ti": "ስምዒታዊ ቁስልን ስነ-ኣእምሮኣዊ ደገፍን"
+  },
+  "የቆዳ የእጅ ቦርሳ — ሚኒ": {
+    "en": "Leather handbag — mini",
+    "om": "Korojoo harkaa gogaa — xiqqaa",
+    "ti": "ናይ ቆርበት ቦርሳ ኢድ — ንእሽቶ"
+  },
+  "የበዓል ቅናሽ": {
+    "en": "Holiday sale",
+    "om": "Hir'ina ayyaanaa",
+    "ti": "ናይ በዓል ቅናሽ"
+  },
+  "የባለሙያ መግቢያ": {
+    "en": "Caseworker sign in",
+    "om": "Seensa ogeessaa",
+    "ti": "መእተዊ ክኢላ"
+  },
+  "የቤተሰብ ሕግ፣ የጥበቃ ትዕዛዝ": {
+    "en": "Family law, protection orders",
+    "om": "Seera maatii, ajaja eegumsaa",
+    "ti": "ሕጊ ስድራ፡ ትእዛዝ ሓለዋ"
+  },
+  "የተላለፉ": {
+    "en": "Referred",
+    "om": "Kan dabarfaman",
+    "ti": "ዝተሰጋገሩ"
+  },
+  "የተሰማው ጽሑፍ": {
+    "en": "Heard text",
+    "om": "Barreeffama dhaga'ame",
+    "ti": "ዝተሰምዐ ጽሑፍ"
+  },
+  "የተሳሳተ ቁጥር። እንደገና ይሞክሩ።": {
+    "en": "Wrong number. Try again.",
+    "om": "Lakkoofsa dogoggoraa. Irra deebi'ii yaali.",
+    "ti": "ጌጋ ቁጽሪ። እንደገና ፈትኑ።"
+  },
+  "የተሸበሸበ ሚዲ ጉርድ ቀሚስ": {
+    "en": "Pleated midi skirt",
+    "om": "Sharraa midii walitti qabame",
+    "ti": "ዝተሸብሸበ ሚዲ ጉርድ ቀምሽ"
+  },
+  "የታመኑ ሰዎች (ለሙከራ)፦ እህቴ · ጓደኛዬ ቤተልሔም": {
+    "en": "Trusted people (demo): my sister · my friend Bethlehem",
+    "om": "Namoota amanaman (yaalii): obboleettii koo · michuu koo Beetiliheem",
+    "ti": "እሙናት ሰባት (ንፈተነ)፦ ሓፍተይ · ዓርከይ ቤተልሄም"
+  },
+  "የት": {
+    "en": "Where",
+    "om": "Eessa",
+    "ti": "ኣበይ"
+  },
+  "የት መሄድ እችላለሁ?": {
+    "en": "Where can I go?",
+    "om": "Eessa deemuu danda'a?",
+    "ti": "ናበይ ክኸይድ እኽእል?"
+  },
+  "የት ተከሰተ?": {
+    "en": "Where did it happen?",
+    "om": "Eessatti ta'e?",
+    "ti": "ኣበይ ኣጋጠመ?"
+  },
+  "የአልማዝ መሰል ቀለበት": {
+    "en": "Diamond-like ring",
+    "om": "Qubeelaa almaaza fakkaatu",
+    "ti": "ኣልማዝ ዝመስል ቀለበት"
+  },
+  "የአበባ ማክሲ ቀሚስ — ለበጋ": {
+    "en": "Floral maxi dress — for summer",
+    "om": "Uffata dheeraa abaaboo — bonaaf",
+    "ti": "ናይ ዕምባባ ማክሲ ቀምሽ — ንሓጋይ"
+  },
+  "የአንድ ማዕከል አገልግሎት": {
+    "en": "One-stop centre",
+    "om": "Wiirtuu tajaajila tokkoo",
+    "ti": "ማእከል ሓደ-ቦታ ኣገልግሎት"
+  },
+  "የአንድ ማዕከል አገልግሎት (ሙከራ)": {
+    "en": "One-stop centre (demo)",
+    "om": "Wiirtuu tajaajila tokkoo (yaalii)",
+    "ti": "ማእከል ሓደ-ቦታ (ፈተነ)"
+  },
+  "የአንድ ማዕከል አገልግሎት — ልደታ (ሙከራ)": {
+    "en": "One-stop centre — Lideta (demo)",
+    "om": "Wiirtuu tajaajila tokkoo — Lideetaa (yaalii)",
+    "ti": "ማእከል ሓደ-ቦታ — ልደታ (ፈተነ)"
+  },
+  "የአንገት ሐብል ከአልማዝ መሰል ድንጋይ": {
+    "en": "Necklace with diamond-like stone",
+    "om": "Callee morma dhagaa almaaza fakkaatu wajjin",
+    "ti": "ናይ ክሳድ መቑጸርቲ ምስ ኣልማዝ ዝመስል እምኒ"
+  },
+  "የእኔ መለያ": {
+    "en": "My account",
+    "om": "Herrega koo",
+    "ti": "ሕሳበይ"
+  },
+  "የእኔ ጉዳይ": {
+    "en": "My case",
+    "om": "Dhimma koo",
+    "ti": "ጉዳየይ"
+  },
+  "የኦንላይን ማስፈራሪያ": {
+    "en": "Online threats",
+    "om": "Sodaachisa toora interneetii",
+    "ti": "ኦንላይን ፈኸራ"
+  },
+  "የኦንላይን ትንኮሳ": {
+    "en": "Online harassment",
+    "om": "Dararaa toora interneetii",
+    "ti": "ኦንላይን ምትንካፍ"
+  },
+  "የኦንላይን ጥቃት፣ የፎቶ ማስፈራሪያ": {
+    "en": "Online abuse, photo threats",
+    "om": "Miidhaa toora interneetii, sodaachisa suuraa",
+    "ti": "ኦንላይን ዓመጽ፡ ፈኸራ ብስእሊ"
+  },
+  "የከተማ ሆስፒታል — ድንገተኛ (ሙከራ)": {
+    "en": "City hospital — emergency (demo)",
+    "om": "Hospitaala magaalaa — tasaa (yaalii)",
+    "ti": "ሆስፒታል ከተማ — ህጹጽ (ፈተነ)"
+  },
+  "የክብ ወርቅ ጉትቻ — ትልቅ": {
+    "en": "Gold hoop earrings — large",
+    "om": "Faaya gurraa warqee geengoo — guddaa",
+    "ti": "ክቡብ ናይ ወርቂ ኣልቦ — ዓቢ"
+  },
+  "የክፍያ ዘዴዎች": {
+    "en": "Payment methods",
+    "om": "Malawwan kaffaltii",
+    "ti": "ኣገባባት ክፍሊት"
+  },
+  "የወርቅ አባል · 340 ነጥቦች": {
+    "en": "Gold member · 340 points",
+    "om": "Miseensa warqee · qabxii 340",
+    "ti": "ናይ ወርቂ ኣባል · 340 ነጥብታት"
+  },
+  "የወርቅ ጠብታ ጉትቻ ከቀይ ዕንቁ ጋር": {
+    "en": "Gold drop earrings with red gem",
+    "om": "Faaya gurraa warqee dhagaa diimaa wajjin",
+    "ti": "ናይ ወርቂ ጠብታ ኣልቦ ምስ ቀይሕ ዕንቊ"
+  },
+  "የዛሬ ቅናሾች": {
+    "en": "Today's deals",
+    "om": "Hir'ina gatii har'aa",
+    "ti": "ናይ ሎሚ ቅናሻት"
+  },
+  "የይለፍ ቃል": {
+    "en": "Password",
+    "om": "Jecha icciitii",
+    "ti": "ቃል ምሕላፍ"
+  },
+  "የደንበኞች አስተያየት": {
+    "en": "Customer reviews",
+    "om": "Yaada maamiltootaa",
+    "ti": "ርእይቶ ዓማዊል"
+  },
+  "የድምፅ መልእክት · 0:12": {
+    "en": "Voice message · 0:12",
+    "om": "Ergaa sagalee · 0:12",
+    "ti": "ናይ ድምጺ መልእኽቲ · 0:12"
+  },
+  "የድምፅ መልእክት ቅዳ": {
+    "en": "Record a voice message",
+    "om": "Ergaa sagalee waraabi",
+    "ti": "ናይ ድምጺ መልእኽቲ ቅዳሕ"
+  },
+  "የድጋፍ መመሪያ · አማካሪ አይደለም": {
+    "en": "Support guide · not a counsellor",
+    "om": "Qajeelfama deeggarsaa · gorsaa miti",
+    "ti": "መምርሒ ደገፍ · ኣማኻሪ ኣይኮነን"
+  },
+  "የገባው፦ ባለሙያ (ሙከራ)": {
+    "en": "Signed in: caseworker (demo)",
+    "om": "Kan seene: ogeessa (yaalii)",
+    "ti": "ዝኣተወ፦ ክኢላ (ፈተነ)"
+  },
+  "የጉትቻ ስብስባችን ከ760 ብር ይጀምራል። «የክብ ወርቅ ጉትቻ» በጣም ተወዳጅ ነው።": {
+    "en": "Our earrings start at 760 birr. The “Gold hoop earrings” are very popular.",
+    "om": "Faayni gurraa keenya birrii 760 irraa jalqaba. “Faaya gurraa warqee geengoo” baay'ee jaallatama.",
+    "ti": "ኣልቦታትና ካብ 760 ብር ይጅምሩ። “ክቡብ ናይ ወርቂ ኣልቦ” ኣዝዩ ፍቱው እዩ።"
+  },
+  "የጉዳይ ኮድ": {
+    "en": "Case code",
+    "om": "Koodii dhimmaa",
+    "ti": "ኮድ ጉዳይ"
+  },
+  "የጉዳይ ኮድዎ": {
+    "en": "Your case code",
+    "om": "Koodii dhimma keetii",
+    "ti": "ናይ ጉዳይኩም ኮድ"
+  },
+  "የግዢ ረዳት": {
+    "en": "Shopping assistant",
+    "om": "Gargaaraa bittaa",
+    "ti": "ሓጋዚ ዕድጊት"
+  },
+  "የግዳጅ ሥራ": {
+    "en": "Forced labour",
+    "om": "Hojii dirqisiisaa",
+    "ti": "ናይ ግዲ ስራሕ"
+  },
+  "የጤና ባለሙያ": {
+    "en": "Health worker",
+    "om": "Ogeessa fayyaa",
+    "ti": "ክኢላ ጥዕና"
+  },
+  "የጻፉት ሰው ለመጠቆም ብቻ ይጠቅማል፣ ከዚያም ይጠፋል። ሰው ሰራሽ አስተውሎቱ ታሪክዎን አያስቀምጥም።": {
+    "en": "What you write is only used to suggest someone, then deleted. The AI does not keep your story.",
+    "om": "Waan barreessite nama yaaduuf qofa fayyada, sana booda ni bada. AI'n seenaa kee hin olkaa'u.",
+    "ti": "ዝጸሓፍኩምዎ ሰብ ንምሕባር ጥራይ ይጠቅም፡ ድሕሪኡ ይጠፍእ። ኣርቲፊሻል ኢንተሊጀንስ ታሪኽኩም ኣይዕቅብን።"
+  },
+  "የጽጌረዳ ሽቶ — 50 ሚሊ": {
+    "en": "Rose perfume — 50 ml",
+    "om": "Shittoo roozii — miliilitira 50",
+    "ti": "ናይ ጽገረዳ ሽቶ — 50 ሚሊ"
+  },
+  "የጾታዊ ጥቃት ሕክምና፣ ጉዳት፣ እርግዝና": {
+    "en": "Sexual violence care, injuries, pregnancy",
+    "om": "Yaala miidhaa saalaa, madaa, ulfa",
+    "ti": "ሕክምና ጾታዊ ዓመጽ፡ ጉድኣት፡ ጥንሲ"
+  },
+  "የጾታዊ ጥቃት ነፃ መስመር": {
+    "en": "Free GBV hotline",
+    "om": "Sarara bilisaa miidhaa saalaa",
+    "ti": "ነጻ መስመር ጾታዊ ዓመጽ"
+  },
+  "የፀሐይ መነጽር — ድመት-ዓይን": {
+    "en": "Sunglasses — cat-eye",
+    "om": "Ija-qorraa aduu — ija adurree",
+    "ti": "መነጽር ጸሓይ — ዓይኒ ድሙ"
+  },
+  "ያለ ስም ሪፖርት ማድረግ ይችላሉ። ሁሉም ጥያቄዎች በፍላጎት ናቸው፤ ለመከታተል ሚስጥራዊ ኮድ ያገኛሉ።": {
+    "en": "You can report without your name. Every question is optional; you get a secret code to follow up.",
+    "om": "Maqaa malee gabaasuu dandeessa. Gaaffiin hundi fedhii irratti hundaa'a; hordofuuf koodii icciitii argatta.",
+    "ti": "ብዘይ ስም ሪፖርት ክትገብሩ ትኽእሉ ኢኹም። ኩሎም ሕቶታት ብድሌት እዮም፤ ንምክትታል ምስጢራዊ ኮድ ትረኽቡ።"
+  },
+  "ያለዕድሜ ጋብቻ": {
+    "en": "Child marriage",
+    "om": "Heerumaa umuriin dura",
+    "ti": "ቅድሚ ዕድመ መውስቦ"
+  },
+  "ያለዕድሜ ጋብቻ፣ ግርዛት": {
+    "en": "Child marriage, FGM",
+    "om": "Heerumaa umuriin dura, dhaqna qabaa",
+    "ti": "ቅድሚ ዕድመ መውስቦ፡ ምግዛር"
+  },
+  "ያለፈቃድ የሚደረግ": {
+    "en": "Without consent",
+    "om": "Fedhii malee",
+    "ti": "ብዘይ ፍቓድ ዝግበር"
+  },
+  "ያበቃል": {
+    "en": "Ends in",
+    "om": "Xumurama",
+    "ti": "ይውዳእ"
+  },
+  "ይህ በእኔ ላይ ደርሷል": {
+    "en": "This happened to me",
+    "om": "Kun narra gahe",
+    "ti": "እዚ ኣብ ልዕለይ ኣጋጢሙ"
+  },
+  "ይህ ኮድ አልተገኘም። አጻጻፉን ይፈትሹ፣ ወይም አዲስ ውይይት ይጀምሩ።": {
+    "en": "This code was not found. Check the spelling, or start a new chat.",
+    "om": "Koodiin kun hin argamne. Barreeffama isaa mirkaneessi, ykn haasaa haaraa jalqabi.",
+    "ti": "እዚ ኮድ ኣይተረኽበን። ኣጻሕፍኡ ፈትሹ፡ ወይ ሓድሽ ዕላል ጀምሩ።"
+  },
+  "ይህን ማለትዎ ነው?": {
+    "en": "Is this what you said?",
+    "om": "Kana jechuu keetii?",
+    "ti": "እዚ ዲኹም ኢልኩም?"
+  },
+  "ይህን ኮድ ያስታውሱ። ስልክዎን የሚፈትሽ ሰው ካለ ስክሪንሾት አያንሱ።": {
+    "en": "Remember this code. If someone checks your phone, don't take a screenshot.",
+    "om": "Koodii kana yaadadhu. Namni bilbila kee sakatta'u yoo jiraate, suuraa iskiriinii hin kaasin.",
+    "ti": "ነዚ ኮድ ዘክሩ። ስልክኹም ዝፍትሽ ሰብ እንተሎ ስክሪንሾት ኣይተልዕሉ።"
+  },
+  "ይህን ጥያቄ ዝለል": {
+    "en": "Skip this question",
+    "om": "Gaaffii kana darbi",
+    "ti": "ነዚ ሕቶ ሕለፎ"
+  },
+  "ይመልከቱ": {
+    "en": "Take a look",
+    "om": "Ilaali",
+    "ti": "ርኣዩ"
+  },
+  "ይምረጡ (በፍላጎት)": {
+    "en": "Choose (optional)",
+    "om": "Filadhu (fedhii)",
+    "ti": "ምረጹ (ብድሌት)"
+  },
+  "ይደውሉ {phone}": {
+    "en": "Call {phone}",
+    "om": "Bilbili {phone}",
+    "ti": "ደውሉ {phone}"
+  },
+  "ይደውሉ ወይም ጸጥ ያለ ማንቂያ ይላኩ": {
+    "en": "Call or send a silent alert",
+    "om": "Bilbili ykn akeekkachiisa callisaa ergi",
+    "ti": "ደውሉ ወይ ስቕ ዝበለ መጠንቀቕታ ስደዱ"
+  },
+  "ይደውሉ — ጥሪዎቹ ነፃ ናቸው": {
+    "en": "Call — the calls are free",
+    "om": "Bilbili — bilbilli bilisa",
+    "ti": "ደውሉ — እቲ ጻውዒት ነጻ እዩ"
+  },
+  "ይፈትሹና ይላኩ": {
+    "en": "Check and send",
+    "om": "Mirkaneessiitii ergi",
+    "ti": "ፈቲሽኩም ስደዱ"
+  },
+  "ደህና ቦታ ወይም ተግባራዊ እርዳታ ስለሚያስፈልግዎ፣ ትዕግስት ቀጣይ እርምጃዎችን ከእርስዎ ጋር ታቅዳለች።": {
+    "en": "Because you need a safe place or practical help: Tigist will plan next steps with you.",
+    "om": "Iddoo nagaa ykn gargaarsa hojii irra oolu waan barbaadduuf, Tigisti tarkaanfii itti aanu si wajjin karoorsiti.",
+    "ti": "ውሑስ ቦታ ወይ ግብራዊ ሓገዝ ስለ ዘድልየኩም፡ ትዕግስቲ ዝቕጽሉ ስጉምትታት ምሳኹም ክተውጽእ እያ።"
+  },
+  "ደህንነቱ የተጠበቀ መልስ": {
+    "en": "Secure reply",
+    "om": "Deebii nageenyi isaa eegame",
+    "ti": "ውሑስ መልሲ"
+  },
+  "ደረጃ {n} ከ{total}": {
+    "en": "Step {n} of {total}",
+    "om": "Sadarkaa {n}/{total}",
+    "ti": "ደረጃ {n} ካብ {total}"
+  },
+  "ደርሷል": {
+    "en": "Received",
+    "om": "Gaheera",
+    "ti": "በጺሑ"
+  },
+  "ደቡብ ምዕራብ ኢትዮጵያ": {
+    "en": "South West Ethiopia",
+    "om": "Itoophiyaa Kibba Lixaa",
+    "ti": "ደቡብ ምዕራብ ኢትዮጵያ"
+  },
+  "ደቡብ ኢትዮጵያ": {
+    "en": "South Ethiopia",
+    "om": "Itoophiyaa Kibbaa",
+    "ti": "ደቡብ ኢትዮጵያ"
+  },
+  "ድምፅዎ አይቀመጥም — ወደ ጽሑፍ ከተቀየረ በኋላ ይጠፋል።": {
+    "en": "Your voice is not saved — it is deleted after it becomes text.",
+    "om": "Sagaleen kee hin olkaa'amu — erga barreeffamatti jijjiiramee booda ni bada.",
+    "ti": "ድምጽኹም ኣይዕቀብን — ናብ ጽሑፍ ምስ ተቐየረ ይጠፍእ።"
+  },
+  "ድምፅዎን በመረዳት ላይ…": {
+    "en": "Understanding your voice…",
+    "om": "Sagalee kee hubachaa jira…",
+    "ti": "ድምጽኹም ይርዳእ ኣሎ…"
+  },
+  "ድሬዳዋ": {
+    "en": "Dire Dawa",
+    "om": "Dirree Dhawaa",
+    "ti": "ድሬዳዋ"
+  },
+  "ዶ/ር ሊዲያ መኮንን": {
+    "en": "Dr Lidya Mekonnen",
+    "om": "Dr Liidiyaa Makonnin",
+    "ti": "ዶ/ር ሊድያ መኮንን"
+  },
+  "ገንዘብ መከልከል": {
+    "en": "Withholding money",
+    "om": "Maallaqa dhowwuu",
+    "ti": "ገንዘብ ምኽልካል"
+  },
+  "ጉትቻ አሳዩኝ": {
+    "en": "Show me earrings",
+    "om": "Faaya gurraa natti agarsiisi",
+    "ti": "ኣልቦ ኣርእዩኒ"
+  },
+  "ጉዳት": {
+    "en": "Harm",
+    "om": "Miidhaa",
+    "ti": "ጉድኣት"
+  },
+  "ጉዳዮች": {
+    "en": "Cases",
+    "om": "Dhimmoota",
+    "ti": "ጉዳያት"
+  },
+  "ጉግል ካርታን መክፈት ይህን ቦታ በካርታ ታሪክዎ ውስጥ ያስቀምጣል። ደህና ከሆነ ብቻ ይቀጥሉ።": {
+    "en": "Opening Google Maps saves this place in your map history. Continue only if it is safe.",
+    "om": "Kaartaa Google banuun iddoo kana seenaa kaartaa kee keessatti olkaa'a. Yoo nagaa ta'e qofa itti fufi.",
+    "ti": "ጉግል ካርታ ምኽፋት ነዚ ቦታ ኣብ ታሪኽ ካርታኹም የቐምጦ። ውሑስ እንተኾይኑ ጥራይ ቀጽሉ።"
+  },
+  "ጋምቤላ": {
+    "en": "Gambella",
+    "om": "Gaambeellaa",
+    "ti": "ጋምቤላ"
+  },
+  "ጌጣጌጥ": {
+    "en": "Jewellery",
+    "om": "Faaya",
+    "ti": "ስልማት"
+  },
+  "ጌጣጌጥ ይግዙ": {
+    "en": "Shop jewellery",
+    "om": "Faaya bitadhu",
+    "ti": "ስልማት ዕደጉ"
+  },
+  "ግባ": {
+    "en": "Sign in",
+    "om": "Seeni",
+    "ti": "እቶ"
+  },
+  "ግዢ ይቀጥሉ": {
+    "en": "Continue shopping",
+    "om": "Bittaa itti fufi",
+    "ti": "ዕድጊት ቀጽሉ"
+  },
+  "ግዢ ይጀምሩ": {
+    "en": "Start shopping",
+    "om": "Bittaa jalqabi",
+    "ti": "ዕድጊት ጀምሩ"
+  },
+  "ጎጂ ልማዶች": {
+    "en": "Harmful practices",
+    "om": "Aadaa miidhaa qabu",
+    "ti": "ጎዳኢ ልምድታት"
+  },
+  "ጠቅላላ": {
+    "en": "Total",
+    "om": "Waliigala",
+    "ti": "ጠቕላላ"
+  },
+  "ጠቅላላ ሪፖርቶች": {
+    "en": "Total reports",
+    "om": "Gabaasa waliigalaa",
+    "ti": "ጠቕላላ ሪፖርታት"
+  },
+  "ጠበቃ": {
+    "en": "Lawyer",
+    "om": "Abukaatoo",
+    "ti": "ጠበቓ"
+  },
+  "ጤናዬ / ሰውነቴ": {
+    "en": "My health / body",
+    "om": "Fayyaa koo / qaama koo",
+    "ti": "ጥዕናይ / ኣካለይ"
+  },
+  "ጥሪዎች በስልክዎ የጥሪ ታሪክ ውስጥ ይታያሉ። ስልክዎን የሚፈትሽ ሰው ካለ ያጥፏቸው።": {
+    "en": "Calls show in your phone's call history. If someone checks your phone, delete them.",
+    "om": "Bilbilli seenaa bilbilaa keessatti mul'ata. Namni bilbila kee sakatta'u yoo jiraate, haqi.",
+    "ti": "ጻውዒታት ኣብ ታሪኽ ጻውዒት ስልክኹም ይርኣዩ። ስልክኹም ዝፍትሽ ሰብ እንተሎ ደምስስዎም።"
+  },
+  "ጥራቱ ጥሩ ነው፣ መጠኑ ልክ ነው። እንደገና እገዛለሁ።": {
+    "en": "Good quality and the right size. I'll buy again.",
+    "om": "Qulqullinni gaarii, hammi isaas sirrii dha. Irra deebi'ee nan bita.",
+    "ti": "ጽሬቱ ጽቡቕ፡ መጠኑ ልክዕ እዩ። ደጊመ ክዕድግ እየ።"
+  },
+  "ጨምር": {
+    "en": "Increase",
+    "om": "Dabali",
+    "ti": "ወስኽ"
+  },
+  "ጨርሻለሁ": {
+    "en": "I'm done",
+    "om": "Xumureera",
+    "ti": "ወዲአ"
+  },
+  "ጫማ": {
+    "en": "Shoes",
+    "om": "Kophee",
+    "ti": "ጫማ"
+  },
+  "ጸጥ ያለ ማንቂያ": {
+    "en": "Silent alert",
+    "om": "Akeekkachiisa callisaa",
+    "ti": "ስቕ ዝበለ መጠንቀቕታ"
+  },
+  "ጸጥ ያለ ማንቂያ፦ {codes} — አሁኑኑ መልሰው ይደውሉ": {
+    "en": "Silent alert: {codes} — call back now",
+    "om": "Akeekkachiisa callisaa: {codes} — amma deebisii bilbili",
+    "ti": "ስቕ ዝበለ መጠንቀቕታ፦ {codes} — ሕጂ መሊስኩም ደውሉ"
+  },
+  "ጾታዊ": {
+    "en": "Sexual",
+    "om": "Saalaa",
+    "ti": "ጾታዊ"
+  },
+  "ፈልግ": {
+    "en": "Search",
+    "om": "Barbaadi",
+    "ti": "ድለ"
+  },
+  "ፈጣን መውጫ": {
+    "en": "Quick exit",
+    "om": "Ba'iinsa ariifachiisaa",
+    "ti": "ቅልጡፍ መውጽኢ"
+  },
+  "ፈጣን ቅናሽ": {
+    "en": "Flash sale",
+    "om": "Hir'ina saffisaa",
+    "ti": "ቅልጡፍ ቅናሽ"
+  },
+  "ፍላጎት": {
+    "en": "Wants",
+    "om": "Fedhii",
+    "ti": "ድሌት"
+  },
+  "ፎቶ / ኦንላይን": {
+    "en": "Photos / online",
+    "om": "Suuraa / toora interneetii",
+    "ti": "ስእሊ / ኦንላይን"
+  },
+  "ፎቶ፣ ማስፈራሪያ": {
+    "en": "Photos, threats",
+    "om": "Suuraa, sodaachisuu",
+    "ti": "ስእሊ፡ ፈኸራ"
+  },
+  "ፖሊስ": {
+    "en": "Police",
+    "om": "Poolisii",
+    "ti": "ፖሊስ"
+  },
+  "ፖሊስ 991": {
+    "en": "Police 991",
+    "om": "Poolisii 991",
+    "ti": "ፖሊስ 991"
+  }
+}

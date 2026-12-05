@@ -8,6 +8,7 @@ import { aiAssistant, transcribeVoice, type AssistantAction, type ChatTurn } fro
 import { MAX_SECONDS, startRecording, toWavBase64, type Recording } from '@/lib/voice';
 import { Icon } from '@/components/Icon';
 import type { Screen } from '@/components/App';
+import { useT } from '@/lib/i18n';
 
 interface Msg { from: 'me' | 'ai'; text: string; actions?: AssistantAction[]; voice?: boolean }
 type VoiceState =
@@ -41,6 +42,7 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
   const rec = useRef<Recording | null>(null);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth' }); }, [msgs.length, busy, voice.s]);
 
@@ -48,10 +50,10 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
   useEffect(() => () => cancelRecording(), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!open) cancelRecording(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function send(t = text.trim(), fromVoice = false) {
-    if (!t || busy) return;
+  async function send(msg = text.trim(), fromVoice = false) {
+    if (!msg || busy) return;
     setText('');
-    const next: Msg[] = [...msgs, { from: 'me', text: t, voice: fromVoice }];
+    const next: Msg[] = [...msgs, { from: 'me', text: msg, voice: fromVoice }];
     setMsgs(next);
     setBusy(true);
     // Conversation lives only in this component's memory; exit or lock wipes it.
@@ -110,74 +112,74 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
 
   return (
     <>
-      <button className="fab" style={raised === false ? { bottom: 16 } : undefined} aria-label="ረዳቱን ክፈት" onClick={() => setOpen(true)}>
+      <button className="fab" style={raised === false ? { bottom: 16 } : undefined} aria-label={t('ረዳቱን ክፈት')} onClick={() => setOpen(true)}>
         <Icon name="sparkle" color="#fff" size={24} />
       </button>
       {open && (
         <>
           <div className="sheet-bg" onClick={() => setOpen(false)} />
-          <div className="sheet" role="dialog" aria-label="ረዳት">
+          <div className="sheet" role="dialog" aria-label={t('ረዳት')}>
             <div className="grab" />
             <div className="row">
               <span className="pin-logo" style={{ width: 40, height: 40, borderRadius: 13 }}><Icon name="sparkle" size={20} color="#fff" /></span>
               <div style={{ flex: 1 }}>
-                <b>ቆንጆ ረዳት</b>
-                <div className="muted small">{mode === 'shop' ? 'የግዢ ረዳት' : 'የድጋፍ መመሪያ · አማካሪ አይደለም'}</div>
+                <b>{t('ቆንጆ ረዳት')}</b>
+                <div className="muted small">{mode === 'shop' ? t('የግዢ ረዳት') : t('የድጋፍ መመሪያ · አማካሪ አይደለም')}</div>
               </div>
-              <button className="icon-btn" aria-label="ዝጋ" onClick={() => setOpen(false)}><Icon name="x" /></button>
+              <button className="icon-btn" aria-label={t('ዝጋ')} onClick={() => setOpen(false)}><Icon name="x" /></button>
             </div>
 
             <div className="sheet-body" aria-live="polite">
               {msgs.map((m, i) => (
                 <div key={i} className={`bubble ${m.from === 'me' ? 'me' : 'them'}`}>
-                  {m.voice && <Icon name="mic" size={13} color="currentColor" />} {m.text}
+                  {m.voice && <Icon name="mic" size={13} color="currentColor" />} {m.from === 'me' ? m.text : t(m.text)}
                   {m.actions && go && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                       {m.actions.map((a) => (
                         <button key={a} className="chip" style={a === 'urgent' ? { background: 'var(--danger)', color: '#fff' } : { background: '#fff' }}
-                          onClick={() => { setOpen(false); go(a); }}>{ACTION_LABEL[a]} →</button>
+                          onClick={() => { setOpen(false); go(a); }}>{t(ACTION_LABEL[a])} →</button>
                       ))}
                     </div>
                   )}
                 </div>
               ))}
-              {busy && <div className="bubble them muted">በመጻፍ ላይ…</div>}
+              {busy && <div className="bubble them muted">{t('በመጻፍ ላይ…')}</div>}
               {msgs.length === 1 && voice.s === 'idle' && (
                 <div className="chips wrap" style={{ marginTop: 4 }}>
-                  {SUGGEST[mode].map((s) => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}
+                  {SUGGEST[mode].map((s) => <button key={s} className="chip" onClick={() => send(t(s))}>{t(s)}</button>)}
                 </div>
               )}
 
               {voice.s === 'transcribing' && (
-                <div className="bubble me" style={{ opacity: 0.7 }}><Icon name="mic" size={13} /> ድምፅዎን በመረዳት ላይ…</div>
+                <div className="bubble me" style={{ opacity: 0.7 }}><Icon name="mic" size={13} /> {t('ድምፅዎን በመረዳት ላይ…')}</div>
               )}
 
               {voice.s === 'confirm' && (
                 <div className="confirm">
-                  <b style={{ fontSize: 14 }}>ይህን ማለትዎ ነው?</b>
-                  <label className="sr-only" htmlFor="voice-text">የተሰማው ጽሑፍ</label>
+                  <b style={{ fontSize: 14 }}>{t('ይህን ማለትዎ ነው?')}</b>
+                  <label className="sr-only" htmlFor="voice-text">{t('የተሰማው ጽሑፍ')}</label>
                   <textarea id="voice-text" value={voice.text} onChange={(e) => setVoice({ s: 'confirm', text: e.target.value })} />
-                  <span className="muted small">ስህተት ካለ እዚሁ ማስተካከል ይችላሉ።</span>
+                  <span className="muted small">{t('ስህተት ካለ እዚሁ ማስተካከል ይችላሉ።')}</span>
                   <div className="row" style={{ gap: 8 }}>
                     <button className="btn btn-dark" style={{ flex: 1, minHeight: 44 }} disabled={!voice.text.trim()}
-                      onClick={() => { const t = voice.text.trim(); setVoice({ s: 'idle' }); void send(t, true); }}>
-                      <Icon name="send" size={16} color="#fff" /> ላክ
+                      onClick={() => { const said = voice.text.trim(); setVoice({ s: 'idle' }); void send(said, true); }}>
+                      <Icon name="send" size={16} color="#fff" /> {t('ላክ')}
                     </button>
                     <button className="btn btn-soft" style={{ minHeight: 44 }} onClick={() => void beginRecording()}>
-                      <Icon name="mic" size={16} /> እንደገና
+                      <Icon name="mic" size={16} /> {t('እንደገና')}
                     </button>
-                    <button className="btn btn-ghost" style={{ minHeight: 44 }} onClick={() => setVoice({ s: 'idle' })}>ሰርዝ</button>
+                    <button className="btn btn-ghost" style={{ minHeight: 44 }} onClick={() => setVoice({ s: 'idle' })}>{t('ሰርዝ')}</button>
                   </div>
                 </div>
               )}
 
               {voice.s === 'error' && (
                 <div className="note warn" style={{ flexDirection: 'column', gap: 8 }}>
-                  <span>{voice.msg}</span>
+                  <span>{t(voice.msg)}</span>
                   <div className="row" style={{ gap: 8 }}>
-                    <button className="btn btn-soft" style={{ minHeight: 38, fontSize: 13 }} onClick={() => void beginRecording()}><Icon name="mic" size={14} /> እንደገና ሞክር</button>
-                    {mode === 'safe' && <a className="btn btn-dark" style={{ minHeight: 38, fontSize: 13 }} href="tel:7711">7711 ይደውሉ</a>}
-                    <button className="btn btn-ghost" style={{ minHeight: 38, fontSize: 13 }} onClick={() => setVoice({ s: 'idle' })}>ዝጋ</button>
+                    <button className="btn btn-soft" style={{ minHeight: 38, fontSize: 13 }} onClick={() => void beginRecording()}><Icon name="mic" size={14} /> {t('እንደገና ሞክር')}</button>
+                    {mode === 'safe' && <a className="btn btn-dark" style={{ minHeight: 38, fontSize: 13 }} href="tel:7711">{t('7711 ይደውሉ')}</a>}
+                    <button className="btn btn-ghost" style={{ minHeight: 38, fontSize: 13 }} onClick={() => setVoice({ s: 'idle' })}>{t('ዝጋ')}</button>
                   </div>
                 </div>
               )}
@@ -186,32 +188,32 @@ export function Assistant({ mode, go, raised }: { mode: 'shop' | 'safe'; go?: (s
 
             {voice.s === 'recording' ? (
               <div className="row" style={{ gap: 8 }}>
-                <button className="round" style={{ background: 'var(--surface)' }} aria-label="ቅጂውን ሰርዝ" onClick={cancelRecording}>
+                <button className="round" style={{ background: 'var(--surface)' }} aria-label={t('ቅጂውን ሰርዝ')} onClick={cancelRecording}>
                   <Icon name="x" size={18} />
                 </button>
                 <div className="rec" role="status">
                   <span className="rec-dot" />
-                  በመቅዳት ላይ {mmss(voice.secs)}
-                  <span className="muted small" style={{ marginLeft: 'auto', fontWeight: 500 }}>ከፍተኛ {MAX_SECONDS} ሰ</span>
+                  {t('በመቅዳት ላይ')} {mmss(voice.secs)}
+                  <span className="muted small" style={{ marginLeft: 'auto', fontWeight: 500 }}>{t('ከፍተኛ {n} ሰ', { n: MAX_SECONDS })}</span>
                 </div>
-                <button className="round" style={{ background: 'var(--ink)' }} aria-label="ቅጂውን ጨርስ" onClick={() => void finishRecording()}>
+                <button className="round" style={{ background: 'var(--ink)' }} aria-label={t('ቅጂውን ጨርስ')} onClick={() => void finishRecording()}>
                   <Icon name="check" size={20} color="#fff" width={2.6} />
                 </button>
               </div>
             ) : (
               <div className="row" style={{ gap: 8 }}>
-                <button className="round" style={{ background: 'var(--surface)' }} aria-label="በድምፅ ይናገሩ"
+                <button className="round" style={{ background: 'var(--surface)' }} aria-label={t('በድምፅ ይናገሩ')}
                   disabled={busy || voice.s === 'transcribing'} onClick={() => void beginRecording()}>
                   <Icon name="mic" size={20} />
                 </button>
-                <label className="sr-only" htmlFor="ai-msg">መልእክት</label>
+                <label className="sr-only" htmlFor="ai-msg">{t('መልእክት')}</label>
                 <input id="ai-msg" className="input" style={{ borderRadius: 999 }} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && send()} placeholder={mode === 'shop' ? 'ስለ ምርቶች ይጠይቁ…' : 'እዚህ ይጻፉ…'} />
-                <button className="round" style={{ background: 'var(--ink)' }} aria-label="ላክ" onClick={() => send()}><Icon name="send" size={18} color="#fff" /></button>
+                  onKeyDown={(e) => e.key === 'Enter' && send()} placeholder={mode === 'shop' ? t('ስለ ምርቶች ይጠይቁ…') : t('እዚህ ይጻፉ…')} />
+                <button className="round" style={{ background: 'var(--ink)' }} aria-label={t('ላክ')} onClick={() => send()}><Icon name="send" size={18} color="#fff" /></button>
               </div>
             )}
             <p className="muted small" style={{ margin: 0, textAlign: 'center' }}>
-              {voice.s === 'recording' ? 'ድምፅዎ አይቀመጥም — ወደ ጽሑፍ ከተቀየረ በኋላ ይጠፋል።' : mode === 'safe' ? 'አደጋ ላይ ከሆኑ 991 ይደውሉ።' : ''}
+              {voice.s === 'recording' ? t('ድምፅዎ አይቀመጥም — ወደ ጽሑፍ ከተቀየረ በኋላ ይጠፋል።') : mode === 'safe' ? t('አደጋ ላይ ከሆኑ 991 ይደውሉ።') : ''}
             </p>
           </div>
         </>

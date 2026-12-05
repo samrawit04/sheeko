@@ -7,6 +7,7 @@ import { REGIONS } from '@/lib/mock';
 import type { HarmType, ReportInput, ReportResult, Wish } from '@/lib/types';
 import { Icon } from '@/components/Icon';
 import { CallButton, ShopHeader, Spinner, Title, scrollTop } from '@/components/ui';
+import { useT } from '@/lib/i18n';
 
 const HARMS: { id: HarmType; label: string; sub: string }[] = [
   { id: 'physical', label: 'አካላዊ', sub: 'መምታት፣ መግፋት' },
@@ -35,6 +36,7 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ReportResult | null>(null);
   const [recording, setRecording] = useState(false);
+  const t = useT();
   const set = (p: Partial<ReportInput>) => setR({ ...r, ...p });
   const goStep = (n: number) => { setStep(n); scrollTop(); };
 
@@ -55,7 +57,7 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
     <>
       <ShopHeader onBack={back} title="ሪፖርት" />
       <div className="page narrow fade-in" key={step} style={{ paddingTop: 4 }}>
-        <div className="between small muted"><span>ደረጃ {step + 1} ከ{STEPS}</span><span>ሁሉም ጥያቄዎች በፍላጎት ናቸው</span></div>
+        <div className="between small muted"><span>{t('ደረጃ {n} ከ{total}', { n: step + 1, total: STEPS })}</span><span>{t('ሁሉም ጥያቄዎች በፍላጎት ናቸው')}</span></div>
         <div className="progress">{Array.from({ length: STEPS }, (_, i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
 
         {step === 0 && (
@@ -88,15 +90,15 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
         {step === 3 && (
           <>
             <Title text="የት ተከሰተ?" />
-            <label className="label">ክልል
+            <label className="label">{t('ክልል')}
               <select className="select" value={r.region ?? ''} onChange={(e) => set({ region: e.target.value || null })}>
-                <option value="">ይምረጡ (በፍላጎት)</option>
-                {REGIONS.map((x) => <option key={x}>{x}</option>)}
+                <option value="">{t('ይምረጡ (በፍላጎት)')}</option>
+                {REGIONS.map((x) => <option key={x} value={x}>{t(x)}</option>)}
               </select>
             </label>
-            <div className="label">ቦታ</div>
+            <div className="label">{t('ቦታ')}</div>
             <div className="chips wrap">
-              {SETTINGS.map((s) => <button key={s} className={`chip ${r.setting === s ? 'on' : ''}`} onClick={() => set({ setting: s })}>{s}</button>)}
+              {SETTINGS.map((s) => <button key={s} className={`chip ${r.setting === s ? 'on' : ''}`} onClick={() => set({ setting: s })}>{t(s)}</button>)}
             </div>
           </>
         )}
@@ -104,19 +106,19 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
         {step === 4 && (
           <>
             <Title text="ምን ተከሰተ?" sub="ለማጋራት ደህንነት የሚሰማዎትን ብቻ ይጻፉ።" />
-            <label className="sr-only" htmlFor="story">ምን ተከሰተ</label>
-            <textarea id="story" className="textarea" autoComplete="off" value={r.story} onChange={(e) => set({ story: e.target.value })} placeholder="እዚህ ይጻፉ…" />
+            <label className="sr-only" htmlFor="story">{t('ምን ተከሰተ')}</label>
+            <textarea id="story" className="textarea" autoComplete="off" value={r.story} onChange={(e) => set({ story: e.target.value })} placeholder={t('እዚህ ይጻፉ…')} />
             <button className="btn btn-soft" onClick={() => {
               setRecording(true);
               setTimeout(() => { setRecording(false); set({ story: (r.story + ' ባለቤቴ ትናንት ማታ ዳግመኛ ዛተብኝ።').trim() }); }, 2500);
             }}>
-              <Icon name="mic" size={18} color={recording ? 'var(--danger)' : 'currentColor'} /> {recording ? 'በመቅዳት ላይ…' : 'በድምፅ ይናገሩ'}
+              <Icon name="mic" size={18} color={recording ? 'var(--danger)' : 'currentColor'} /> {recording ? t('በመቅዳት ላይ…') : t('በድምፅ ይናገሩ')}
             </button>
-            <label className="label">ማስረጃ (በፍላጎት) — ፎቶ ወይም ስክሪንሾት
+            <label className="label">{t('ማስረጃ (በፍላጎት) — ፎቶ ወይም ስክሪንሾት')}
               <input className="input" type="file" accept="image/*" multiple onChange={(e) => set({ evidenceCount: e.target.files?.length ?? 0 })} />
             </label>
             {r.evidenceCount > 0 && (
-              <div className="note ok"><Icon name="check" size={18} /> {r.evidenceCount} ፋይል — ከመላኩ በፊት ቦታና የስልክ መረጃ ይወገዳል።</div>
+              <div className="note ok"><Icon name="check" size={18} /> {t('{n} ፋይል — ከመላኩ በፊት ቦታና የስልክ መረጃ ይወገዳል።', { n: r.evidenceCount })}</div>
             )}
           </>
         )}
@@ -132,22 +134,22 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
           <>
             <Title text="ይፈትሹና ይላኩ" />
             <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 14 }}>
-              <Row k="ሪፖርት አድራጊ" v={r.reporter === 'other' ? 'ሌላ ሰው' : r.reporter === 'self' ? 'እኔ' : '—'} onEdit={() => goStep(0)} />
-              <Row k="ጉዳት" v={r.harms.map((h) => HARMS.find((x) => x.id === h)?.label).join('፣ ') || '—'} onEdit={() => goStep(1)} />
-              <Row k="መቼ" v={WHEN.find((w) => w[0] === r.when)?.[1] ?? '—'} onEdit={() => goStep(2)} />
-              <Row k="የት" v={[r.region, r.setting].filter(Boolean).join(' · ') || '—'} onEdit={() => goStep(3)} />
+              <Row k="ሪፖርት አድራጊ" v={r.reporter === 'other' ? t('ሌላ ሰው') : r.reporter === 'self' ? t('እኔ') : '—'} onEdit={() => goStep(0)} />
+              <Row k="ጉዳት" v={r.harms.map((h) => t(HARMS.find((x) => x.id === h)?.label ?? '')).join(', ') || '—'} onEdit={() => goStep(1)} />
+              <Row k="መቼ" v={t(WHEN.find((w) => w[0] === r.when)?.[1] ?? '—')} onEdit={() => goStep(2)} />
+              <Row k="የት" v={[r.region, r.setting].filter((x): x is string => !!x).map((x) => t(x)).join(' · ') || '—'} onEdit={() => goStep(3)} />
               <Row k="ታሪክ" v={r.story ? r.story.slice(0, 50) + (r.story.length > 50 ? '…' : '') : '—'} onEdit={() => goStep(4)} />
-              <Row k="ቀጣይ" v={WISHES.find((w) => w.id === r.wish)?.label ?? '—'} onEdit={() => goStep(5)} />
+              <Row k="ቀጣይ" v={t(WISHES.find((w) => w.id === r.wish)?.label ?? '—')} onEdit={() => goStep(5)} />
             </div>
-            <div className="note"><Icon name="lock" size={18} /> ከመላኩ በፊት በስልክዎ ላይ ይመሰጠራል። ስምዎ በፍጹም አይጠየቅም።</div>
-            <button className="btn btn-dark btn-block" onClick={submit}>በደህንነት ይላኩ</button>
+            <div className="note"><Icon name="lock" size={18} /> {t('ከመላኩ በፊት በስልክዎ ላይ ይመሰጠራል። ስምዎ በፍጹም አይጠየቅም።')}</div>
+            <button className="btn btn-dark btn-block" onClick={submit}>{t('በደህንነት ይላኩ')}</button>
           </>
         )}
 
         {step < 6 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 6 }}>
-            <button className="btn btn-dark btn-block" onClick={next}>ቀጥል</button>
-            <button className="btn btn-ghost" onClick={next}>ይህን ጥያቄ ዝለል</button>
+            <button className="btn btn-dark btn-block" onClick={next}>{t('ቀጥል')}</button>
+            <button className="btn btn-ghost" onClick={next}>{t('ይህን ጥያቄ ዝለል')}</button>
           </div>
         )}
       </div>
@@ -157,58 +159,61 @@ export function ReportFlow({ onHome, onTalk }: { onHome: () => void; onTalk: () 
 
 function ReportDone({ result, onHome, onTalk }: { result: ReportResult; onHome: () => void; onTalk: () => void }) {
   const [copied, setCopied] = useState(false);
+  const t = useT();
   return (
     <>
       <ShopHeader title="ሪፖርት ደርሷል" />
       <div className="page narrow fade-in" style={{ paddingTop: 6 }}>
         {result.risk === 'high' && (
           <div className="danger-box">
-            <div className="row small" style={{ fontWeight: 800 }}><Icon name="alert" size={16} /> ከፍተኛ አደጋ</div>
-            <h2>አሁን አደጋ ላይ ሊሆኑ ይችላሉ።</h2>
+            <div className="row small" style={{ fontWeight: 800 }}><Icon name="alert" size={16} /> {t('ከፍተኛ አደጋ')}</div>
+            <h2>{t('አሁን አደጋ ላይ ሊሆኑ ይችላሉ።')}</h2>
             <div className="grid2">
-              <a className="btn btn-white" href="tel:991">ፖሊስ 991</a>
-              <a className="btn btn-glass" href="tel:7711">ነፃ መስመር 7711</a>
+              <a className="btn btn-white" href="tel:991">{t('ፖሊስ 991')}</a>
+              <a className="btn btn-glass" href="tel:7711">{t('ነፃ መስመር 7711')}</a>
             </div>
           </div>
         )}
         <div className="card" style={{ textAlign: 'center', border: '2px dashed var(--ink)', padding: 20 }}>
-          <div className="muted small" style={{ fontWeight: 700 }}>የጉዳይ ኮድዎ</div>
+          <div className="muted small" style={{ fontWeight: 700 }}>{t('የጉዳይ ኮድዎ')}</div>
           <div className="code" style={{ margin: '6px 0' }}>{result.code}</div>
           <button className="btn btn-soft" style={{ minHeight: 40 }} onClick={() => { void navigator.clipboard?.writeText(result.code); setCopied(true); }}>
-            {copied ? '✓ ተቀድቷል' : 'ኮዱን ቅዳ'}
+            {copied ? `✓ ${t('ተቀድቷል')}` : t('ኮዱን ቅዳ')}
           </button>
-          <p className="muted small" style={{ marginBottom: 0 }}>ይህን ኮድ ያስታውሱ። ስልክዎን የሚፈትሽ ሰው ካለ ስክሪንሾት አያንሱ።</p>
+          <p className="muted small" style={{ marginBottom: 0 }}>{t('ይህን ኮድ ያስታውሱ። ስልክዎን የሚፈትሽ ሰው ካለ ስክሪንሾት አያንሱ።')}</p>
         </div>
-        <b style={{ fontSize: 17 }}>ሊረዱዎት የሚችሉ</b>
+        <b style={{ fontSize: 17 }}>{t('ሊረዱዎት የሚችሉ')}</b>
         {result.referrals.map((ref) => (
           <div key={ref.name} className="card row">
-            <div style={{ flex: 1 }}><b>{ref.name}</b><div className="muted small">{ref.what}</div></div>
+            <div style={{ flex: 1 }}><b>{t(ref.name)}</b><div className="muted small">{t(ref.what)}</div></div>
             <CallButton phone={ref.phone} label={ref.phone} />
           </div>
         ))}
-        <p className="muted small row"><Icon name="sparkle" size={14} /> በሰው ሰራሽ አስተውሎት የተጠቆመ። ውሳኔው የእርስዎ ነው።</p>
-        <button className="btn btn-dark btn-block" onClick={onTalk}>አሁን ከሰው ጋር ይነጋገሩ</button>
-        <button className="btn btn-ghost" onClick={onHome}>ጨርሻለሁ</button>
+        <p className="muted small row"><Icon name="sparkle" size={14} /> {t('በሰው ሰራሽ አስተውሎት የተጠቆመ። ውሳኔው የእርስዎ ነው።')}</p>
+        <button className="btn btn-dark btn-block" onClick={onTalk}>{t('አሁን ከሰው ጋር ይነጋገሩ')}</button>
+        <button className="btn btn-ghost" onClick={onHome}>{t('ጨርሻለሁ')}</button>
       </div>
     </>
   );
 }
 
 function Choice({ on, label, sub, onClick }: { on: boolean; label: string; sub?: string; onClick: () => void }) {
+  const t = useT();
   return (
     <button className={`choice ${on ? 'on' : ''}`} onClick={onClick} aria-pressed={on}>
-      <span className="row" style={{ gap: 8 }}>{on && <Icon name="check" size={16} width={3} />}{label}</span>
-      {sub && <small className="muted small" style={{ fontWeight: 500 }}>{sub}</small>}
+      <span className="row" style={{ gap: 8 }}>{on && <Icon name="check" size={16} width={3} />}{t(label)}</span>
+      {sub && <small className="muted small" style={{ fontWeight: 500 }}>{t(sub)}</small>}
     </button>
   );
 }
 
 function Row({ k, v, onEdit }: { k: string; v: string; onEdit: () => void }) {
+  const t = useT();
   return (
     <div style={{ display: 'flex', gap: 10, alignItems: 'baseline' }}>
-      <span className="muted small" style={{ width: 84, flexShrink: 0 }}>{k}</span>
+      <span className="muted small" style={{ width: 84, flexShrink: 0 }}>{t(k)}</span>
       <span style={{ flex: 1 }}>{v}</span>
-      <button className="link" onClick={onEdit}>አስተካክል</button>
+      <button className="link" onClick={onEdit}>{t('አስተካክል')}</button>
     </div>
   );
 }

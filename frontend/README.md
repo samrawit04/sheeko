@@ -23,6 +23,17 @@ Demo PINs: shop `1111` · safe `2580` · emergency `9999` · demo case code `ROS
 - `lib/api.ts` is the **mock API**. Replace your own functions with real `fetch()` calls to the backend; the screens don't need to change.
 - `lib/mock.ts` holds all fictional data. Person 4 replaces `SERVICES` with the verified list.
 
+## Languages
+
+Amharic (default) · English · Afaan Oromoo · Tigrinya, switched from the selector in the header, PIN screen and staff dashboard.
+
+- Write UI text in Amharic and wrap it: `const t = useT();` then `t('አስቸኳይ እርዳታ')` or `t('{n} ዕቃዎች', { n })`.
+- Add the English, Afaan Oromoo and Tigrinya for each new text in `lib/translations.json`, then run `npm run i18n:check` (it must show 0 problems).
+- Never translate what she or a counsellor wrote: only app text goes through `t()`.
+- The chosen language is kept in memory only (no localStorage), like everything else.
+- `translate="no"` on the page stops Chrome from auto-translating it.
+- Afaan Oromoo and Tigrinya text needs a review by native speakers before real use.
+
 ## Safety rules in the code
 
 - One route (`/`) for the whole survivor app, so the URL and history never show support screens.
