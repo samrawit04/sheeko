@@ -11,3 +11,4 @@ try {
 } catch {
   // No .env file: rely on real environment variables (e.g. in production).
 }
+}
