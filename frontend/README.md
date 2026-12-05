@@ -23,13 +23,14 @@ Demo PINs: shop `1111` · safe `2580` · emergency `9999` · demo case code `ROS
 - `lib/api.ts` is the **mock API**. Replace your own functions with real `fetch()` calls to the backend; the screens don't need to change.
 - `lib/mock.ts` holds all fictional data. Person 4 replaces `SERVICES` with the verified list.
 
-## PINs (Option A: on the phone, disguised)
+## PINs
 
-- **First run:** "Create your passcode" (6 digits, typed twice; weak PINs like 123456 are refused). This is the **shop PIN**.
-- **Hidden setup:** Me → **Gift code** → enter the code from a trusted service (`NEXT_PUBLIC_GIFT_CODE`, default `SELAM`) → create the **safe PIN**, optionally an **emergency PIN**, then practise once. Any other code: "This code has expired."
-- **Storage (`lib/pinStore.ts`):** one ordinary shop record. The shop PIN is a slow one-way hash. The safe and emergency PINs are never stored: each one is the key to an encrypted "saved cards" record. Before setup those records are random filler of the same size, so the phone looks the same either way.
-- **Wrong PINs:** 5 wrong tries → wait 1 minute. **Forgot passcode?** → resets to a fresh, empty shop (her case data stays on the server, reached with her case code).
-- **Demo mode:** `NEXT_PUBLIC_DEMO_MODE=true` shows the demo PIN hint and a "use demo PINs" button (shop `111111` · safe `258025` · emergency `999999`). Set it to `false` for real users.
+- **First visit, once:** she creates a 4-digit **shopping PIN** and a 4-digit **safety PIN** (they must be different).
+- **After that:** only the PIN screen. Shopping PIN → shop. Safety PIN → help screens. Anything else → "Wrong number".
+- **Storage (`lib/pinStore.ts`, Option A):** one ordinary shop record. The shopping PIN is a slow one-way hash; the safety PIN is never stored (it is the key to an encrypted "saved cards" record).
+- **5 wrong tries** → 1 minute pause. **Forgot passcode?** → back to first-visit setup (her case data stays on the server, reached with her case code).
+- **Demo mode:** `NEXT_PUBLIC_DEMO_MODE=true` shows the PIN hint and a "use demo numbers" button (shop `1111` · safety `2580` · emergency `9999`). Set `false` for real users.
+- Setup only appears again if the browser's data is cleared or she uses a private/incognito window.
 
 ## Languages
 

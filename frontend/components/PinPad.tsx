@@ -1,6 +1,6 @@
 'use client';
 
-// Shared 6-digit keypad: dots + number pad + physical keyboard. Calls onComplete when full,
+// Shared PIN keypad (4 digits): dots + number pad + physical keyboard. Calls onComplete when full,
 // then clears itself. The PIN lives only in this component's memory.
 import { useCallback, useEffect, useState } from 'react';
 import { PIN_LENGTH } from '@/lib/pinStore';

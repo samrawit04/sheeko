@@ -84,6 +84,11 @@
     "om": "Uffata aadaa",
     "ti": "ሓበሻ ክዳን"
   },
+  "ሁለት ቁጥሮችን ይፍጠሩ፦ አንዱ ለግዢ፣ ሌላው ለደህንነትዎ።": {
+    "en": "Create two numbers: one for shopping, one for your safety.",
+    "om": "Lakkoofsota lama uumi: tokko bittaaf, kaan nageenya keetiif.",
+    "ti": "ክልተ ቁጽርታት ፍጠሩ፦ ሓደ ንዕድጊት፡ እቲ ካልእ ንድሕንነትኩም።"
+  },
   "ሁሉም": {
     "en": "All",
     "om": "Hunda",
@@ -2089,6 +2094,11 @@
     "om": "Jecha icciitii",
     "ti": "ቃል ምሕላፍ"
   },
+  "የደህንነት ቁጥር ይፍጠሩ (4 አሃዝ)": {
+    "en": "Create a safety PIN (4 digits)",
+    "om": "Lakkoofsa nageenyaa uumi (dijiitii 4)",
+    "ti": "ቁጽሪ ድሕንነት ፍጠሩ (4 ኣሃዝ)"
+  },
   "የደንበኞች አስተያየት": {
     "en": "Customer reviews",
     "om": "Yaada maamiltootaa",
@@ -2143,6 +2153,11 @@
     "en": "Shopping assistant",
     "om": "Gargaaraa bittaa",
     "ti": "ሓጋዚ ዕድጊት"
+  },
+  "የግዢ ቁጥር ይፍጠሩ (4 አሃዝ)": {
+    "en": "Create a shopping PIN (4 digits)",
+    "om": "Lakkoofsa bittaa uumi (dijiitii 4)",
+    "ti": "ቁጽሪ ዕድጊት ፍጠሩ (4 ኣሃዝ)"
   },
   "የግዳጅ ሥራ": {
     "en": "Forced labour",
@@ -2214,6 +2229,11 @@
     "om": "Xumurama",
     "ti": "ይውዳእ"
   },
+  "ይህ ቁጥር ሱቁን ይከፍታል።": {
+    "en": "This PIN opens the shop.",
+    "om": "Lakkoofsi kun suuqii bana.",
+    "ti": "እዚ ቁጽሪ ድኳን ይኸፍት።"
+  },
   "ይህ ቁጥር ሱቁን ይከፍታል፣ በጸጥታም ማንቂያ ይልካል። ሲገደዱ ይጠቀሙበት።": {
     "en": "This number opens the shop and quietly sends an alert. Use it when you are forced.",
     "om": "Lakkoofsi kun suuqii bana, akeekkachiisas callisee erga. Yeroo dirqamte itti fayyadami.",
@@ -2228,6 +2248,11 @@
     "en": "This number must be different from your other passcode.",
     "om": "Lakkoofsi kun lakkoofsa icciitii kee isa biraa irraa adda ta'uu qaba.",
     "ti": "እዚ ቁጽሪ ካብቲ ካልእ ምስጢራዊ ቁጽርኹም ዝተፈልየ ክኸውን ኣለዎ።"
+  },
+  "ይህ ቁጥር የእርዳታ ገጹን ይከፍታል። ለማንም አይንገሩ።": {
+    "en": "This PIN opens the help page. Tell no one.",
+    "om": "Lakkoofsi kun fuula gargaarsaa bana. Namaafuu hin himin.",
+    "ti": "እዚ ቁጽሪ ገጽ ሓገዝ ይኸፍት። ንማንም ኣይትንገሩ።"
   },
   "ይህ ቁጥር የድጋፍ ገጹን ይከፍታል። ከሱቅ ቁጥርዎ የተለየ ይሁን፤ ለማንም አይንገሩ።": {
     "en": "This number opens the support page. Make it different from your shop number, and tell no one.",

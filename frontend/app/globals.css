@@ -461,3 +461,5 @@ tr.trow:hover, tr.trow.on { background: #fbf7f2; }
 .auth-reset { display: flex; flex-direction: column; gap: 10px; text-align: center; font-size: 13px; max-width: 320px; margin: 0 auto; }
 .auth-reset p { margin: 0; }
 .pin-dots i { flex-shrink: 0; }
+
+.auth-step { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; opacity: 0.75; text-transform: uppercase; }

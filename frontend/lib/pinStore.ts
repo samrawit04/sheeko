@@ -1,21 +1,22 @@
-// PIN storage — "Option A: on the phone, disguised" (team decision).
+// PIN storage — "Option A: on the phone, disguised" (team decision), kept simple:
+// on her first visit she creates a 4-digit SHOPPING PIN and a 4-digit SAFETY PIN. After that she
+// only types a PIN: the shopping PIN opens the shop, the safety PIN opens the help screens.
 //
 // What an inspected phone shows: one ordinary shop record, `konjo.account`:
-//   - pin:   the SHOP passcode as a slow one-way hash (PBKDF2-SHA256)
+//   - pin:   the SHOPPING PIN as a slow one-way hash (PBKDF2-SHA256)
 //   - cards: two encrypted "saved cards" records
-// The SAFE and EMERGENCY PINs are never stored. Each one is the key that opens one "cards" record.
-// Before the safe side is set up, both records are random filler of the same size, so the data
-// looks identical whether or not a hidden side exists. Every unlock does the same amount of work,
-// so the time it takes reveals nothing either.
+// The SAFETY (and optional emergency) PIN is never stored: it is the key that opens one "cards"
+// record. The second record is random filler of the same size. Every unlock does the same amount
+// of work, so the time it takes reveals nothing.
 //
-// Limit (accepted for now): someone with the phone and skills could try all 1,000,000 six-digit PINs
-// offline. The slow hash makes each try expensive; a later version can check PINs on the server.
+// Limit (accepted: the team chose simple 4-digit PINs): someone with the phone and skills could try
+// all 10,000 PINs offline. The slow hash makes that take time; a later version can check PINs on the server.
 
 export type PinRole = 'shop' | 'safe' | 'emergency';
 export type PinCheck = PinRole | 'wrong' | 'locked';
 
 const STORAGE_KEY = 'konjo.account';
-export const PIN_LENGTH = 6;
+export const PIN_LENGTH = 4;
 const ITERATIONS = 300_000;
 const BLOB_BYTES = 256; // every "cards" record has the same size, real or filler
 const MAX_TRIES = 5;
@@ -94,20 +95,12 @@ export function hasAccount(): boolean {
   return read() !== null;
 }
 
-/** First run: the shop passcode. The hidden side starts as filler. */
-export async function createAccount(shopPin: string): Promise<void> {
+/** First visit, once: the shopping PIN and the safety PIN (emergency PIN optional, used by demo mode). */
+export async function createAccount(shopPin: string, safePin: string, emergencyPin?: string): Promise<void> {
   const salt = random(16);
-  write({ v: 1, created: new Date().toISOString(), pin: { salt: b64(salt), hash: await hashPin(shopPin, salt) }, cards: [filler(), filler()] });
-}
-
-/** Set (or replace) the safe PIN and the optional emergency PIN, from the gift-code flow. */
-export async function setHiddenPins(safePin: string, emergencyPin?: string): Promise<void> {
-  const a = read();
-  if (!a) throw new Error('No account');
   const cards: [Sealed, Sealed] = [await sealRole(safePin, 'safe'), emergencyPin ? await sealRole(emergencyPin, 'emergency') : filler()];
-  // Shuffle so the position doesn't tell which record is which.
-  if (random(1)[0] & 1) cards.reverse();
-  write({ ...a, cards });
+  if (random(1)[0] & 1) cards.reverse(); // position doesn't tell which record is which
+  write({ v: 1, created: new Date().toISOString(), pin: { salt: b64(salt), hash: await hashPin(shopPin, salt) }, cards });
 }
 
 /** Milliseconds she still has to wait after too many wrong tries (0 = can try). */
@@ -124,7 +117,7 @@ export async function identifyPin(pin: string): Promise<PinRole | 'wrong'> {
   return hash === a.pin.hash ? 'shop' : (r0 ?? r1 ?? 'wrong');
 }
 
-/** Unlock attempt from the PIN screen: counts wrong tries and locks for a minute after 5. */
+/** Unlock attempt from the PIN screen: counts wrong tries and pauses for a minute after 5. */
 export async function checkPin(pin: string): Promise<PinCheck> {
   const a = read();
   if (!a) return 'wrong';
@@ -140,29 +133,20 @@ export async function checkPin(pin: string): Promise<PinCheck> {
   return result;
 }
 
-/** "Forgot passcode?": back to a fresh, empty shop. Her case data lives on the server (case code). */
+/** "Forgot passcode?": back to the first-visit setup. Her case data lives on the server (case code). */
 export function resetAccount(): void {
   localStorage.removeItem(STORAGE_KEY);
 }
 
-/** Rules for a new PIN. Returns an Amharic message key for t(), or null if the PIN is fine. */
+/** The only rule: the two PINs must be different. Returns an Amharic message key for t(), or null. */
 export function pinProblem(pin: string, mustDifferFrom: string[] = []): string | null {
-  if (!new RegExp(`^\\d{${PIN_LENGTH}}$`).test(pin)) return 'ቁጥሩ 6 አሃዝ መሆን አለበት።';
-  const digits = [...pin].map(Number);
-  const allSame = digits.every((d) => d === digits[0]);
-  const up = digits.every((d, i) => i === 0 || d === (digits[i - 1] + 1) % 10);
-  const down = digits.every((d, i) => i === 0 || d === (digits[i - 1] + 9) % 10);
-  const repeated = pin.slice(0, 3) === pin.slice(3) || pin.slice(0, 2).repeat(3) === pin;
-  if (allSame || up || down || repeated) return 'ይህ ቁጥር በቀላሉ ይገመታል። ሌላ ይምረጡ።';
-  if (mustDifferFrom.includes(pin)) return 'ይህ ቁጥር ከሌላው የይለፍ ቁጥርዎ የተለየ መሆን አለበት።';
-  return null;
+  return mustDifferFrom.includes(pin) ? 'ይህ ቁጥር ከሌላው የይለፍ ቁጥርዎ የተለየ መሆን አለበት።' : null;
 }
 
 // ---------- demo mode (NEXT_PUBLIC_DEMO_MODE=true) ----------
 export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
-export const DEMO_PINS = { shop: '111111', safe: '258025', emergency: '999999' };
+export const DEMO_PINS = { shop: '1111', safe: '2580', emergency: '9999' };
 
 export async function createDemoAccount(): Promise<void> {
-  await createAccount(DEMO_PINS.shop);
-  await setHiddenPins(DEMO_PINS.safe, DEMO_PINS.emergency);
+  await createAccount(DEMO_PINS.shop, DEMO_PINS.safe, DEMO_PINS.emergency);
 }
