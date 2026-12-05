@@ -5,7 +5,7 @@
 // Anything else shows a normal "wrong passcode" error. The PINs are checked by lib/pinStore
 // (Option A: on the phone, disguised). The demo hint only shows in demo mode.
 import { useCallback, useState } from 'react';
-import { checkPin, DEMO_MODE, DEMO_PINS, lockRemaining, resetAccount, type PinRole } from '@/lib/pinStore';
+import { checkPin, DEMO_MODE, DEMO_PINS, lockRemaining, resetAccount, SHOP_PIN, type PinRole } from '@/lib/pinStore';
 import { LogoMark, Wordmark } from '@/components/Logo';
 import { PinPad } from '@/components/PinPad';
 import { LanguageSwitch, useT } from '@/lib/i18n';
@@ -70,9 +70,9 @@ export function PinScreen({ onUnlock, onReset }: { onUnlock: (r: PinRole) => voi
           </div>
         )}
 
-        {DEMO_MODE && (
-          <p className="auth-demo">{t('ለሙከራ፦ ሱቅ {shop} · ድጋፍ {safe} · አስቸኳይ {emergency}', DEMO_PINS)}</p>
-        )}
+        {DEMO_MODE
+          ? <p className="auth-demo">{t('ለሙከራ፦ ሱቅ {shop} · ድጋፍ {safe} · አስቸኳይ {emergency}', DEMO_PINS)}</p>
+          : <p className="auth-demo">{t('የግዢ ቁጥር፦ {pin}', { pin: SHOP_PIN })}</p>}
       </main>
     </div>
   );
